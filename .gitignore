@@ -7,3 +7,6 @@ venv/
 results/*.npy
 results/*.npz
 results/big/
+
+# Presentation rendering and package validation intermediates
+presentation/.build/

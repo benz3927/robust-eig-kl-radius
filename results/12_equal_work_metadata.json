@@ -1,0 +1,144 @@
+{
+  "plan": {
+    "pilot_case": 30,
+    "selection": "Best minimum pick-rate improvement in 36 exploratory 300-replicate channel pilots. Confirmation seeds disjoint. All pilot outcomes retained.",
+    "channels": [
+      [
+        [
+          0.09564434472546737,
+          0.7284048707204552,
+          0.08794232890751226,
+          0.08800845564656509
+        ],
+        [
+          0.08810459310170378,
+          0.5378420518464104,
+          0.08794218287997059,
+          0.2861111721719153
+        ],
+        [
+          0.46496393682986203,
+          0.3022486947344912,
+          0.14484355019056494,
+          0.0879438182450819
+        ],
+        [
+          0.2284707779847213,
+          0.44942988169891895,
+          0.23228246554125098,
+          0.0898168747751089
+        ],
+        [
+          0.14206366535771411,
+          0.1180177600797409,
+          0.0879423379474105,
+          0.6519762366151345
+        ],
+        [
+          0.08898934272939098,
+          0.08798577804005618,
+          0.5619827515036326,
+          0.2610421277269202
+        ]
+      ],
+      [
+        [
+          0.634809469155619,
+          0.08313040452336357,
+          0.24198303580410455,
+          0.04007709051691299
+        ],
+        [
+          0.18945771074040435,
+          0.5184092570077179,
+          0.04776711251308848,
+          0.2443659197387891
+        ],
+        [
+          0.03030677634278495,
+          0.7944190299670921,
+          0.04591917979078404,
+          0.12935501389933882
+        ],
+        [
+          0.25864192164745325,
+          0.4614045229593644,
+          0.04422767451363732,
+          0.23572588087954507
+        ],
+        [
+          0.48694923632004455,
+          0.31379489643283565,
+          0.1689665132038584,
+          0.030289354043261302
+        ],
+        [
+          0.08114450083261365,
+          0.8426788708268145,
+          0.046463953201189775,
+          0.02971267513938204
+        ]
+      ]
+    ],
+    "reliability_multipliers": [
+      0.98,
+      1.0,
+      1.02
+    ],
+    "N": 60,
+    "M": 5,
+    "N2": 10,
+    "repetitions": 20000,
+    "fixed_radii": [
+      0.01,
+      0.05,
+      0.2
+    ],
+    "confirmation_seed": 9182701,
+    "methods": [
+      "zero",
+      "capped discrepancy",
+      "fixed .01",
+      "fixed .05",
+      "fixed .2",
+      "average",
+      "zero more inner"
+    ],
+    "budget_schedule": [
+      [
+        60,
+        5
+      ],
+      [
+        120,
+        11
+      ],
+      [
+        240,
+        23
+      ]
+    ],
+    "schedule_repetitions": 3000
+  },
+  "total_seconds_by_setting": {
+    "(0.98, 60, 5)": 12.579517000000124,
+    "(1.0, 60, 5)": 12.724832666999646,
+    "(1.02, 60, 5)": 12.80108804199972,
+    "(1.0, 120, 11)": 3.478675457999998,
+    "(1.0, 240, 23)": 7.748065208000298
+  },
+  "cost_accounting": "K*N*N2*(M+1) conditional-likelihood evaluations per procedure per replicate. U and L share own/inner evaluations. Radius uses only traces. No validation calls. Exact references are external assessment only. More-inner comparator halves N and uses 2M+1.",
+  "intervals": "Normal paired-gain intervals with Bonferroni correction across the 18 main-budget comparisons. Evidence only, not exact finite-sample intervals. Schedule comparisons are exploratory.",
+  "limitations": "Pilot-selected tractable finite-channel family. Exact enumeration could solve these tiny models cheaply. Conclusions compare the declared simulation estimators, not all possible algorithms.",
+  "optional_draw_accounting_main": {
+    "standard_per_replicate": {
+      "prior_parameter_draws": 130,
+      "outcome_draws": 1200
+    },
+    "more_inner_per_replicate": {
+      "prior_parameter_draws": 82,
+      "outcome_draws": 600
+    },
+    "external_reference": "48 conditional probabilities in each two-design/six-state/four-outcome reference table; excluded from the selector and training budget. Exact summation only assesses the selected designs."
+  }
+}

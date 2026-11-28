@@ -54,7 +54,12 @@
   ul { list-style: none; padding-left: 1.3em; }
   ul > li { margin-bottom: .35em; }
   ul > li::before { content: "-"; display: inline-block; width: 1.1em; margin-left: -1.1em; color: var(--accent); font-weight: 600; }
-  .eq { overflow-x: auto; }
+  .eq, .table-scroll { max-width: 100%; overflow-x: auto; }
+  mjx-container { max-width: 100%; }
+  mjx-container:not([display="true"]) { display: inline-block; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+  code, a { overflow-wrap: anywhere; }
+  .table-scroll { margin: 22px 0 26px; }
+  .table-scroll table { margin: 0; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   figure { margin: 34px -40px; }
   figure img { width: 100%; display: block; border-radius: 14px; background: #fff; padding: 12px; }
@@ -88,7 +93,7 @@
   <div class="category">Bayesian experimental design</div>
   <h1>How Robust Is Robust Enough?</h1>
   <p class="subtitle">Calibrating the KL radius in robust expected information gain</p>
-  <p class="authors"><span class="todo">[Team members]</span></p>
+  <p class="authors">Shangqing Wei &middot; Jiawei Zheng &middot; Benjamin Zhao</p>
   <p class="affil">Rutgers University &mdash; Data Mining (16:960:588), Fall 2026 &middot; Research question Q01</p>
   <div class="pills">
     <a class="pill" href="#references">References &darr;</a>
@@ -98,27 +103,50 @@
 </header>
 <main>
 <p class="draft"><strong>Draft.</strong> First version written Nov 19, 2026. Numbers come from the scripts in this
-repository and may change as we add seeds and models. Sections marked [TODO] still need the team's input.</p>
+repository. Updated Nov 28, 2026 with the full Q01 target, a consistency proof, and an equal-work confirmation study.</p>
 <div class="article">
 <div class="abstract">
 <span class="label">Abstract</span>
-<p>Robust expected information gain (REIG) scores an experiment by its worst case over priors
-within a KL ball of radius $\varepsilon$, but gives no rule for choosing $\varepsilon$. On three small models with closed-form
-checks or numerical reference calculations, we find that (i) $\varepsilon$ is entangled with estimator noise, (ii) REIG's tangent
-approximation can both hide sensitivity and expose non-Gaussian worst cases, (iii) REIG's design switch in a two-sensor
-problem is confirmed for the true worst case by bracketing it with the paper's own bound, and (iv) a simple rule that
-pairs an over- and an under-estimating EIG estimator picks a radius from the data and gives the most accurate EIG
-estimates we tried. Most importantly, (v) for one of the two jobs $\varepsilon$ does, we give an asymptotic rule: choosing
-$\varepsilon = z_{1-\alpha}^2/(2N)$ makes REIG an asymptotically calibrated confidence bound for EIG, which yields confidence
-intervals and design choices that, with independent inner samples, remain valid at any fixed inner sample size. All results come from one-dimensional
-toy models. Finally, (vi) we give proofs of these rules under stated conditions, and an asymptotic rule for a prior fitted from data
-($\varepsilon_p=\chi^2_k/(2n_0)$, assuming a correctly specified family). General prior misspecification remains
-unresolved.</p>
+<p>We investigate Q01: choosing the KL ambiguity radius in robust expected information gain (REIG) from nominal
+simulations so that design quality is consistent and improves over zero/fixed radii at equal computational work.
+We implement and check the paper's estimator, study its failure modes, and propose a common discrepancy radius with
+a shrinking cap. A finite-design argument establishes nominal consistency under bounded positive likelihoods.
+However, fresh-seed, equal-work comparisons on a pilot-selected synthetic family do not establish improvement over
+zero radius. We report that negative result, all comparators, and the full evaluation budget. Supporting results
+connect sampling calibration to asymptotic confidence bounds and give finite-sample prior-containment radii when real
+parameter observations come from a Gaussian family. These are conditional results built from standard tools.
+The general calibration problem, finite-budget benefit, and novelty remain unresolved.</p>
 </div>
+
+<div class="finding" id="assigned-target"><span class="label">How this addresses the assigned Q01</span>
+<p>The course question makes the sampling-error branch precise: choose a radius from <strong>nominal simulations
+only</strong>, select a design with the computed robust criterion, and evaluate its <strong>nominal EIG</strong>.
+It asks for both (i) nominal design regret tending to zero in a stated increasing-budget regime and (ii) a demonstrated
+regime of improved design quality over zero and prespecified fixed radii at <strong>equal total model-evaluation cost</strong>,
+including calibration and validation. Exact EIG may be used for external assessment, not as a tuning input.</p>
+<div class="table-scroll"><table><thead><tr><th>Assigned requirement</th><th>Current evidence</th><th>What remains</th></tr></thead><tbody>
+<tr><td>Nominal design consistency</td><td>Reference checks and conditional estimation coverage</td><td>Proposition 8 supplies a conditional finite-design regret bound and a joint-budget regime. Extending it beyond positive bounded likelihoods remains open</td></tr>
+<tr><td>Equal-work benefit</td><td>Exp 06 shows some ranking improvements at matched N and M</td><td>Exp 12 counts all likelihood evaluations and tests fresh seeds. It does not establish a gain over zero radius after multiplicity adjustment</td></tr>
+<tr><td>Real-data Gaussian calibration</td><td>Proposition 7 gives finite-sample containment</td><td>This changes the information available and the target; it is a separate restricted result, not an answer to the nominal-simulation core</td></tr>
+</tbody></table></div>
+<p>We therefore present this project as <strong>partial progress on Q01</strong>. Confidence coverage, low estimation
+RMSE, and a switch in the population robust-optimal design do not by themselves establish both assigned requirements.
+Proposition 6 limits simulation-only containment of an unknown true prior; it does <em>not</em> prove that Q01's
+nominal-simulation calibration task is impossible.</p></div>
+
+<div class="finding" id="claim-scope"><span class="label">Restricted calibration targets studied here</span>
+<p>Our theoretical side results ask whether a KL radius can meet a specified coverage target under stated assumptions. Coverage is distinct from the assigned requirement to improve nominal design quality at equal work.</p>
+<div class="table-scroll"><table><thead><tr><th>Target</th><th>Required information</th><th>Status</th></tr></thead><tbody>
+<tr><td>Bound nominal EIG from simulation</td><td>Independent terms, suitable moments; $N$ outer samples</td><td>Asymptotic coverage (Theorems 2–3)</td></tr>
+<tr><td>Cover a fitted Gaussian prior</td><td>$n$ real i.i.d. parameter observations; Gaussian family correct</td><td>Finite-sample containment (Proposition 7)</td></tr>
+<tr><td>Cover an arbitrary wrong prior</td><td>External information constraining the error</td><td>Unresolved here; Proposition 6 rules out simulation-only containment under its assumptions</td></tr>
+</tbody></table></div>
+<p>$N$ simulator draws and $n$ real observations are different information sources. More simulator draws cannot replace
+missing observations of the true prior.</p></div>
 
 <nav class="toc"><span class="label">Contents</span>
 <ol>
-  <li><a href="#s1">Problem and motivation</a></li>
+  <li><a href="#s1">Problem and motivation</a><ol><li><a href="#related-literature">1.1 Literature and remaining gap</a></li></ol></li>
   <li><a href="#s2">Background: what REIG actually computes</a></li>
   <li><a href="#s3">Methodology</a>
     <ol><li><a href="#s3-1">3.1 Models where we know the answer</a></li><li><a href="#s3-2">3.2 Estimators</a></li>
@@ -128,7 +156,10 @@ unresolved.</p>
     <ol><li><a href="#s5-1">5.1 The implementation matches theory</a></li><li><a href="#s5-2">5.2 Estimator noise and &epsilon; interact</a></li>
         <li><a href="#s5-3">5.3 REIG can miss sensitivity</a></li><li><a href="#s5-4">5.4 ...but it can catch a danger simple checks miss</a></li>
         <li><a href="#s5-5">5.5 A data-driven radius</a></li><li><a href="#s5-6">5.6 A calibrated radius for sampling noise</a></li></ol></li>
-  <li><a href="#s-theory">Theory: conditional, asymptotic calibration rules</a></li>
+  <li><a href="#s-theory">Theory: conditional calibration rules</a></li>
+  <li><a href="#s5-7">Equal-work selection and the failed confirmation</a></li>
+  <li><a href="#q01-consistency">Finite-design consistency proof</a></li>
+  <li><a href="#supporting-calibration">Supporting asymptotic calibration results</a></li>
   <li><a href="#s6">Discussion and conclusions</a></li>
   <li><a href="#references">References</a></li>
 </ol></nav>
@@ -156,6 +187,16 @@ sampling estimator.</p>
 <p>That is our question. We do not solve it in general. Instead we (a) build small models with closed-form checks or
 numerical reference calculations, (b) map out how $\varepsilon$ interacts with estimator noise and with the design decision, and
 (c) test one concrete calibration rule.</p>
+
+<h3 id="related-literature">1.1 Literature and the remaining gap</h3>
+<p>Go and Isaac <a class="cite" href="#ref-go2022">[1]</a> define the prior-KL criterion and leave discrepancy-based
+radius selection open. Foster et al. <a class="cite" href="#ref-foster2020">[3]</a> provide complementary EIG estimators,
+but complementary bias directions do not supply a radius-selection guarantee. The April 2026 arXiv revision of the
+Huan–Jagalur–Marzouk survey <a class="cite" href="#ref-huan-survey">[9]</a>, Section 6.1, identifies ambiguity-radius
+choice and its relation to misspecification as unresolved. This concerns the broader robustness setting.</p>
+<p>Related maximin work by Abdulsamad et al. <a class="cite" href="#ref-abdulsamad2026">[10]</a> uses Sibson information
+and PAC-Bayes bounds. Its objective differs from the affine prior-KL criterion studied here. These comparisons explain
+our setting; they are not an exhaustive novelty search or a claim that every recent approach has been ruled out.</p>
 
 <!-- ============================================================ -->
 <h2 id="s2"><span class="num">2</span>Background: what REIG actually computes</h2>
@@ -221,8 +262,7 @@ below.</p>
       numbers, and physical sense (information can't be negative).</li>
   <li><strong>Get a second opinion.</strong> A second AI model reviewed the code, the first model's pasted
       reasoning and the results, and re-ran the experiments.</li>
-  <li><strong>Reproduce.</strong> Every script runs from a fixed seed. The experiments were first run in the AI's cloud
-      workspace and then re-run on a team member's laptop, with identical numbers.</li>
+  <li><strong>Reproduce.</strong> Scripts record fixed seeds and the new work records package versions. Earlier experiments were checked by local reruns, including an independent code review. The new finite-sample and equal-work experiments were run locally. Reproducibility means matching the stated environment and procedure, rather than promising bitwise identity on every machine.</li>
   <li><strong>Log it.</strong> Each session is recorded in <code>ai_log/</code>: what was asked, what came back, how it was
       checked, and what changed.</li>
 </ul>
@@ -246,7 +286,7 @@ below.</p>
 </ul>
 </div>
 
-<p class="todo">[TODO: each team member adds a sentence on what they checked or did by hand.]</p>
+<p><strong>Team contribution.</strong> Shangqing Wei, Jiawei Zheng, and Benjamin Zhao discussed the project together. Claude and Codex assisted with code, proofs, experiments, drafting, and review. The verification methods and corrections above describe the checks actually performed; agreement between assistants is not a substitute for mathematical or empirical validation.</p>
 
 <!-- ============================================================ -->
 <h2 id="s5"><span class="num">5</span>Results</h2>
@@ -261,24 +301,27 @@ implementation accidentally computed.</figcaption></figure>
 
 <div class="finding"><span class="label">Finding 1 &mdash; The implementation matches the paper</span>Sampled REIG tracks an exact closed form, and the paper's bounds hold at every design and radius we tested.</div>
 <h3 id="s5-2"><span class="num">5.2</span>Estimator noise and $\varepsilon$ interact</h3>
-<p>Because REIG leans toward the smallest $d_i$, noise in each $d_i$ pulls it down. The number of outcomes per
+<p>In the tested settings, noise in each estimated $d_i$ interacts with REIG's preference for smaller scores and lowers the estimate. The direction is not a universal statement about all biased or correlated estimators. In this grid, the number of outcomes per
 $\theta$ ($N_2$) matters much more than the inner sample size $M$. At $\varepsilon=0.5$ and $x=0.5$, the bias was
 $-0.45$ with $N_2=1$, $-0.12$ with $N_2=5$ and $-0.03$ with $N_2=25$. So the "right" $\varepsilon$ cannot be chosen
 without knowing the estimator's noise.</p>
 <figure><img src="figures/01_inner_noise.png" alt="Bias of sampled REIG vs eps for different budgets">
 <figcaption>Mean error of sampled REIG relative to the exact value, for each sampling budget (10 seeds each).</figcaption></figure>
 
-<div class="finding"><span class="label">Finding 2 &mdash; $\varepsilon$ is entangled with estimator noise</span>Noise in the per-sample information gains pulls REIG down, mainly through $N_2$. A radius cannot be chosen without knowing the estimator's noise.</div>
+<div class="finding"><span class="label">Finding 2 &mdash; $\varepsilon$ is entangled with estimator noise</span>In the tested linear-Gaussian settings, per-sample estimation noise pushes REIG downward and the outcome budget $N_2$ matters strongly. This motivates accounting for estimator error when calibrating a radius.</div>
 <h3 id="s5-3"><span class="num">5.3</span>REIG can miss sensitivity</h3>
 <p>In the two-test example both tests have the same EIG at a 50% prior. Both REIG and the true worst case prefer test B
 for every $\varepsilon>0$, which agrees with the paper's argument. But REIG says test B <em>loses nothing</em>: its line
 is flat, because B's $d(\theta)$ is the same for both values of $\theta$, so the tangent approximation sees no
-sensitivity. B's true worst case actually falls from 0.216 to 0.105 nats at $\varepsilon=0.3$. The part REIG drops is
+sensitivity. B's true worst case actually falls from 0.216 to 0.104 nats at $\varepsilon=0.3$. The part REIG drops is
 exactly the curvature term it approximates away.</p>
 <figure><img src="figures/03_two_tests.png" alt="Two-test example">
 <figcaption>Left: EIG as a function of the prior (the paper's Figure 1). Right: REIG (solid) and the true worst case
 (dashed) for each test.</figcaption></figure>
 
+<p>The course Q01 statement also notes a useful warning: if the binary symmetric channel has contrast $c=1-2r$,
+then its affine/true worst-case gap is $c^2\varepsilon+O(\varepsilon^2)$ near zero, rather than universally second order.
+We rely on the exact identity and the bound by $\varepsilon$, not a general quadratic-gap claim.</p>
 <div class="finding"><span class="label">Finding 3 &mdash; REIG can hide sensitivity</span>When $d(\theta)$ is flat in $\theta$, the tangent approximation reports no loss at all, even though the true worst case falls by half.</div>
 <h3 id="s5-4"><span class="num">5.4</span>...but it can also catch a danger simple checks miss</h3>
 <p>With the sharp and broad sensors, plain EIG prefers sharp (2.10 vs 1.94 nats). REIG switches to broad between
@@ -291,14 +334,14 @@ $|I_\varepsilon - I^{\text{true}}_\varepsilon|\le\varepsilon$ gives a lower end,
 gives an upper end. These intervals are tight, and they settle which sensor has the better true worst case at every
 radius we checked except one:</p>
 
-<table>
+<div class="table-scroll"><table>
 <tr><th>$\varepsilon$</th><th>sharp: true worst case in</th><th>broad: true worst case in</th><th>better worst case</th></tr>
 <tr><td>0.05</td><td>[1.832, 1.835]</td><td>[1.756, 1.760]</td><td>sharp</td></tr>
 <tr><td>0.10</td><td>[1.698, 1.704]</td><td>[1.663, 1.669]</td><td>sharp</td></tr>
 <tr><td>0.15</td><td>[1.587, 1.596]</td><td>[1.584, 1.593]</td><td>undecided (overlap)</td></tr>
 <tr><td>0.20</td><td>[1.488, 1.501]</td><td>[1.512, 1.525]</td><td>broad</td></tr>
 <tr><td>0.30</td><td>[1.310, 1.333]</td><td>[1.381, 1.401]</td><td>broad</td></tr>
-</table>
+</table></div>
 
 <p>So, within the accuracy of our grid, REIG's switch is correct: the true worst-case preference really does flip
 between $\varepsilon=0.1$ and $0.2$. A check using only Gaussian priors would have missed this.</p>
@@ -354,9 +397,9 @@ gives the radius</p>
 
 $$ \varepsilon_N \;=\; \frac{z_{1-\alpha}^2}{2N}, \qquad\text{e.g. } \varepsilon_N \approx 0.0027 \text{ for } N=500,\ \alpha=0.05. $$
 
-<p>With this radius, REIG computed from samples <em>is</em> a $(1-\alpha)$ lower confidence bound for EIG. This makes
+<p>With this radius, REIG computed from i.i.d. exact $d$ values is an <em>asymptotic</em> $(1-\alpha)$ lower confidence bound for EIG under Theorem 2's assumptions. This makes
 precise the idea Go and Isaac sketch in their Section 8, sizing the ambiguity set to match the estimator's error. It
-also explains why a fixed radius like $0.05$ behaves badly: the right radius shrinks like $1/N$.</p>
+explains why a fixed radius is not calibrated to a fixed sampling-coverage target as $N$ grows. A fixed radius can still represent genuine prior uncertainty.</p>
 
 <p><strong>Step 3: handle inner-sample bias.</strong> Nested estimators are biased when the inner budget $M$ is small: NMC
 upward, the contrastive (PCE) estimator downward, both in expectation. Apply the calibrated radius to each, in the
@@ -364,18 +407,17 @@ direction that only adds caution:</p>
 
 $$ \Big[\; I_{\varepsilon_N}\big(d^{\text{PCE}}\big),\;\; I^{\max}_{\varepsilon_N}\big(d^{\text{NMC}}\big) \;\Big]. $$
 
-<p>Each side errs in the safe direction, so this interval should cover EIG with probability at least about $1-2\alpha$
-for <em>any</em> $M$. This needs independent inner samples for each $\theta_i$, so that the $d_i$ are i.i.d.; our earlier
+<p>For every fixed $M$, Theorem 3 gives limiting coverage at least $1-2\alpha$ as the outer count $N$ grows, provided its moment and independence assumptions hold. This is not a finite-$N$ or uniform-in-$M$ guarantee. This needs independent inner samples for each $\theta_i$, so that the $d_i$ are i.i.d.; our earlier
 experiments shared them, and we changed that here.</p>
 
 <p><strong>Step 4: combine with prior uncertainty.</strong> If the user also wants robustness to a prior error of size
 $\varepsilon_p$, the first-order penalties add as $\sqrt{2V}\,(\sqrt{\varepsilon_p}+\sqrt{\varepsilon_N})$, which suggests
-the combined radius</p>
+the heuristic combined radius</p>
 
 $$ \varepsilon_{\text{total}} \;=\; \big(\sqrt{\varepsilon_p} + \sqrt{\varepsilon_N}\big)^2 . $$
 
-<p><strong>Tests.</strong> Every claim was tested on models where the truth is known, with fixed seeds:</p>
-<table>
+<p><strong>Numerical checks.</strong> These coverage estimates come from finite repeated trials with fixed seeds; they support the claims under the tested settings and do not establish guarantees:</p>
+<div class="table-scroll"><table>
 <tr><th>Claim</th><th>Target</th><th>Result</th></tr>
 <tr><td>Calibrated REIG is a lower bound for EIG (exact $d$, $N$ = 25 to 1600, 4 designs, 1000 runs each)</td><td>95%</td><td>94.0% to 96.7%</td></tr>
 <tr><td>Same, with a fixed $\varepsilon = 0.05$</td><td>95%</td><td>94% to 100%, but up to 7&times; further below the truth at large $N$</td></tr>
@@ -383,7 +425,7 @@ $$ \varepsilon_{\text{total}} \;=\; \big(\sqrt{\varepsilon_p} + \sqrt{\varepsilo
 <tr><td>Naive NMC $\pm z\,$se interval, same settings</td><td>&ge; 90%</td><td>0% to 89%</td></tr>
 <tr><td>Combined radius bounds $I_{\varepsilon_p}$ ($\varepsilon_p$ = 0.01, 0.05, 0.2; linear-Gaussian)</td><td>95%</td><td>95.9% to 97.8%</td></tr>
 <tr><td>Plugging in $\varepsilon_p$ alone, same test</td><td>95%</td><td>46% to 57%</td></tr>
-</table>
+</table></div>
 
 <figure><img src="figures/07_calibrated_radius.png" alt="Calibrated radius experiments">
 <figcaption>A: the robustness penalty against the first-order expansion. B: coverage of the calibrated lower bound with
@@ -403,15 +445,63 @@ one (dashed).</figcaption></figure>
 
 <p><strong>Where it is weaker.</strong> Coverage for the sharp sensor, whose $d(\theta)$ is the most skewed, dips to 94.0%
 at $N=400$; the guarantee is asymptotic and heavy skew slows it. For the Gaussian models coverage sits slightly above
-95%, because the $O(\varepsilon)$ term makes the bound a little conservative. When $M$ is very small the interval is valid
-but very wide (29 nats for the sharp sensor at $M=5$): it honestly reports that the inner estimates are poor.</p>
-<div class="finding"><span class="label">Finding 6 &mdash; A calibrated radius for sampling noise</span>Choosing $\varepsilon = z^2/(2N)$ makes REIG a valid confidence bound. Paired with PCE and NMC it gives intervals that stay valid for any inner budget and design choices that were never wrong in our tests. The prior-uncertainty part of $\varepsilon$ is still a modelling choice, but the two parts combine by a simple rule.</div>
+95%, because the $O(\varepsilon)$ term makes the bound a little conservative. When $M$ is very small the interval in our experiments is
+very wide (29 nats for the sharp sensor at $M=5$): it honestly reports that the inner estimates are poor.</p>
+<div class="finding"><span class="label">Finding 6 &mdash; Conditional calibration for sampling noise</span>
+Under the stated assumptions, $\varepsilon_N=z^2/(2N)$ gives asymptotic coverage. The independent-inner-sample PCE/NMC
+interval had 92–100% empirical coverage in the tested settings; the paired comparison made no wrong calls in 2,700 trials.
+These observations do not imply a zero error rate. The combined-radius formula is a first-order heuristic, not a
+finite-sample coverage theorem.</div>
+
+<h3 id="s5-7">5.7 The assigned target: consistency and equal work</h3>
+<p>The full course Q01 formulation asks for nominal-design consistency and a regime of equal-work improvement, not
+only calibrated confidence coverage. We therefore added a simulation-only selector, a finite-class consistency
+argument (Proposition 8), and a fresh-seed comparison that accounts for all model-likelihood evaluations.</p>
+<p><strong>Rule.</strong> For each of $K$ candidate designs, generate NMC traces $u_{\xi i}$ and complementary PCE traces
+$l_{\xi i}$ using the same likelihood values. Let $G=K^{-1}\sum_\xi(\bar u_\xi-\bar l_\xi)$ and
+$S=K^{-1}\sum_\xi(\hat\sigma_{u,\xi}+\hat\sigma_{l,\xi})$. Choose the <em>single common radius</em></p>
+$$ \hat\varepsilon=\min\left\{N^{-1/2},\;\frac{[G]_+^2}{2S^2}\right\},\qquad
+\hat\xi\in\arg\max_\xi\hat I_{\hat\varepsilon}(u_\xi). $$
+<p>If $S=0$, set the radius to zero. Matching the first-order min/max penalties motivates the discrepancy term; it is
+a heuristic, not a claim that the curves cross at the true EIG. The shrinking cap gives the consistency argument.
+The rule receives only simulation traces. It uses no true EIG, optimal design, actual-prior observations, or validation
+likelihood calls. It retains the paper's empirical robust-minimum objective for design selection.</p>
+<p><strong>Equal-work accounting.</strong> The main test uses two six-state/four-outcome channels, $N=60$, $M=5$,
+and $N_2=10$: $B=KNN_2(M+1)=7{,}200$ likelihood evaluations per procedure per replicate.
+Each own likelihood and each inner likelihood is evaluated once and reused in both estimators. Calibration uses only
+arithmetic on these traces. Zero radius and fixed radii $0.01,0.05,0.2$ receive the same traces and full budget.
+We also include their simple estimator average and a zero-radius comparator that halves $N$ and uses $2M+1$ inner
+samples, preserving exactly the same likelihood budget. Scalar-solve time is additional overhead outside this metric.</p>
+<p><strong>Exploration and confirmation.</strong> We explored 36 channel pairs with 300 replicates each, kept all pilot
+outcomes, and selected the most promising pilot. We then froze the rule and comparison plan and ran 20,000 fresh-seed
+replicates on that pair and on two declared neighboring channels. These are tractable synthetic examples: exact
+summation supplies external reference EIG <em>after</em> choices are made. An enumeration-based algorithm could solve
+these tiny models cheaply; the comparison concerns the declared simulation-estimator class.</p>
+<div class="table-scroll"><table><thead><tr><th>Method, base channel</th><th>Nominal-best pick rate</th><th>Mean nominal regret</th></tr></thead><tbody>
+<tr><td>Zero radius</td><td>63.87%</td><td>0.005419 nats</td></tr>
+<tr><td>Capped discrepancy</td><td>64.24%</td><td>0.005364 nats</td></tr>
+<tr><td>Fixed radius 0.05</td><td>64.38%</td><td>0.005344 nats</td></tr>
+<tr><td>Zero radius, more inner samples</td><td>61.03%</td><td>0.005845 nats</td></tr>
+</tbody></table></div>
+<p><strong>The pilot improvement did not establish the required benefit.</strong> At the base channel, the rule's mean
+nominal EIG gain over zero is $0.000055$ nats, with a multiplicity-adjusted normal-approximation 95% Monte Carlo interval
+$[-0.000014,0.000125]$. Across the three main-budget channels, every corresponding interval for the gain over zero
+contains zero. A fixed radius of $0.05$ has slightly better point estimates. The rule improves over some other
+comparators, but that does not establish the required improvement over zero and fixed radii together.</p>
+<figure><img src="figures/12_equal_work_selection.png" alt="Equal-work nominal regret, neighboring channels and increasing budgets">
+<figcaption>Exp 12. Left: all seven procedures at equal likelihood work on three disclosed neighboring channels, with
+ordinary 95% error bars for readability. Right: larger budgets increase both $N$ and $M$ on the base channel.
+The paired-gain CSV uses a Bonferroni correction for the 18 main-budget comparisons. Schedule comparisons are exploratory.</figcaption></figure>
+<div class="finding"><span class="label">Finding 7 &mdash; Consistency is established conditionally; benefit is not</span>
+Proposition 8 supplies a nominal-regret bound for a finite positive-likelihood class and a shrinking radius cap.
+The controlled confirmation experiment does not establish the equal-work benefit requirement. This failure is useful:
+stronger calibration and more repeated pilot trials did not produce a reliable design-quality gain over zero radius.</div>
 
 <!-- ============================================================ -->
-<h2 id="s-theory"><span class="num">6</span>Theory: conditional, asymptotic calibration rules</h2>
+<h2 id="s-theory"><span class="num">6</span>Theory: conditional calibration rules</h2>
 
 <p>This section states our rules as results with proofs, lists the assumptions each one needs, and says where each was
-checked numerically. These are asymptotic results under stated conditions. They answer parts of the open question; they
+checked numerically. Proposition 8 addresses nominal consistency on a restricted class. Theorems 2–4 are asymptotic; Proposition 7 gives a finite-sample Gaussian side result. They answer parts of the open question; they
 do not solve it in general. Simulations support the results but do not prove them, and none of the proofs has been
 reviewed by an expert or formally verified. We also have not checked whether these combinations appear elsewhere in the
 literature. The short version:</p>
@@ -435,6 +525,59 @@ literature. The short version:</p>
 $\sigma^2=\mathrm{Var}_p(d)>0$, and $I_\varepsilon(p)=\inf\{\mathbb{E}_q[d]:\mathrm{KL}(q\|p)\le\varepsilon\}$, which is
 Go and Isaac's REIG <a class="cite" href="#ref-go2022">[1]</a>.</p>
 
+<h3 id="q01-consistency">6.1 A consistency result for the implemented selector</h3>
+<div class="thm"><span class="label">Proposition 8 &mdash; Finite-design nominal consistency</span>
+<p>Let the candidate set contain $K&lt;\infty$ designs and the outcome alphabet contain $J&lt;\infty$ values.
+Assume a known common bound $0&lt;a\le p(y\mid\theta,\xi)\le b&lt;\infty$ for every outcome, parameter and design.
+The prior can be sampled. For each design, take $N$ independent outer parameter draws and $N_2\ge1$ independent
+outcomes conditional on each parameter. Approximate its evidence with one independent set of $M$ prior draws shared
+across that design's outcomes, exactly as in Exp 12. Define $C=\log(b/a)$. These bounds define the model class; the selector does not need their values. A numerical certificate using the displayed bound would require them.</p>
+<p>Let a simulation-dependent common radius satisfy $0\le\hat\varepsilon\le\bar\varepsilon_N$ almost surely, and let
+$\hat\xi$ maximize the empirical NMC-based robust score within score tolerance $\tau\ge0$. For $0&lt;\delta&lt;1$, with
+probability at least $1-\delta$,</p>
+$$ \max_\xi I(p,\xi)-I(p,\hat\xi)\le 2\left[
+ C\sqrt{\frac{2\log(4K/\delta)}{N}}
+ +\frac{b-a}{a}\sqrt{\frac{\log(4KJ/\delta)}{2M}}
+ +C\sqrt{2\bar\varepsilon_N}\right]+\tau. $$
+<p>Consequently the implemented rule, with $\bar\varepsilon_N=N^{-1/2}$, is consistent when both $N,M\to\infty$
+and $\tau\to0$. For example, take $N=M=t$, fixed $N_2$, and
+$B_t=KtN_2(t+1)$ likelihood evaluations. The right-hand side tends to zero for each fixed $\delta$.
+Because the bound holds for every fixed $\delta$, nominal regret tends to zero in probability.</p>
+<p class="plain"><strong>In plain words:</strong> With finitely many designs and bounded positive likelihoods,
+increasing both inner and outer effort while shrinking the maximum radius eventually preserves nominal design quality.
+The bound can be very conservative and does not imply that a positive radius helps at a finite budget.</p>
+</div>
+<details open><summary>Proof</summary>
+<p><strong>1. Control marginal-likelihood error.</strong> We use Hoeffding's bounded-average inequality <a href="https://doi.org/10.1080/01621459.1963.10500830">(1963)</a>. For each design and each of its $J$ outcomes,
+$\hat p_M(y)=M^{-1}\sum_jp(y\mid\tilde\theta_j,\xi)$ is an average in $[a,b]$.
+Hoeffding's inequality and a union bound over $KJ$ pairs give, with probability at least $1-\delta/2$,</p>
+$$ \max_{\xi,y}|\hat p_M(y)-p(y)|\le(b-a)\sqrt{\log(4KJ/\delta)/(2M)}. $$
+<p>The logarithm is $1/a$-Lipschitz on $[a,b]$. Therefore replacing the true evidence by its estimate changes
+<em>every</em> sampled log ratio, and hence each sample average, by at most the second term in brackets.</p>
+<p><strong>2. Control outer sampling.</strong> The hypothetical exact-evidence log ratios lie in $[-C,C]$.
+Average the $N_2$ terms within each parameter draw; these $N$ averages are independent across outer draws, still lie
+in $[-C,C]$, and have mean $I(p,\xi)$. Hoeffding and a union bound over $K$ designs bound the largest average error by
+the first term in brackets with probability at least $1-\delta/2$. This step uses exact evidence only as a proof device;
+the algorithm does not receive it. Combine the two events.</p>
+<p><strong>3. Control robustification uniformly in the chosen radius.</strong> Each estimated conditional score also
+lies in $[-C,C]$. For any empirical reweighting $q$ with $\mathrm{KL}(q\|u_N)\le\varepsilon$,
+Pinsker's inequality <a href="https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf">(reference)</a> gives $\mathrm{TV}(q,u_N)\le\sqrt{\varepsilon/2}$, so its mean differs from the uniform mean by
+at most $2C\sqrt{\varepsilon/2}=C\sqrt{2\varepsilon}$. Taking the worst mean preserves this bound.
+It holds simultaneously for every radius below the cap, including one chosen from the same data.</p>
+<p><strong>4. Convert score error to regret.</strong> Let $\eta$ be the sum of the three terms. On the combined event,
+$|\hat I_{\hat\varepsilon}(\xi)-I(p,\xi)|\le\eta$ for every design. If $\xi^*$ maximizes true nominal EIG,</p>
+$$ I(p,\xi^*)-I(p,\hat\xi)
+\le |I(p,\xi^*)-\hat I(\xi^*)|+
+[\hat I(\xi^*)-\hat I(\hat\xi)]+|\hat I(\hat\xi)-I(p,\hat\xi)|\le2\eta+\tau. $$
+<p>This proves the claim. $\square$</p>
+<p><strong>Scope.</strong> The argument uses standard Hoeffding, union-bound, and Pinsker tools, with no novelty claim.
+It covers the sampler and finite positive channels in Exp 12. Gaussian observation densities are not bounded below
+on their entire outcome space, so this theorem does not automatically cover the earlier sensor model or continuous
+design optimization. Numerical score error must be included in $\tau$. It answers the consistency branch on this
+restricted class; the equal-work benefit branch still needs separate evidence.</p>
+</details>
+
+<h3 id="supporting-calibration">6.2 Supporting asymptotic calibration results</h3>
 <div class="thm"><span class="label">Theorem 1 &mdash; Variance expansion</span>
 <p>If $|d-\mu|\le B$, there are constants $C,\varepsilon_0$ depending only on $B$ and $\sigma$ such that for
 $0<\varepsilon\le\varepsilon_0$,</p>
@@ -445,12 +588,14 @@ where $\kappa_3=\mathbb{E}_p[(d-\mu)^3]$.</p>
 </div>
 <details open><summary>Proof</summary>
 <p>Let $\psi(t)=\log\mathbb{E}_p e^{-t(d-\mu)}$. Since $|d-\mu|\le B$, Taylor's theorem gives
-$\big|\psi(t)-\sigma^2t^2/2\big|\le B^3t^3e^{Bt}/6$ and a similar bound for $\psi'$.</p>
+$|\psi'''(t)|\le 8B^3=:C_B$: it is a signed third central moment under a tilt, whose centered variable
+has magnitude at most $2B$. Thus $|\psi(t)-\sigma^2t^2/2|\le C_B|t|^3/6$ and
+$|\psi'(t)-\sigma^2t|\le C_Bt^2/2$.</p>
 <p><em>Lower bound.</em> The Gibbs (Donsker&ndash;Varadhan) inequality says $\mathbb{E}_q[f]\le
 \mathrm{KL}(q\|p)+\log\mathbb{E}_p e^{f}$ for every $q\ll p$. Take $f=-d/\lambda$: for every feasible $q$ and every
 $\lambda>0$, $\mathbb{E}_q[d]\ge\mu-\lambda\psi(1/\lambda)-\lambda\varepsilon$. Choose $\lambda=\sigma/\sqrt{2\varepsilon}$:
 the main terms give $\mu-\sigma^2/(2\lambda)-\lambda\varepsilon=\mu-\sigma\sqrt{2\varepsilon}$, and the remainder is at
-most $\lambda B^3e^{B/\lambda}/(6\lambda^3)=O(\varepsilon)$.</p>
+most $C_B/(6\lambda^2)=O(\varepsilon)$.</p>
 <p><em>Upper bound.</em> The exponential tilt $q_t\propto p\,e^{-td}$ has $\mathbb{E}_{q_t}[d]=\mu-\psi'(t)$ and
 $\mathrm{KL}(q_t\|p)=t\psi'(t)-\psi(t)$, which rises continuously from $0$. Pick $t^*$ with $\mathrm{KL}=\varepsilon$. Expanding,
 $t^*=\sqrt{2\varepsilon}/\sigma+O(\varepsilon)$ and $\mathbb{E}_{q_{t^*}}[d]=\mu-\sigma\sqrt{2\varepsilon}+O(\varepsilon)$. Since
@@ -462,7 +607,7 @@ term it drops to $9.1\times10^{-5}$. $\square$</p>
 </details>
 
 <div class="thm"><span class="label">Theorem 2 &mdash; Calibrated radius for sampling error</span>
-<p>Let $d_1,\dots,d_N$ be i.i.d. with the distribution of $d(\theta)$, $\theta\sim p$, bounded as above, and let
+<p>Fix $0<\alpha<1/2$. Let $d_1,\dots,d_N$ be i.i.d. with the distribution of $d(\theta)$, $\theta\sim p$, bounded as above, and let
 $\hat I=I_{\varepsilon_N}(\hat P_N)$ be REIG of their empirical distribution with $\varepsilon_N=z_{1-\alpha}^2/(2N)$. Then</p>
 $$ \Pr\big(\hat I\le I(p,\xi)\big)\;\longrightarrow\;1-\alpha \qquad (N\to\infty). $$
 <p class="plain"><strong>In plain words:</strong> With radius $z^2/(2N)$ and many samples, REIG is approximately a 95% lower bound for the true EIG.</p>
@@ -482,9 +627,9 @@ coverage 94.0&ndash;96.7% against a 95% target.</p>
 <div class="thm"><span class="label">Theorem 3 &mdash; An interval that is valid for any inner budget</span>
 <p>Fix $M\ge1$. Let $d^{\rm L}_i$ be i.i.d. contrastive (PCE) terms and $d^{\rm U}_i$ i.i.d. nested Monte Carlo terms,
 each computed with its <em>own, independent</em> $M$ inner samples, and assume both have finite exponential moments near
-zero (so that Theorem 2 applies). Then</p>
+zero, with nonzero finite variances (so the light-tail extension of Theorem 2 applies). Fix $0<\alpha<1/2$. Then</p>
 $$ \Pr\Big(I_{\varepsilon_N}(\hat P^{\rm L}_N)\;\le\;I(p,\xi)\;\le\;I^{\max}_{\varepsilon_N}(\hat P^{\rm U}_N)\Big)\;\ge\;1-2\alpha-o(1). $$
-<p class="plain"><strong>In plain words:</strong> With independent inner samples and enough outer samples, the interval contains the true EIG about 90% of the time even when each inner estimate is poor. A poor estimate makes the interval wider, not wrong.</p>
+<p class="plain"><strong>In plain words:</strong> With independent inner samples and enough outer samples, the interval has asymptotic coverage at least 90% when $\alpha=0.05$. Inner bias can make it conservative; finite-sample coverage is not guaranteed.</p>
 </div>
 <details open><summary>Proof</summary>
 <p>For every $M$, $\mathbb{E}[d^{\rm L}]\le I(p,\xi)\le\mathbb{E}[d^{\rm U}]$. The left inequality is the PCE lower bound
@@ -522,7 +667,7 @@ fitted prior's plain EIG held in only 3.5&ndash;66%. The bound is conservative, 
 </details>
 
 <div class="thm"><span class="label">Proposition 5 &mdash; Sampling error at a fixed prior radius</span>
-<p>For fixed $\varepsilon_p>0$ with a unique dual solution $\lambda^*$, let
+<p>For i.i.d. exact observations of a fixed bounded function $d$, assume fixed $\varepsilon_p>0$, a unique interior dual optimizer $0<\lambda^*<\infty$, nonzero tilt variance, and the consistency and differentiability conditions required by the functional delta method. Let
 $w=e^{-d/\lambda^*}/\mathbb{E}_p e^{-d/\lambda^*}$ be the worst-case likelihood ratio. Then
 $\sqrt N\big(I_{\varepsilon_p}(\hat P_N)-I_{\varepsilon_p}(p)\big)\to N\big(0,\lambda^{*2}\mathrm{Var}_p(w)\big)$, so
 $I_{\varepsilon_p}(\hat P_N)-z_{1-\alpha}\hat\lambda\,\widehat{\mathrm{sd}}(\hat w)/\sqrt N$ is an asymptotic
@@ -533,8 +678,8 @@ $(1-\alpha)$ lower bound for $I_{\varepsilon_p}(p)$.</p>
 <p>$I_{\varepsilon_p}(P)=\sup_\lambda\{-\lambda\log\mathbb{E}_Pe^{-d/\lambda}-\lambda\varepsilon_p\}$. By the envelope theorem
 its derivative in the direction $\delta_x-P$ is $-\lambda^*(w(x)-1)$, which is its influence function. Hadamard
 differentiability (as in <a class="cite" href="#ref-duchi2021">[7]</a>) and the functional delta method give the limit.
-As $\varepsilon_p\to0$, $\lambda^*\mathrm{sd}(w)\to\sigma$ and the bound reduces to Theorem 2. Our earlier rule
-$\varepsilon_{\rm total}=(\sqrt{\varepsilon_p}+\sqrt{\varepsilon_N})^2$ is its first-order version. Checked in Exp 09B:
+This statement holds $d$ fixed when perturbing its sampling distribution; it does not include the additional error from estimating the reference marginal inside $d$. As $\varepsilon_p\to0$, $\lambda^*\mathrm{sd}(w)\to\sigma$, matching the first-order penalty in Theorem 2. Our earlier rule
+$\varepsilon_{\rm total}=(\sqrt{\varepsilon_p}+\sqrt{\varepsilon_N})^2$ matches the penalty only to leading order as the prior radius becomes small; it is not a proved replacement at an arbitrary fixed prior radius. Checked in Exp 09B:
 coverage 93.0&ndash;97.6% (delta method) and 94.4&ndash;98.0% (combined radius), with nearly identical gaps. $\square$</p>
 </details>
 
@@ -560,9 +705,94 @@ Theorem 4 handles one such case, data.</p>
 which the bound held for every design at once, under the true prior. Right: Proposition 5, delta-method bound (solid)
 against the combined radius (dotted).</figcaption></figure>
 
+<h3 id="finite-gaussian">6.3 A finite-sample extension for a Gaussian prior fitted from data</h3>
+<p><strong>Added Nov 28, 2026.</strong> Theorem 4 is asymptotic. Here is a more specific construction that removes that
+approximation when the true prior is a univariate Gaussian. This is an application of classical Gaussian sampling
+pivots and Monte Carlo ranks, not a claim to have solved the unrestricted open problem or established novelty.
+The radius concerns uncertainty in a prior fitted from <em>real observations of the parameter population</em>.
+Simulations from the assumed prior, or observations of $y$ without observing $\theta$, do not meet this assumption.</p>
+
+<div class="thm"><span class="label">Proposition 7 &mdash; Finite-sample Gaussian prior calibration</span>
+<p>Suppose $X_1,\ldots,X_n$ are i.i.d. from the true prior $q=N(\mu,\sigma^2)$, with unknown
+$\mu\in\mathbb R$, $\sigma>0$, and $n\ge2$. Fit
+$\hat p=N(\bar X,\hat s^2)$ using $\hat s^2=n^{-1}\sum_i(X_i-\bar X)^2$ (the MLE denominator is $n$).
+Then the divergence has the parameter-free distribution</p>
+$$ \mathrm{KL}(q\|\hat p)\;\overset{d}{=}\;
+T_n=\frac12\left[\log\frac Vn+\frac{n+Z^2}{V}-1\right],\qquad
+Z\sim N(0,1),\quad V\sim\chi^2_{n-1},\quad Z\perp V. $$
+<p>Consequently, the $(1-\alpha)$ quantile of $T_n$ is an exact, finite-sample KL-containment radius for every
+$\mu,\sigma$. Two ways to construct a radius without assuming that a numerical quantile is exact follow.</p>
+<p><strong>A deterministic conservative formula.</strong> Let $u=\chi^2_{1,1-\alpha/3}$,
+$v_-=\chi^2_{n-1,\alpha/3}$, $v_+=\chi^2_{n-1,1-\alpha/3}$, and
+$g(v,u)=\tfrac12[\log(v/n)+(n+u)/v-1]$. Set</p>
+$$ \varepsilon_{\rm safe}=\max\{0,g(v_-,u),g(v_+,u)\}. $$
+<p>Then $\Pr(\mathrm{KL}(q\|\hat p)\le\varepsilon_{\rm safe})\ge1-\alpha$ for every $n\ge2$.
+This is conservative; both methods below can produce uninformative performance bounds at small $n$.</p>
+<p><strong>A sharper randomized radius.</strong> Independently draw $B$ copies of $T_n$, let
+$k=\lceil(1-\alpha)(B+1)\rceil\le B$, and take their $k$th smallest value as $\varepsilon_{\rm rank}$.
+Then</p>
+$$ \Pr_{X,\,\text{calibration}}\big(\mathrm{KL}(q\|\hat p)\le\varepsilon_{\rm rank}\big)
+=\frac{k}{B+1}\ge1-\alpha. $$
+<p>For $\alpha=0.05$, $B=999$, $k=950$, the containment probability is exactly $0.95$ in the ideal i.i.d. model.
+This probability averages over <em>both</em> data and fresh calibration randomness. It is not a conditional 95%
+guarantee for one permanently frozen calibration seed.</p>
+<p><strong>REIG consequence.</strong> Either radius yields</p>
+$$ \Pr\!\left( I(q,\xi)\ge\max\{0,I_\varepsilon(\hat p,\xi)-\varepsilon\}
+\quad\text{for every design }\xi\right)\ge1-\alpha. $$
+<p>This is a finite-sample statistical statement for any fixed, correct likelihood with the required information
+quantities finite. It also covers a design chosen after seeing the data, since the event is simultaneous in $\xi$.
+It assumes the population REIG is computed correctly: uncontrolled Monte Carlo or quadrature error is not included.</p>
+</div>
+<details open><summary>Proof in four steps</summary>
+<p><strong>1. Identify the pivot.</strong> Gaussian sampling theory gives independent
+$Z=\sqrt n(\bar X-\mu)/\sigma\sim N(0,1)$ and
+$V=n\hat s^2/\sigma^2\sim\chi^2_{n-1}$. Substitute these in
+$\mathrm{KL}(q\|\hat p)=\tfrac12[\log(\hat s^2/\sigma^2)+(\sigma^2+(\bar X-\mu)^2)/\hat s^2-1]$
+to obtain $T_n$.</p>
+<p><strong>2. Prove the deterministic bound.</strong> By a union bound, the event
+$Z^2\le u$, $v_-\le V\le v_+$ has probability at least $1-\alpha$.
+For fixed $v$, $g(v,z^2)$ increases in $z^2$, and
+$\partial g(v,u)/\partial v=(v-n-u)/(2v^2)$.
+Thus $g$ has a single minimum, so its maximum on $[v_-,v_+]$ occurs at an endpoint.
+On this event $T_n\le\varepsilon_{\rm safe}$.</p>
+<p><strong>3. Prove the rank bound.</strong> The actual divergence and the $B$ independent simulated pivots are
+$B+1$ i.i.d. continuous random variables. The actual divergence has a uniform rank among them; it falls below the
+$k$th calibration order statistic precisely when its rank is at most $k$. The probability is $k/(B+1)$.
+This is the classical Monte Carlo rank argument
+<a href="https://cirano.qc.ca/files/publications/2003s-33.pdf">(Dufour, Khalaf and Beaulieu, Appendix A)</a>.</p>
+<p><strong>4. Transfer containment to EIG.</strong> On $\mathrm{KL}(q\|\hat p)\le\varepsilon$, use Go and Isaac's
+identity (eq. 10) and data processing, exactly as in Theorem 4:
+$I(q,\xi)=I_{\rm aff}(q,\xi;\hat p)-\mathrm{KL}(q_y\|\hat p_y)
+\ge I_\varepsilon(\hat p,\xi)-\varepsilon$. EIG is nonnegative, so clipping the lower bound at zero is valid.
+The containment event is the same for every $\xi$. $\square$</p>
+</details>
+
+<div class="table-scroll"><table>
+<thead><tr><th>Real observations $n$</th><th>Asymptotic radius coverage</th><th>Rank radius coverage</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>75.21%</td><td>95.17%</td></tr>
+<tr><td>10</td><td>84.69%</td><td>95.18%</td></tr>
+<tr><td>30</td><td>91.60%</td><td>95.02%</td></tr>
+<tr><td>100</td><td>93.98%</td><td>95.07%</td></tr>
+</tbody></table></div>
+<p>Exp 11 uses 20,000 independent trials per sample size, fresh $B=999$ calibration pivots per trial, and measures
+<strong>KL containment directly</strong>, rather than the more conservative EIG-bound event.
+The CSV includes binomial Monte Carlo uncertainty intervals. The identity was also checked against KL computed from
+raw Gaussian datasets at several means and scales. These numerical checks support the proof; they do not replace it.</p>
+<figure><img src="figures/11_finite_sample_prior.png" alt="Finite-sample Gaussian KL radius: coverage and radius size">
+<figcaption>Left: KL-containment coverage with 95% Monte Carlo uncertainty intervals. Right: the size of the radius.
+The deterministic method is conservative; the rank method has a finite-sample marginal guarantee.</figcaption></figure>
+<p><strong>Coverage does not ensure usefulness.</strong> The median rank radius is about 2.85 at $n=5$, 0.65 at $n=10$, and 0.13 at $n=30$. Subtracting a large radius from REIG can make the clipped lower bound zero. Even at $n=30$ usefulness depends on the likelihood and design: there is no universal practical sample-size threshold.</p>
+<p><strong>What this does not solve.</strong> The true prior must be Gaussian and the observations must really come from
+it. A uniform-prior negative control in Exp 11 deliberately violates this condition and checks the resulting failure.
+This does not calibrate an arbitrary subjective prior, tolerate arbitrary family misspecification, or control a noisy
+REIG computation. The statistical building blocks are classical, the application has not been expert-reviewed,
+and no novelty claim is made.</p>
+
 <!-- ============================================================ -->
 <h2 id="s6"><span class="num">7</span>Discussion and conclusions</h2>
 
+<p><strong>Q01 status.</strong> We now have a conditional consistency argument for the implemented finite-design selector. The fresh-seed equal-work experiment does not establish the required nominal-quality gain over zero radius. The assigned problem is therefore not solved. The Gaussian containment result is a separate restricted result.</p>
 <p>What we learned:</p>
 <ul>
   <li><strong>$\varepsilon$ has two jobs.</strong> It is meant to cover prior misspecification, but in practice it also
@@ -574,12 +804,10 @@ against the combined radius (dotted).</figcaption></figure>
       intervals tight enough to confirm REIG's design choice at every radius but one.</li>
   <li><strong>"Robust" needs a definition.</strong> Maximizing the worst-case EIG and minimizing regret (over the priors
       we tested) chose different sensors in the same problem.</li>
-  <li><strong>Part of the open question has a principled, conditional answer.</strong> For sampling error, the radius should be
-      $z^2/(2N)$, not a fixed number. It turns REIG into a confidence bound, makes the paper's two-estimator idea into an
-      interval with guaranteed coverage, and supports design choices that refuse to guess. For prior error, Section 6
+  <li><strong>Part of the open question has a principled, conditional answer.</strong> For a nominal EIG sampling-coverage target, $z^2/(2N)$ provides an asymptotic calibration under the stated assumptions. The interval and paired decisions inherit asymptotic, rather than exact finite-sample, guarantees. For prior error, Section 6
       gives an asymptotic rule when the prior was fitted from data with a correctly specified family, and shows that,
       under stated conditions, simulation alone cannot supply such a rule. General prior misspecification remains
-      open.</li>
+      open. Proposition 7 gives finite-sample containment in the correctly specified Gaussian case, averaging over calibration randomness for the rank method.</li>
   <li><strong>Pairing an over- and under-estimator gives a usable radius.</strong> The crossing rule gave the
       most accurate EIG estimates we tried on our toy problems, which supports the paper's suggestion. A more accurate
       estimate did not always mean a better design choice, though (Section 5.5, $M=5$).</li>
@@ -603,10 +831,12 @@ against the combined radius (dotted).</figcaption></figure>
 
 <p>Future directions:</p>
 <ul>
-  <li>Test the crossing rule on the paper's benchmarks and with learned (variational) estimators.</li>
+  <li>Improve the discrepancy rule or allocate the model budget differently, then freeze a new plan and test nominal-regret gains on untouched seeds and broader models at equal work.</li>
+  <li>Extend the consistency argument to unbounded likelihood ratios and continuous design spaces.</li>
+  <li>Test on the paper's benchmarks and with learned (variational) estimators.</li>
   <li>A finite-sample version of the calibrated radius (for example via a bootstrap) for skewed $d(\theta)$.</li>
   <li>Eliciting $\varepsilon_p$ for subjective priors, for example from disagreement between experts or an "effective
-      sample size" for the prior, which Theorem 4 turns into a radius.</li>
+      sample size" for the prior. Such an interpretation is a heuristic and does not inherit Theorem 4's real-data coverage guarantee.</li>
   <li>Using the second-order term $\kappa_3\varepsilon/(3\sigma^2)$ to correct coverage for skewed $d(\theta)$.</li>
   <li>Compare REIG with regret-based robust design on problems with many candidate designs.</li>
 </ul>
@@ -628,10 +858,16 @@ against the combined radius (dotted).</figcaption></figure>
       likelihood approach. <em>Mathematics of Operations Research</em>, 46(3):946&ndash;969, 2021.
       <a href="https://arxiv.org/abs/1610.03425">arXiv:1610.03425</a></li>
   <li id="ref-vdv1998">A. W. van der Vaart. <em>Asymptotic Statistics</em>. Cambridge University Press, 1998.</li>
+  <li id="ref-huan-survey">X. Huan, J. Jagalur and Y. Marzouk. Optimal experimental design: Formulations and computations.
+      <em>Acta Numerica</em> 33 (2024), 715–840. April 29, 2026 arXiv revision, Section 6.1.
+      <a href="https://arxiv.org/html/2407.16212v2">arXiv:2407.16212v2</a></li>
+  <li id="ref-abdulsamad2026">H. Abdulsamad, S. Iqbal, C. A. Naesseth, T. Matsubara and A. Corenflos.
+      Maximin Robust Bayesian Experimental Design. November 8, 2026 revision.
+      <a href="https://arxiv.org/abs/2603.14094v3">arXiv:2603.14094v3</a></li>
 </ol>
 
 <footer>All figures can be reproduced from the repository with
-<code>for f in experiments/0*.py; do python "$f"; done</code> (about 20 minutes). Built as a single static HTML page and hosted on GitHub Pages.</footer>
+<code>for f in experiments/[0-9][0-9]_*.py; do python "$f"; done</code> (about 20 minutes). Built as a single static HTML page and hosted on GitHub Pages.</footer>
 </div>
 </main>
 </body>

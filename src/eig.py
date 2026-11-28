@@ -173,14 +173,20 @@ def crossing_estimate(d_up, d_lo, hi=2.0, iters=40):
 # ---------- calibrated radii (Exp 07) ----------
 
 def eps_stat(n, alpha=0.05):
-    """KL radius that turns REIG of n i.i.d. samples into a one-sided (1 - alpha)
-    lower confidence bound for their mean.
+    """Asymptotic KL calibration for a one-sided (1 - alpha) lower bound.
+
+    Requires iid terms, nonzero variance and suitable moments. It is not a
+    finite-sample coverage guarantee.
 
     Small-eps expansion of the KL-ball worst case (cf. Duchi, Glynn & Namkoong 2021):
         inf_{KL(q||p_n) <= eps} E_q[d] = mean(d) - sqrt(2 eps Var(d)) + O(eps)
     Matching mean(d) - z_{1-alpha} sd(d)/sqrt(n) gives eps = z^2 / (2n).
     """
     from scipy.stats import norm
+    if isinstance(n, bool) or not isinstance(n, (int, np.integer)) or n < 1:
+        raise ValueError("n must be a positive integer")
+    if not 0 < alpha < 0.5:
+        raise ValueError("one-sided calibration requires 0 < alpha < 0.5")
     return norm.ppf(1 - alpha) ** 2 / (2 * n)
 
 
@@ -198,8 +204,9 @@ def eig_interval(d_lo, d_up, alpha=0.05):
     Each side should hold with prob >= 1 - alpha as n grows, for ANY inner budget M,
     because the inner bias only pushes each side further out. Needs i.i.d. d_i
     (independent inner samples per theta: use d_samples_indep)."""
-    e = eps_stat(len(d_lo), alpha)
-    return reig_dual(d_lo, e)[0], reig_max_dual(d_up, e)[0]
+    e_lo = eps_stat(len(d_lo), alpha)
+    e_up = eps_stat(len(d_up), alpha)
+    return reig_dual(d_lo, e_lo)[0], reig_max_dual(d_up, e_up)[0]
 
 
 def d_samples_indep(x, n1=200, n2=1, m=20, s_theta=1.0, s_noise=1.0,

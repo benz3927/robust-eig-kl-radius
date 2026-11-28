@@ -16,6 +16,23 @@ How should the radius `eps` be chosen? Too small gives little protection against
 wrong prior or a noisy estimator; too large makes the design overly cautious.
 The paper leaves this open (Sec. 8).
 
+## Assigned Q01 target and current status
+
+Q01 asks for a radius chosen using nominal simulations with (i) nominal-design
+consistency and (ii) a regime of benefit over zero and prespecified fixed radii
+at equal TOTAL model-likelihood evaluations, including tuning and validation.
+Exact EIG may be used for external assessment, not tuning.
+
+- **Conditional progress on (i):** blog Proposition 8 proves a finite-design regret
+  bound for the implemented capped common-radius rule under bounded positive
+  likelihoods, finite outcomes, joint increasing N/M and controlled optimizer error.
+- **(ii) remains unestablished:** Exp 12 uses fresh seeds, explicit equal work,
+  all declared fixed baselines and a budget-reallocated zero-radius comparator.
+  Its adjusted gain intervals against zero include zero in all three main settings.
+- **Separate side result:** Proposition 7 gives finite-sample containment for a
+  Gaussian prior fitted from real parameter observations. It does not answer the
+  nominal-simulation core. Proposition 6 does not prove that core impossible.
+
 ## Layout
 ```
 src/eig.py            EIG / REIG estimators, closed forms for the linear-Gaussian model
@@ -37,17 +54,19 @@ docs/                 the blog (GitHub Pages)
 | `04_eps_calibration.py` | Exploratory rule: choose eps where REIG of an upper-bound estimator meets REIG-max of a lower-bound estimator |
 | `05_competing_designs.py` | Sharp vs broad sensor: where does the robust choice flip, and does REIG agree with the real worst case? |
 | `06_noisy_design_choice.py` | With noisy EIG estimates, which method picks the nominal-best sensor most often? |
-| `07_calibrated_radius.py` | Does eps = z^2/(2N) make REIG a calibrated confidence bound, and does [REIG(PCE), REIG_max(NMC)] cover EIG at any M? (~8 min) |
+| `07_calibrated_radius.py` | Does eps = z^2/(2N) make REIG a calibrated confidence bound, and does the PCE/NMC interval approach its target coverage for fixed M as N grows? (~8 min) |
 | `08_paired_certified_choice.py` | Certified design choice from a paired, calibrated lower bound on the EIG difference (~1 min) |
 | `09_theory_checks.py` | Theorem 4 (prior fitted from data, eps_p = chi2_k/(2 n0)) and Proposition 5 (delta-method bound) (~7 min) |
 | `10_symbolic_check.py` | Symbolic (sympy) derivation of the expansion behind Theorem 1, incl. the 2nd-order term (seconds; needs `pip install sympy`) |
+| `11_finite_sample_prior.py` | Finite-sample Gaussian prior-containment radii and a misspecification negative control |
+| `12_equal_work_selection.py` | Fresh-seed equal-likelihood-work nominal-regret comparison, including all failed comparisons |
 
 ## Setup
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-for f in experiments/0*.py; do python "$f"; done
+for f in experiments/[0-9][0-9]_*.py; do python "$f"; done
 ```
 
 ## Notes on the estimators
@@ -60,3 +79,44 @@ for f in experiments/0*.py; do python "$f"; done
 - Work on a branch, merge through a pull request.
 - Fix random seeds; note the exact command that made each figure.
 - Log every AI session in `ai_log/` (copy `ai_log/TEMPLATE.md`).
+
+## Finite-sample Gaussian prior extension (Nov 28)
+
+Run `python experiments/11_finite_sample_prior.py` for a finite-sample alternative
+to the asymptotic prior-fit radius. `src/finite_sample.py` provides a conservative
+deterministic radius and an exact-marginal Monte Carlo rank radius. Both require
+real iid observations from a correctly specified univariate Gaussian prior.
+The local blog's Proposition 7 gives the proof and distinguishes KL-containment
+coverage from EIG-bound coverage. A uniform-prior negative control demonstrates
+failure under misspecification. This does not solve general radius selection.
+
+## What the project establishes
+
+- Sampling calibration: asymptotic coverage for nominal EIG, given iid terms,
+  suitable moments, and fixed inner budgets. This is not a finite-sample guarantee.
+- Gaussian prior fitting: finite-sample KL containment from real iid observations
+  of the parameter population when the Gaussian family is correct. Rank-radius
+  coverage averages over data and calibration randomness; the deterministic
+  alternative is conservative.
+- Containment transfers to a simultaneous population EIG lower bound. Numerical
+  REIG approximation error is separate, and a statistically valid bound may be zero.
+- The crossing rule and combined-radius formula remain exploratory/heuristic.
+  General prior misspecification, reliable equal-work benefit, optimal design-regret
+  calibration, and novelty are not resolved by these results. See the blog's scope table and Proposition 7.
+
+## Presentation and verification
+
+- `presentation/output/Q01_Final_Project_Revised.pptx`: 15 main slides, one reference slide,
+  five optional backups, and speaker notes. Authors: Shangqing Wei,
+  Jiawei Zheng, Benjamin Zhao. Contributions are described as joint discussion.
+- `presentation/REHEARSAL.md`: timing, likely questions, and the research status.
+- `SLIDES_OUTLINE.md`: synchronized outline.
+- Run `python -m unittest discover -s tests -v` for independent primal/dual,
+  exact-control, likelihood-budget and calibration checks.
+- `research/q01_confirmation_plan.json` freezes the Exp 12 comparison. All 36
+  exploratory pilots are in `results/pilot/12_channel_search.json`.
+- `results/12_equal_work_metadata.json` records budget accounting and limits.
+  `results/environment_2026-11-28.json` records package versions.
+
+The late-course announcement sets presentation Dec 7 and blog submission Dec 11,
+2026. The final handoff does not automatically commit, push, or submit anything.

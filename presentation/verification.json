@@ -1,0 +1,27 @@
+{
+  "deck": "presentation/output/Q01_Final_Project_Revised.pptx",
+  "sha256": "e8fa3d1cc71b887e8dce930d883fc057b4e5482a470e32e3ab00143c39c56d36",
+  "slides": 21,
+  "native_tables": 3,
+  "notes": 17,
+  "package_checks": "pass",
+  "layout_checks": "pass",
+  "first_party_reimport": "pass",
+  "visual_review": "all 21 slides rendered via LibreOffice and inspected (Nov 28, Claude)",
+  "native_powerpoint_ui_tested": false,
+  "regression_scripts": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "10"
+  ],
+  "regression_csv_matches": 9,
+  "unit_tests": 7,
+  "mathjax_errors": 0,
+  "desktop_and_mobile_no_page_overflow": true,
+  "previous_deck": "presentation/output/Q01_Final_Project.pptx (superseded, kept for comparison)"
+}
