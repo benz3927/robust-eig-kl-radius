@@ -90,3 +90,76 @@ Random class: each design is a random 4-state, 4-outcome channel with random str
 - Anderson and Philpott (2022), Improving sample average approximation using distributional robustness, INFORMS J. Optimization.
 - Van Parys, Mohajerin Esfahani and Kuhn (2021), From data to decisions: distributionally robust optimization is optimal, Management Science 67(6). arXiv 1704.04118.
 I read abstracts and summaries of these, not the full proofs.
+
+---
+
+# Addendum, same day: the three open items
+
+Status: written by Claude, **not reviewed by a person**. Model level and exploratory. Notation as above, u = N^(-1/2).
+
+## Proposition 10 (rate, with constants). Derivation; remainder bounds not written out.
+
+Let phi, Phi be the standard normal density and distribution function. Define
+- a_K = integral of phi(z)^2 Phi(z)^(K-2) dz,  J_K = integral of z phi(z)^2 Phi(z)^(K-2) dz,
+- A = (J_K / tau^2) * sum over pairs of (sigma_k - sigma_j)^2 (sigma_k + sigma_j),
+- B = (a_K / (2 tau)) * sum over pairs of (sigma_k - sigma_j)^2.
+
+Then for lam of order u:  V(lam) - V(0) = lam A u^3 - lam^2 B u^2 + smaller terms. So
+
+- best lam ~ (A / 2B) N^(-1/2),
+- best radius eps* ~ A^2 / (8 B^2 N^2),
+- best gain ~ A^2 / (4 B N^2),
+- zero-radius regret ~ a_K (K-1) sum sigma_k^2 / (2 tau N).
+
+Derivation.
+1. Linear term: take the exact V'(0) of Prop 9 and let u -> 0. Then f_k -> N(m, tau^2) density and w_j - w_k ~ u^2 (sigma_k^2 - sigma_j^2)/tau^2. This gives A u^3.
+2. Quadratic term: at leading order a wrong choice needs the two best designs to be within O(u). For a pair with true gap g > 0 the loss is g * P(wrong). The gap density near 0 is flat, equal for both orders of the pair, with total a_K / tau per pair. With c = lam (sigma_k - sigma_j)/rho and rho^2 = sigma_k^2 + sigma_j^2, the pair regret is u^2 rho^2 (a_K/tau) * integral_0^inf t [Phi(c - t) + Phi(-c - t)] dt = u^2 (a_K / 2 tau)(rho^2 + lam^2 (sigma_k - sigma_j)^2). The integral equals (1 + c^2)/2 exactly. Summing gives the regret formula and B.
+3. For K = 3: a_3 = 1/(4 sqrt(pi)) and J_3 = 1/(4 sqrt(3) pi), in closed form.
+
+Check against exact quadrature (results/17_rates.txt): at N = 4096 the formulas for lam*, gain and regret agree with the exact values to 3 or 4 digits for K = 3, 10, 30. The agreement improves as N grows, as an asymptotic formula should.
+
+What is missing for a full proof: a uniform bound on the "smaller terms" (three-way near ties and the next term of the gap density).
+
+## Estimator bias
+
+Add a bias b_k to each score, independent of mu. The leading pair cost becomes (a_K / 2 tau) * sum over pairs of (lam u (sigma_k - sigma_j) - (b_k - b_j))^2. So
+
+- best lam u = slope_b + A/(2BN), where slope_b = sum (sigma_k - sigma_j)(b_k - b_j) / sum (sigma_k - sigma_j)^2,
+- in words: sqrt(2 eps*) is the regression slope of bias on spread across designs, plus the small curse term,
+- gain over zero radius ~ B (lam_b + lam_c)^2 / N. This is first order when the slope is not zero.
+
+Check: with b_k = 0.5 s_k, exact best lam = 0.841 = 0.500 (bias) + 0.341 (curse). Predicted gain 2.17e-3, exact 2.08e-3.
+
+Limits. A radius can remove only the part of the bias that is proportional to spread. Direct bias correction would remove more, but it is not a radius rule. In real EIG the bias is also linked to the EIG itself, and then it can help selection (seen in Exp 12). That case is not covered.
+
+## Estimated spreads
+
+Simulation, K = 10 (results/17_adaptive_rule.txt), gain as a share of zero-radius regret:
+
+- Gaussian traces. Estimating the spread costs gain at small N (tau = 0.5, N = 8: 13.1% with the true spread, 4.8% with the estimate). For N >= 64 the loss is small (5.26% vs 4.94%; 1.67% vs 1.65%).
+- Skewed traces (gamma, skewness 1). The estimated spread gives a larger gain than the true spread: 18.1% vs 5.9% at N = 16, and 5.5% vs 1.4% at N = 64.
+- Reason (derived, checked roughly): for skewed samples the sample spread is positively correlated with the error of the sample mean. Subtracting it acts as a control variate. Var(mean - c * sd_hat) = (sigma^2/N)(1 - c*skew + c^2 (kurt - 1)/4). This adds A_skew = skew * (zero-radius regret * N) to A, and it works for K = 2 also. Predicted gain at N = 64 for the lam used: 6.1%; simulated 5.5%.
+
+So the first-order coefficient has four parts: optimizer's curse (K >= 3), skewness of d(theta), the link between EIG and spread (either sign), and the bias slope.
+
+## A data-driven radius rule (model level)
+
+Rule, fixed before the run:
+- tau_hat^2 = max(variance of the K scores - mean of sd_hat_k^2 / N, 1e-12),
+- lam_hat = min(1, (J_K / a_K) * R_hat / (tau_hat sqrt(N))), R_hat = sum D^2 S / sum D^2 over pairs of sd_hat,
+- eps_hat = lam_hat^2 / (2N).
+
+It uses only the scores. It does not use the skewness or bias terms.
+
+Result, 4,000,000 paired replicates per cell, tau in {0.5, 1, 2}, N in {8, 16, 64, 256}:
+- Against zero radius: better in 11 of 12 cells. Worse in one (tau = 2, N = 8: -0.75%). At tau = 2, N = 64 the gain is not clear (z = 1.5).
+- Against fixed radii 0.01, 0.05, 0.2: better than all three in every cell with N >= 64. At N = 8 and 16 the best fixed radius often beats it (for example tau = 1, N = 16: fixed 0.01 gives +4.5%, the rule +2.3%).
+- Every fixed radius becomes much worse than zero as N grows (fixed 0.01 at N = 256: -50% to -68%).
+
+Reading: in this model, on the range N >= 64 and tau in {0.5, 1, 2}, the rule beats zero and the three fixed radii, with gains of 0.1% to 3.5% of the regret. This is the shape of Q01's benefit condition, in a model. It is not a result about real EIG estimators, it was not pre-registered, and consistency follows only heuristically (eps_hat is of order N^(-2) when tau_hat is bounded away from 0).
+
+## Still not done
+
+- Remainder bounds for Prop 10.
+- A test on real EIG scores. It must use a class where the four parts above are measured first, and a plan written before the run.
+- Adding the skewness and bias terms to the rule.
