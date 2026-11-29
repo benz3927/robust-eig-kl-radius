@@ -8,7 +8,7 @@ Written November 29, 2026 by Claude. **Not yet reviewed by a person.** Each resu
 - **Benefit needs a class assumption.** The sign depends on how EIG and score spread are linked across designs.
 - **Under a favourable assumption a small radius helps (Prop 9), but the gain is small (Prop 10).** Best radius about c/N^2 on a fixed class.
 - **Limit theorem for real estimators (Theorem 11, proof sketch).** On a local class the schedule eps_N = lam^2/(2N) beats zero and every fixed radius in the limit.
-- **One pre-registered run on real simulated EIG scores (Exp 18): CONFIRMED** on one class, N = 240 and 480. Gain about 4% of the regret.
+- **Two pre-registered runs on real simulated EIG scores (Exp 18, Exp 19): CONFIRMED** on one class family, N = 240 and 480. Gain about 3 to 4% of the regret. A per-instance estimate of the radius adds nothing over the schedule 1/(2N).
 - **Q01 is not solved in general.** This is a partial answer to its benefit condition.
 
 ## 1. Setup and model
@@ -92,7 +92,7 @@ Status: exploratory simulation, 4,000,000 paired replicates per cell.
 - tau_hat^2 = max(variance of the K scores - mean of sd_hat_k^2/N, 1e-12); lam_hat = min(1, (J_K/a_K) R_hat/(tau_hat sqrt(N))); eps_hat = lam_hat^2/(2N).
 - Against zero radius: better in 11 of 12 cells; worse at tau = 2, N = 8.
 - Against fixed 0.01, 0.05, 0.2: better than all three for N >= 64; often worse than the best fixed radius at N = 8, 16.
-- Not tested on real EIG scores.
+- Tested on real EIG scores in Exp 19 (Section 8b).
 
 ## 7. Theorem 11: local asymptotic benefit for real estimators
 
@@ -136,12 +136,26 @@ Gain over zero: 4.6% of regret at N = 240, 4.1% at N = 480. All fixed radii were
 
 Limits: constant tuned by pilots on the same class; local class; N < 240 excluded; small gain.
 
+## 8b. Exp 19: per-instance plug-in radius on real scores
+
+Rule of Section 6, unchanged. Class of Exp 18 at difficulty scales 1 and 2; N = 240, 480. Plan `research/q01_plan_exp19.md`, pushed as df70db0 before the run; one run; seed 20261211; `results/19_confirmation.json`. **CONFIRMED.**
+
+| Plug-in rule against | Mean gain over four cells (nats) | z |
+|---|---|---|
+| zero radius | +0.000139 | +5.5 |
+| fixed 0.01 | +0.000591 | +19.6 |
+| fixed 0.05 | +0.002759 | +56.8 |
+| fixed 0.2 | +0.005708 | +91.2 |
+
+- Rule minus the schedule 1/(2N): z = 0.03. The rule is at its cap in 99% of instances at scale 1 and 74% at scale 2. The per-instance estimate adds nothing over the schedule.
+- Per-cell gain over zero: 3.4%, 4.2%, 3.2% of regret, and 0.3% (z = 0.2) for scale 2 at N = 480.
+
 ## 9. Where Q01 stands
 
 - Consistency: Prop 8 (blog), conditional; the bound is loose at practical budgets.
 - Benefit in general: false (Prop 12).
-- Benefit on a suitable class: limit theorem (sketch) and one confirmed run.
-- Open: a fixed class at all budgets (needs expansions finer than the CLT); a per-instance data-driven radius on real scores; remainder bounds for Prop 10; human review of everything here.
+- Benefit on a suitable class: limit theorem (sketch) and two confirmed runs.
+- Open: a fixed class at all budgets (needs expansions finer than the CLT); a per-instance radius that does better than the simple schedule; remainder bounds for Prop 10; human review of everything here.
 
 ## Files
 

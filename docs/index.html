@@ -658,10 +658,28 @@ better only from $N = 240$. So the claim covers $N = 240$ and $N = 480$ only. We
 zero radius is 4.6% of the zero-radius regret at $N = 240$ and 4.1% at $N = 480$. All three fixed radii were worse
 than zero at both budgets, at equal likelihood evaluations.</p>
 
+<p><strong>A radius estimated from each instance (Exp 19).</strong> The Exp 18 constant was tuned by pilots. So we
+also tested a plug-in rule that estimates the radius from the scores of each instance. The rule was written during
+the model work, before any real-score run on this class. We added an easier version of the class (EIG differences
+twice as large), wrote a plan (<code>research/q01_plan_exp19.md</code>), pushed it, and ran once.</p>
+<table>
+<tr><th>Plug-in rule compared with</th><th>Mean gain over four cells (nats)</th><th>One-sided z</th></tr>
+<tr><td>zero radius</td><td>+0.000139</td><td>+5.5</td></tr>
+<tr><td>fixed 0.01</td><td>+0.000591</td><td>+19.6</td></tr>
+<tr><td>fixed 0.05</td><td>+0.002759</td><td>+56.8</td></tr>
+<tr><td>fixed 0.2</td><td>+0.005708</td><td>+91.2</td></tr>
+</table>
+<p>The criterion is met: <strong>confirmed</strong>. But the per-instance estimate did not add anything. On the
+original class the rule was at its upper limit in 99% of instances, where it equals the schedule
+$\varepsilon_N = 1/(2N)$. On the easier class it was below the limit in 26% of instances, and it was not different
+from the schedule (overall difference z = 0.03). Eight noisy scores are too few to estimate the difficulty of one
+instance. The gain over zero radius was 3.2% to 4.2% of the regret in three cells and 0.3% (not clear) in the fourth,
+the easier class at $N = 480$.</p>
+
 <div class="finding"><span class="label">Finding 8 &mdash; A benefit on one class and range; none in general</span>
 On one constructed class and two budgets, a radius schedule that uses only nominal simulations selected designs with
 higher nominal EIG than zero radius and than three fixed radii. This is a partial, positive answer to Q01's benefit
-requirement. Its limits: the gain is small (about 0.0002 nats); the constant was tuned by pilots on the same class;
+requirement. A second pre-registered run with a rule fixed before the real-score work gave the same result on a wider class. Its limits: the gain is small (about 0.0002 nats); the constant was tuned by pilots on the same class;
 the class is local; budgets below 240 are excluded; the rule is a schedule, not a radius estimated from each
 instance; and the theorem is a sketch that no person has reviewed. Proposition 12 shows that no such benefit can hold
 on every class.</div>
