@@ -26,9 +26,15 @@ Exact EIG may be used for external assessment, not tuning.
 - **Conditional progress on (i):** blog Proposition 8 proves a finite-design regret
   bound for the implemented capped common-radius rule under bounded positive
   likelihoods, finite outcomes, joint increasing N/M and controlled optimizer error.
-- **(ii) remains unestablished:** Exp 12 uses fresh seeds, explicit equal work,
-  all declared fixed baselines and a budget-reallocated zero-radius comparator.
-  Its adjusted gain intervals against zero include zero in all three main settings.
+- **Restricted evidence on (ii):** Exp 12--15 did not establish the full gain on their first class.
+  Exp 19 supports benefit on a constructed local family. Exp 20 tests one fixed mixture
+  at two budgets with exact realized-channel EIG assessment; see blog Section 5.11 and
+  `results/20_fixed_class/confirmation.json`. Reference-protocol likelihood costs are
+  distinguished from cached implementation calls. This is a restricted solution candidate,
+  with numerical-tolerance and expert-review qualifications, not a general solution.
+- **Same-rule proof:** Proposition 13 covers the tested capped plug-in formula with exact
+  evidence. `src/radius_rules.py` supplies the previously missing degenerate-data fallback
+  and a tolerance-controlled selector; this is distinct from the frozen experiment kernel.
 - **Separate side result:** Proposition 7 gives finite-sample containment for a
   Gaussian prior fitted from real parameter observations. It does not answer the
   nominal-simulation core. Proposition 6 does not prove that core impossible.

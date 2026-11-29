@@ -1,0 +1,6 @@
+{
+  "explicit_oracle_calls": 2160,
+  "formula": 2160,
+  "max_cached_score_difference": 0.0,
+  "interpretation": "Cached score is algebraically equivalent to the explicitly charged oracle algorithm; cached implementation itself avoids these repeated calls."
+}

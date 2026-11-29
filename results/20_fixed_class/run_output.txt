@@ -1,0 +1,9 @@
+completed cell 1: N=240, tau=0.0121, gain_vs_zero=0.000224556
+completed cell 0: N=240, tau=0.0086, gain_vs_zero=0.000116173
+completed cell 2: N=240, tau=0.0172, gain_vs_zero=0.000190386
+completed cell 3: N=240, tau=0.0243, gain_vs_zero=0.000045920
+completed cell 4: N=480, tau=0.0086, gain_vs_zero=0.000234005
+completed cell 5: N=480, tau=0.0121, gain_vs_zero=0.000141110
+completed cell 6: N=480, tau=0.0172, gain_vs_zero=0.000014083
+completed cell 7: N=480, tau=0.0243, gain_vs_zero=-0.000044555
+CONFIRMED

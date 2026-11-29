@@ -1,0 +1,12 @@
+{
+  "verdict": "CONFIRMED",
+  "frozen_hashes": "match",
+  "output_hashes": "match",
+  "unique_cells": 8,
+  "instances": 72000,
+  "same_tau_mixture_at_both_budgets": true,
+  "normal_IUT_p": 3.3597836113927777e-11,
+  "clipped_designs": 1,
+  "max_target_vs_realized_error": 0.009561414372848819,
+  "simulation_rerun": false
+}

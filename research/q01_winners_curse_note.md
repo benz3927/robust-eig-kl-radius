@@ -34,7 +34,7 @@ Proof.
 Consequences.
 - No radius rule beats zero radius on every nondegenerate class.
 - Mirror class (B better): every positive radius is at least as good as zero on every sample.
-- The scores do not show which of the two classes holds. A benefit result must state a class assumption.
+- This monotonicity argument does not establish statistical indistinguishability of favorable and unfavorable classes. A benefit result must state its model class. See `research/q01_prop12_realizable_example.md` for an actual eight-state EIG construction and the shared tie-breaking convention.
 
 Check (one setting): N = 60, 200000 replicates, eps = 0.0005, the repo's robust mean. Zero radius picked A in 63.99%, the robust rule in 54.78%, and never when zero radius did not.
 
@@ -96,7 +96,7 @@ Status: exploratory simulation, 4,000,000 paired replicates per cell.
 
 ## 7. Theorem 11: local asymptotic benefit for real estimators
 
-Status: proof sketch.
+Status: proof sketch. **Correction:** see `research/q01_local_limit_corrected.md` for feasible truncated perturbations, the exact-inverse requirement and the additional unique-base-winner condition for each fixed-radius comparator. The latter is essential; the unconditional zero-limit claim below must be read with that assumption.
 
 Setting: K >= 3; scores are means of N independent, bounded, unbiased terms with spreads sigma_k, not all equal; EIG of design k is mu0 + tau0 xi_k/sqrt(N) with xi_k iid N(0,1) independent of the noise and of the spreads; eps_N = lam^2/(2N).
 
@@ -150,12 +150,33 @@ Rule of Section 6, unchanged. Class of Exp 18 at difficulty scales 1 and 2; N = 
 - Rule minus the schedule 1/(2N): z = 0.03. The rule is at its cap in 99% of instances at scale 1 and 74% at scale 2. The per-instance estimate adds nothing over the schedule.
 - Per-cell gain over zero: 3.4%, 4.2%, 3.2% of regret, and 0.3% (z = 0.2) for scale 2 at N = 480.
 
-## 9. Where Q01 stands
+## 8c. Check against the wording of Q01
 
-- Consistency: Prop 8 (blog), conditional; the bound is loose at practical budgets.
-- Benefit in general: false (Prop 12).
-- Benefit on a suitable class: limit theorem (sketch) and two confirmed runs.
-- Open: a fixed class at all budgets (needs expansions finer than the CLT); a per-instance radius that does better than the simple schedule; remainder bounds for Prop 10; human review of everything here.
+A second AI review named three gaps. Answers:
+
+**Proposition 13 (audited conditional consistency).** For the exact-evidence estimator, finite K,
+independent unbiased outer terms in a common interval of length R, and radius at most eps_bar_N,
+regret is at most 2R sqrt(log(2K/delta)/(2N)) + R sqrt(eps_bar_N/2) + 2 eta_N + t_N.
+Here eta_N bounds numerical robust-score errors and t_N is design optimization tolerance.
+Both tested rules have eps_bar_N=1/(2N). Consistency follows on each fixed instance when numerical
+tolerances vanish. See `research/q01_prop13_audit.md` for the full proof and implementation scope.
+A global range R=log(1576), valid even in clipped tails, replaces the unsupported global use of 3.9--5.2.
+
+**Numerical audit.** 48 primal/dual checks passed with maximum gap below 1e-13.
+The separate `src/robust_certificate.py` supports a requested numerical interval width;
+80 further comparisons passed at width 1e-10. Floating-point checks are not formal verification.
+The frozen experiment solver is unchanged.
+
+**Cost qualification.** The 172,800/345,600 figures are reference-protocol likelihood charges;
+actual code caches finite tables, so these are not measured actual-call counts. All rules share traces
+and calibration has zero extra queries. Offline development pilots are distinct from per-instance tuning;
+Exp 18 pilot costs are not automatically charged per deployment. Exact enumeration is cheap here and
+no superiority to exact enumeration is claimed.
+
+**Truth correction and fixed class.** Exp 18/19 assess target EIG, which differs slightly from realized
+channel EIG because of clipping/interpolation. Exp 20 assesses realized channels and uses exact tau
+values {0.0086,0.0121,0.0172,0.0243} at both budgets. This clarification was frozen before execution.
+The benefit claim averages over random instances and the declared settings, not every instance.
 
 ## Files
 
@@ -169,3 +190,14 @@ Rule of Section 6, unchanged. Class of Exp 18 at difficulty scales 1 and 2; N = 
 - Gotoh, Kim and Lim (2021), Calibration of distributionally robust empirical optimization models, Operations Research 69(5).
 - Anderson and Philpott (2022), Improving sample average approximation using distributional robustness, INFORMS J. Optimization.
 - Van Parys, Mohajerin Esfahani and Kuhn (2021), From data to decisions: distributionally robust optimization is optimal, Management Science 67(6).
+
+## Exp 20: same fixed class, independent prospective follow-up
+
+**CONFIRMED.** Equal mixture tau={0.0086,0.0121,0.0172,0.0243}, unchanged at both budgets; 72,000 instances. Exact realized EIG assessment. Primary weights 1/8, all four z>1.645 required.
+
+- Against zero: mean gain +0.000115210, SE 0.000017652, z=6.527.
+- Against fixed 0.01: mean gain +0.000634674, SE 0.000021689, z=29.263.
+- Against fixed 0.05: mean gain +0.002795204, SE 0.000034777, z=80.375.
+- Against fixed 0.2: mean gain +0.005708976, SE 0.000044374, z=128.655.
+
+Plan clarification and hashes frozen locally before execution, not externally registered. No rerun. See `results/20_fixed_class/confirmation.json`, independent review, provenance manifest, and blog Section 5.11. Cost convention and numerical-solver qualifications above still apply. Human review remains outstanding.

@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-29T22:37:27.357658+00:00",
+  "seed": 20261212,
+  "input_sha256": {
+    "research/q01_plan_exp20.md": "7e5ac17f38aab6f21ee6cc522ee40d06a82edc8460382dc8819ac6280e418a3a",
+    "experiments/20_fixed_class_cell.py": "2b228a3138082cc9541a78f9c2b5faa1ca4f92336a4e6a5f285766a19544dbcf",
+    "experiments/20_fixed_class.py": "0e734c67271c5e4cfa4f6d1943a5e8270007704a8d91efaba9ec3f6b89359e5a",
+    "experiments/19_run.py": "416d59535f4bd98b68b291f291b4493e3c51ed2489df04cd9e9327cd7b93996e",
+    "experiments/local_class_18.py": "0a96f1447300453c04bb4b15acb62651d358c4719c94ccbb25f8d459a116e35c",
+    "src/q01_selection.py": "08163b4dfd93d42a3c4e9eb73f5d0293367d0346fd3c62c0d2d12358ff67121e"
+  },
+  "source_commit": "4027807e6d88f580c71f71ca40382c0eb0f759db",
+  "workers": 4,
+  "verdict": "CONFIRMED",
+  "finished_utc": "2026-11-29T22:42:33.101521+00:00",
+  "output_sha256": {
+    "cell_0.json": "2d3b61b891013e95e4b56cc25190de9e9f06c023f6b325ee0fc99448b558b457",
+    "cell_1.json": "943f71d374933759be1f4a46adb5ce7367e2640a8f6fffb154abcaa45c6df8a0",
+    "cell_2.json": "9dbb067031696c25f854419cd6a314ccf0bd32098153e59beef63d604fafcff1",
+    "cell_3.json": "e85b2c85bc8839da48156c8722f00586cb6575131dbbe1affa33f4a018b189dc",
+    "cell_4.json": "75ccd5c83ef6a40dec03805cfb1e7b59484a59a44ffb20354f2071dc28d90ee0",
+    "cell_5.json": "847fb00df1f46af3c7053d4559d523771cad4e5d8bc6945f6a3fb4283314b3f2",
+    "cell_6.json": "b41ffc75b76c0ae5d0aabe4d1fd86c9323475496c18a42a623febf194e75bc17",
+    "cell_7.json": "0611c7b0a29b35d91a010be4e5c36883119f699835e07b190d71112831b053d2",
+    "confirmation.json": "09c95d9e3cda760200fef9abd907f24448dd4172d0beebe968adddc842c8330d"
+  }
+}
