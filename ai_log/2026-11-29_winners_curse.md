@@ -31,3 +31,9 @@
 **Refine.** Second pilot (new seed) with lam0 in {0.5, 1.0, 1.53}: all beat zero at N = 240 and 480; 1.0 was best. All beat fixed 0.01.
 **Verify (pending).** Wrote a frozen plan (research/q01_plan_exp18.md) with lam0 = 1.0, N = 240 and 480, new seed. Not run. Ben must push the plan first.
 **Status.** Not reviewed by a person. Q01 not solved.
+
+## Fourth session, same day (Ben: "is it false, can you disprove it")
+
+**Generate.** Looked for an exact counterexample to the universal benefit claim. Found a pathwise one: a better design with noisy scores against a worse design with constant scores. Any radius can only move the choice toward the worse design (Prop 12).
+**Check.** One simulation with the repo's robust mean: zero cases where the robust rule picked A and zero radius did not, in 200000 replicates. I stopped the other radii because the run was slow.
+**Scope.** This disproves the universal reading only. Q01 as written asks for one class, so it is not disproved. Not reviewed by a person.
