@@ -45,3 +45,31 @@ computed without multiplicity correction; +2.3 alone is weak evidence.
 
 **Status of Q01 part (ii):** still not established. The base model was pilot-selected, the
 effect is tiny, and the rule does not beat the best fixed radius.
+
+## Codex follow-up verification and corrections
+
+Reproduced all 25 original Exp 13 summary rows using the same seeds. Added raw
+choices, exact likelihood-budget assertions (7200), paired rule-versus-zero/fixed
+comparisons, and Bonferroni normal-approximation intervals over this follow-up's
+25 comparisons (20 paired rule contrasts plus five plotted fixed-.2-versus-zero contrasts). Tiny gains over zero survive at multipliers .96 and 1.0; the
+positive estimate at 1.12 does not. No established loss does not imply safety.
+No tested setting establishes the joint advantage over zero and the declared
+fixed alternatives. Historical statements above that call gains “real” or the
+rule “safe” should be read with these corrections.
+
+Important mechanism correction: the sign prediction used TRUE conditional-score
+spread. The empirical robust expansion uses NOISY estimated-score spread. At
+multiplier .96, true SDs are .126/.147 but mean noisy trace SDs are .300/.282,
+reversing the ordering. This is not a falsification of the expansion. The new
+spread CSV records both, and the blog explains the distinction.
+
+Added `research/diagnose_exp12_tie.py`. Its original Exp 12 traces reproduce the
+saved zero-radius choices and the 4.75% / 53.9% / 0.37pp diagnostics. NMC biases
+are +.0570 / +.0495, not exactly +.056 / +.049; these observations are consistent
+with, rather than a causal proof of, the average baseline's poorer performance.
+The Prop 8 bound is 50.14 nats at delta=.05, while the elementary regret ceiling
+log(4) is only 1.386. It is a vacuous finite-sample bound here with a useful
+asymptotic implication, not a statement that only exists in the limit.
+
+All updates are local. No helper script was deleted, nothing was pushed, and
+the presentation's explicitly labeled Exp 12 findings were left unchanged.

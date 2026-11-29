@@ -1,0 +1,46 @@
+{
+  "scope": "Recalculation from saved cell summaries and code inspection; the nine simulation cells were not rerun for this audit.",
+  "primary_verdict": "PARTIAL",
+  "saved_summary_arithmetic": "matches",
+  "unique_cells": 9,
+  "equal_cell_weights": 0.1111111111111111,
+  "actual_N2": 10,
+  "plan_discrepancy": "Original plan says N2=5, but its listed budgets and implementation use N2=10. Documented after results; not silently rewritten.",
+  "secondary_analysis": {
+    "status": "post-hoc; not the prospective decision rule",
+    "hypothesis": "all four equal-weight mean gains positive",
+    "normal_IUT_p_max": 0.007447890053502265,
+    "components": [
+      {
+        "comparator_eps": 0.0,
+        "mean_gain": 3.611861000643694e-05,
+        "se": 9.990757500862931e-06,
+        "normal_one_sided_p": 0.000150056556801097
+      },
+      {
+        "comparator_eps": 0.01,
+        "mean_gain": 2.046807010764601e-05,
+        "se": 8.406112963755792e-06,
+        "normal_one_sided_p": 0.007447890053502265
+      },
+      {
+        "comparator_eps": 0.05,
+        "mean_gain": 9.484194858990295e-05,
+        "se": 1.5481296149647794e-05,
+        "normal_one_sided_p": 4.499344132915764e-10
+      },
+      {
+        "comparator_eps": 0.2,
+        "mean_gain": 0.000667870799512827,
+        "se": 2.4374251889474513e-05,
+        "normal_one_sided_p": 1.3463345661651054e-165
+      }
+    ],
+    "limits": "Normal approximation, fixed comparator/weight assumptions, inherited pilot selection and plan inconsistency; does not establish a general Q01 solution or replace the original PARTIAL verdict."
+  },
+  "source_hashes": {
+    "results/14_prospective_cells.csv": "9365c06bd1c769b740201790006ae0d3cfd0b1551ef788018be2f26a2d59e888",
+    "results/14_prospective_summary.csv": "63473084f3000a382cf698f9d4a7f968921b91fb677cc75b232be06c1e3c2d39",
+    "experiments/14_prospective_budget_range.py": "91ccfdbb139125b9a7947322ca59ba2f89b6d36805d8a5c206bec2901a9738bb"
+  }
+}

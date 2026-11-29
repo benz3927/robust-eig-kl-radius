@@ -59,3 +59,13 @@ real-data theorem is a separate restricted result, not a solution to that core.
 Nothing in this handoff commits, pushes, publishes, messages the team, or submits
 coursework. The live slide editor could not start; the delivered deck is the
 validated local PowerPoint fallback.
+
+## November 29 follow-up
+
+Exp 13's original 25 summary rows were reproduced. The rule has small adjusted
+positive gains over zero in two of five tested models, but does not establish a
+joint gain over the declared zero and fixed baselines. The original spread
+prediction used true d spread, whereas the implemented penalty uses noisy traces;
+their orderings can reverse. The blog now distinguishes them and removes any
+inference of safety from a nonsignificant loss. The deck's Exp 12 findings remain
+unchanged and explicitly refer to that experiment.

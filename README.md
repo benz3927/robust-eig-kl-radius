@@ -60,6 +60,7 @@ docs/                 the blog (GitHub Pages)
 | `10_symbolic_check.py` | Symbolic (sympy) derivation of the expansion behind Theorem 1, incl. the 2nd-order term (seconds; needs `pip install sympy`) |
 | `11_finite_sample_prior.py` | Finite-sample Gaussian prior-containment radii and a misspecification negative control |
 | `12_equal_work_selection.py` | Fresh-seed equal-likelihood-work nominal-regret comparison, including all failed comparisons |
+| `13_sign_prediction.py` | Follow-up diagnostics, true-versus-noisy spread, adjusted paired comparator gains |
 
 ## Setup
 ```bash
@@ -120,3 +121,8 @@ failure under misspecification. This does not solve general radius selection.
 
 The late-course announcement sets presentation Dec 7 and blog submission Dec 11,
 2026. The final handoff does not automatically commit, push, or submit anything.
+
+Exp 13 adds tiny adjusted gains over zero in two tested neighboring models, but
+no established joint advantage over the declared zero and fixed comparators.
+No detected significant loss is not a safety guarantee. Reproduce the Exp 12 tie
+analysis with `python research/diagnose_exp12_tie.py`.

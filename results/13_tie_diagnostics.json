@@ -1,0 +1,36 @@
+{
+  "source": "Exp 12 base case; same original simulation seeds, 20,000 replicates",
+  "nominal_eig": [
+    0.24763656714407903,
+    0.23263656714407946
+  ],
+  "nominal_gap": 0.01499999999999957,
+  "nm_estimator_mean": [
+    0.3046831235992798,
+    0.28210953140711104
+  ],
+  "nm_estimator_sd_across_replicates": [
+    0.05922303195478406,
+    0.06997730309824102
+  ],
+  "nm_estimator_bias": [
+    0.057046556455200764,
+    0.04947296426303158
+  ],
+  "fraction_choice_changed": 0.0475,
+  "rule_correct_given_change": 0.5389473684210526,
+  "net_pick_rate_gain": 0.0036999999999999256,
+  "median_radius": 0.016118415569701228,
+  "cap_fraction_reached": 0.0,
+  "proof_parameters": {
+    "a": 0.02971267513938204,
+    "b": 0.8426788708268145,
+    "C": 3.3450122221417558,
+    "delta": 0.05,
+    "N": 60,
+    "M": 5
+  },
+  "proof_regret_bound_tau0": 50.13826791046281,
+  "trivial_regret_bound_log_J": 1.3862943611198906,
+  "interpretation": "Large proof bound is vacuous at this budget. Bias favors the better design, but this observation does not by itself isolate a causal explanation for the average estimator losing."
+}
