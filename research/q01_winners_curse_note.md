@@ -163,3 +163,51 @@ Reading: in this model, on the range N >= 64 and tau in {0.5, 1, 2}, the rule be
 - Remainder bounds for Prop 10.
 - A test on real EIG scores. It must use a class where the four parts above are measured first, and a plan written before the run.
 - Adding the skewness and bias terms to the rule.
+
+---
+
+# Addendum 2, same day: Theorem 11 (local asymptotic benefit) and pilots on real scores
+
+Status: proof sketch by Claude, **not reviewed by a person**.
+
+## Setting
+
+- K >= 3 designs. For design k the score is the mean of N independent, bounded, unbiased terms (unbiased for the EIG; for example evidence by enumeration). Term spread sigma_k, not all equal.
+- Local exchangeable class: EIG of design k is mu0 + tau0 * xi_k / sqrt(N), with xi_k iid N(0,1), independent of the noise and of which design has which spread.
+- Rule: robust empirical score with eps_N = lam^2 / (2N).
+
+## Theorem 11
+
+Let V_G(lam) be the value function of the Gaussian model (Prop 9) with s_k = sigma_k, tau = tau0, m = 0. Then
+
+sqrt(N) * (E[EIG of selected design] - mu0) -> V_G(lam).
+
+Consequences.
+(a) Benefit over zero radius: there is lam_bar > 0 such that for 0 < lam < lam_bar the limit is larger than V_G(0) (Prop 9b).
+(b) Benefit over any fixed radius eps > 0: if the population robust values at the base point have a unique best design, the fixed-radius rule picks that design with probability -> 1, so its limit is 0. And V_G(lam) > V_G(0) > 0.
+(c) Consistency on a fixed instance: eps_N -> 0, so Prop 8 applies.
+
+Proof sketch.
+1. Given xi, the K standardized scores sqrt(N)(X_k - mu0) converge to independent N(tau0 xi_k, sigma_k^2) (CLT for bounded triangular arrays). The sample spreads converge to sigma_k.
+2. For bounded samples and eps = O(1/N), the empirical robust mean is X_k - sigma_hat_k sqrt(2 eps) + O(1/N) (Theorem 1 of the blog applied to the empirical distribution). So sqrt(N)(robust score - mu0) converges to N(tau0 xi_k, sigma_k^2) - lam sigma_k.
+3. The argmax is continuous except at ties, which have probability 0 in the limit. So the selected index converges in distribution.
+4. sqrt(N)(EIG selected - mu0) = tau0 * xi_selected, bounded by tau0 * max |xi_k|, which is integrable. Dominated convergence gives the limit of the expectation.
+5. V_G(0) > 0: given the other designs, the chance that design k is selected increases with xi_k, so E[xi_k 1{k selected}] > 0.
+6. (b): for fixed eps the robust scores converge to different population values, so one design wins with probability -> 1, and E[xi of a fixed design] = 0.
+
+## What the theorem does not give
+
+- The class depends on N. It describes budgets matched to the difficulty of the instance (EIG gaps of the size of the noise). It is not a fixed class with all budgets.
+- lam_bar depends on the class (spreads, tau0, K). The rule needs a constant below it.
+- It is a limit. The pilots show the limit is approached slowly.
+
+## Pilots on real simulated EIG scores (exploratory; results/18_pilot.txt)
+
+Class of the Exp 18 plan. Gaussian limit: best lam = 1.53, limit gain 7.8% of regret.
+
+- Zero radius: sqrt(N) * value = 0.1766, 0.1766, 0.1761 at N = 60, 120, 240. Limit 0.1772. Good agreement.
+- Rule with lam0 = 1.53: gain over zero = -4.0%, -0.6%, +3.4%, +4.9% of regret at N = 60, 120, 240, 480. The scaled gain sqrt(N) * gain was -0.0036, -0.0006, +0.0031 at N = 60, 120, 240; its limit is +0.0071. The rule is worse than zero at N = 60 and better from N = 240.
+- Reason for the slow approach (not analysed in detail): terms of relative size N^(-1/2), such as the link between EIG and spread inside each type and the skewness of the terms.
+- Pilot 2: lam0 = 1.0 gave +4.3% (z = 6.8) at N = 240 and +5.5% (z = 7.1) at N = 480. It beat fixed 0.01 at both. Fixed 0.05 and 0.2 were far worse than zero in pilot 1.
+
+These pilots chose lam0 and the budget range. They are not a test. The frozen plan is research/q01_plan_exp18.md.

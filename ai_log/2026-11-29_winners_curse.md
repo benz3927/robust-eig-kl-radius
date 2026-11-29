@@ -22,3 +22,12 @@
 **Surprise.** With skewed traces, the estimated spread gave a larger gain than the true spread. Cause: sample sd acts as a control variate for the sample mean. Derived the variance formula; prediction 6.1% vs simulated 5.5%.
 **Data-driven rule.** Plug-in rule written before the run. Better than zero in 11 of 12 cells; better than all fixed radii for N >= 64; often worse than the best fixed radius at N = 8, 16. Reported as is.
 **Status.** Model level, exploratory, not reviewed by a person. Q01 not solved.
+
+## Third session, same day (Ben: "keep going")
+
+**Generate.** Looked for a version of the benefit claim that can be proved for real estimators. On a fixed class the gain is of order N^(-2), below the accuracy of the CLT, so a proof would need Edgeworth expansions. On a local class (EIG gaps of order N^(-1/2)) the Gaussian model is the exact limit. Wrote Theorem 11 with a proof sketch.
+**Check on real scores.** Built a class of 8 channel types with equal base EIG and different spread; real simulated (theta, y), evidence by enumeration, the repo's KL-robust mean. Zero radius matched the limit to 3 digits.
+**Failed expectation.** With the limit-optimal lam0 = 1.53 the rule was WORSE than zero at N = 60 (-4.0%, z = -5.0) and tied at N = 120. It was better only from N = 240. The limit is approached slowly.
+**Refine.** Second pilot (new seed) with lam0 in {0.5, 1.0, 1.53}: all beat zero at N = 240 and 480; 1.0 was best. All beat fixed 0.01.
+**Verify (pending).** Wrote a frozen plan (research/q01_plan_exp18.md) with lam0 = 1.0, N = 240 and 480, new seed. Not run. Ben must push the plan first.
+**Status.** Not reviewed by a person. Q01 not solved.
