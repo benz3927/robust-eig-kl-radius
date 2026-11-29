@@ -158,6 +158,7 @@ missing observations of the true prior.</p></div>
         <li><a href="#s5-5">5.5 A data-driven radius</a></li><li><a href="#s5-6">5.6 A calibrated radius for sampling noise</a></li></ol></li>
   <li><a href="#s-theory">Theory: conditional calibration rules</a></li>
   <li><a href="#s5-7">Equal-work selection and the failed confirmation</a></li>
+  <li><a href="#s5-8">Why the equal-work test tied</a></li>
   <li><a href="#q01-consistency">Finite-design consistency proof</a></li>
   <li><a href="#supporting-calibration">Supporting asymptotic calibration results</a></li>
   <li><a href="#s6">Discussion and conclusions</a></li>
@@ -496,6 +497,32 @@ The paired-gain CSV uses a Bonferroni correction for the 18 main-budget comparis
 Proposition 8 supplies a nominal-regret bound for a finite positive-likelihood class and a shrinking radius cap.
 The controlled confirmation experiment does not establish the equal-work benefit requirement. This failure is useful:
 stronger calibration and more repeated pilot trials did not produce a reliable design-quality gain over zero radius.</div>
+
+<h3 id="s5-8"><span class="num">5.8</span>Why the equal-work test tied</h3>
+<p><em>Added Nov 29, 2026.</em> We looked at the saved per-run choices from Exp 12 to see why the rule and zero radius were
+so close.</p>
+<ul>
+  <li><strong>The task is dominated by noise.</strong> The two designs differ by 0.015 nats, while each estimate has a
+      standard deviation of 0.06 to 0.07 nats.</li>
+  <li><strong>The rule rarely changes the choice.</strong> Its radius is small (median 0.016; the cap was never reached).
+      It changed the selected design in 4.75% of runs and was right in 53.9% of those, a net gain of 0.37 percentage
+      points.</li>
+  <li><strong>Estimator bias happened to help zero radius.</strong> The upward bias of nested Monte Carlo was larger for
+      the better design (+0.056 vs +0.049 nats). This is why the bias-corrected "average" baseline did worse.</li>
+</ul>
+<p>To first order a common radius scores each design by its mean minus $\sqrt{2\varepsilon}$ times its spread, so we
+predicted that it helps when the better design has the lower spread and hurts otherwise. Exp 13 tested this on five
+neighboring models with 20,000 fresh runs each. The prediction was only partly right. A large fixed radius (0.2) did
+lose clearly whenever the better design had the higher spread, by up to 3 percentage points in pick rate. But the small
+adaptive radius still helped a little in one such model, so the spread penalty is not the whole mechanism.</p>
+<figure><img src="figures/13_sign_prediction.png" alt="Gain over zero radius across neighboring models">
+<figcaption>Gain in nominal EIG over zero radius at equal work, with 95% intervals (not corrected for the five
+comparisons). Shaded: models where the better design has the higher spread.</figcaption></figure>
+<p>What holds across these runs: the rule's gains over zero radius are real in some models but tiny (at most 0.6
+percentage points), it never lost significantly, and it did not beat a fixed radius of 0.05 at the base model. So the
+equal-work benefit required by Q01 is still not established. We also re-derived each step of Proposition 8 and found no
+error, but its bound is about 50 nats at the tested budget, against an EIG of about 0.25 nats. It is a correct
+statement about the limit, not a usable guarantee at these sample sizes.</p>
 
 <!-- ============================================================ -->
 <h2 id="s-theory"><span class="num">6</span>Theory: conditional calibration rules</h2>
