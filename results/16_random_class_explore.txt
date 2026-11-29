@@ -1,0 +1,47 @@
+EXPLORATORY. K=2 run stopped after N=120; K=10 run stopped after N=30 (slow). Seeds 20261202+K.
+K=2 N=30 M=5 cost=3600 zero-radius regret=0.00263
+   fixed 0.01       gain vs zero -0.000342  se 0.000024  z=-14.1
+   fixed 0.05       gain vs zero -0.001122  se 0.000063  z=-17.9
+   fixed 0.2        gain vs zero -0.004568  se 0.000207  z=-22.1
+   c/N^2 c=2        gain vs zero -0.000129  se 0.000013  z=-10.1
+   c/N^2 c=8        gain vs zero -0.000322  se 0.000023  z=-14.0
+   c/N^2 c=32       gain vs zero -0.000843  se 0.000049  z=-17.2
+   c/N^2 c=128      gain vs zero -0.003118  se 0.000145  z=-21.5
+   z2/2N z=0.25     gain vs zero -0.000087  se 0.000009  z=-9.8
+   z2/2N z=0.5      gain vs zero -0.000189  se 0.000017  z=-11.1
+   z2/2N z=1.0      gain vs zero -0.000482  se 0.000033  z=-14.7
+K=2 N=60 M=5 cost=7200 zero-radius regret=0.00146
+   fixed 0.01       gain vs zero -0.000174  se 0.000020  z=-8.8
+   fixed 0.05       gain vs zero -0.000615  se 0.000049  z=-12.5
+   fixed 0.2        gain vs zero -0.003017  se 0.000173  z=-17.4
+   c/N^2 c=2        gain vs zero -0.000031  se 0.000005  z=-5.7
+   c/N^2 c=8        gain vs zero -0.000060  se 0.000011  z=-5.6
+   c/N^2 c=32       gain vs zero -0.000156  se 0.000019  z=-8.2
+   c/N^2 c=128      gain vs zero -0.000444  se 0.000038  z=-11.6
+   z2/2N z=0.25     gain vs zero -0.000031  se 0.000005  z=-5.8
+   z2/2N z=0.5      gain vs zero -0.000057  se 0.000011  z=-5.5
+   z2/2N z=1.0      gain vs zero -0.000150  se 0.000018  z=-8.2
+K=2 N=120 M=11 cost=28800 zero-radius regret=0.00078
+   fixed 0.01       gain vs zero -0.000117  se 0.000013  z=-8.8
+   fixed 0.05       gain vs zero -0.000463  se 0.000040  z=-11.5
+   fixed 0.2        gain vs zero -0.002424  se 0.000161  z=-15.0
+   c/N^2 c=2        gain vs zero -0.000008  se 0.000003  z=-3.1
+   c/N^2 c=8        gain vs zero -0.000018  se 0.000004  z=-4.3
+   c/N^2 c=32       gain vs zero -0.000039  se 0.000007  z=-5.9
+   c/N^2 c=128      gain vs zero -0.000107  se 0.000013  z=-8.3
+   z2/2N z=0.25     gain vs zero -0.000012  se 0.000003  z=-3.9
+   z2/2N z=0.5      gain vs zero -0.000026  se 0.000005  z=-5.4
+   z2/2N z=1.0      gain vs zero -0.000059  se 0.000009  z=-6.6
+K=10 N=30 M=5 cost=18000 zero-radius regret=0.01293
+   fixed 0.01       gain vs zero -0.000124  se 0.000057  z=-2.2
+   fixed 0.05       gain vs zero -0.000895  se 0.000106  z=-8.5
+   fixed 0.2        gain vs zero -0.005254  se 0.000250  z=-21.0
+   c/N^2 c=2        gain vs zero +0.000005  se 0.000033  z=+0.2
+   c/N^2 c=8        gain vs zero -0.000099  se 0.000055  z=-1.8
+   c/N^2 c=32       gain vs zero -0.000579  se 0.000091  z=-6.4
+   c/N^2 c=128      gain vs zero -0.003386  se 0.000199  z=-17.0
+   z2/2N z=0.25     gain vs zero +0.000005  se 0.000025  z=+0.2
+   z2/2N z=0.5      gain vs zero -0.000009  se 0.000040  z=-0.2
+   z2/2N z=1.0      gain vs zero -0.000225  se 0.000069  z=-3.3
+
+corr(EIG, sd_p(d)) across 20000 random designs of this class: 0.845
