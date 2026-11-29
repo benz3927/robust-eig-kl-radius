@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-29T16:11:20.995726+00:00",
+  "plan_commit": "68e67a3475c4f864a1d427c3a46bcbf893b28f1b",
+  "input_sha256": {
+    "research/q01_confirmation_plan_exp15.md": "c388552e7e147b6e205704d74d8c890a7d6281fa118b80dea38aff4060681ab1",
+    "research/q01_confirmation_plan.json": "b37caab0b16318dc7ef972efe4e4b42f9c738965209d845d6a3fed58393a9b4f",
+    "src/q01_selection.py": "08163b4dfd93d42a3c4e9eb73f5d0293367d0346fd3c62c0d2d12358ff67121e",
+    "experiments/14_prospective_budget_range.py": "91ccfdbb139125b9a7947322ca59ba2f89b6d36805d8a5c206bec2901a9738bb"
+  },
+  "confirmation_script_sha256": "25f535961cb1ec5acc3778e4c39ee99951db127478e71f809426d9697d658975",
+  "seed": 20261201,
+  "N2": 10,
+  "primary_threshold": "all four z > 1.645",
+  "run_policy": "one run; no outcome-dependent repetition",
+  "completed_utc": "2026-11-29T16:13:31.267225+00:00",
+  "results_sha256_codex_original": {
+    "15_confirmation_cells.csv": "43cdbc61100cfe42a022e41f1c94ae60f6c035421e7b5baa7308a6f7dc05f1d8",
+    "15_confirmation_summary.csv": "2cf375b756f1c285bf09ea149eaa840fa5d2bc3dbb5db08510458079c62e5616"
+  },
+  "results_sha256": {
+    "15_confirmation_cells.csv": "8d01d3b7884e6e45ee13591d03f5f309179ba94f7d237d3d2b90788ebc372dfc",
+    "15_confirmation_summary.csv": "760544d595fc82461cba1bba1f775db78f2f77f12849a11df19d77c821607cac"
+  },
+  "second_execution": {
+    "script": "experiments/15_confirmation.py",
+    "script_sha256": "ed9b0730a1b37f93d6597775b603e023a7ae53674153c3b6afddf66b2109f879",
+    "by": "Claude",
+    "files_written_utc": "2026-11-29T16:14",
+    "note": "Codex and Claude each executed the frozen plan at about the same time, without knowing of the other. Both used seed 20261201 and the unchanged Exp 14 sampling code, so the two executions are the same dataset computed twice, not two draws. Printed results agree to all reported digits (results/15_run_output.txt). Claude's CSVs were written last under the same file names and replaced Codex's; results_sha256 now refers to the files on disk, and results_sha256_codex_original keeps the hashes of the replaced files. No file was regenerated afterwards."
+  }
+}

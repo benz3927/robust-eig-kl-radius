@@ -1,0 +1,44 @@
+{
+  "plan_commit": "68e67a3475c4f864a1d427c3a46bcbf893b28f1b",
+  "one_run_manifest": "completed",
+  "frozen_input_and_script_hashes": "match",
+  "sampling_kernel_matches_frozen_code": true,
+  "seed_blocks": 840,
+  "seed_overlap_with_exp13_14": 0,
+  "cells": 9,
+  "total_replicates": 120000,
+  "N2": 10,
+  "equal_likelihood_budgets": [
+    7200,
+    28800,
+    115200
+  ],
+  "weights": "1/9 per cell",
+  "primary_threshold": "all z > 1.645",
+  "verdict": "NOT CONFIRMED",
+  "joint_one_sided_p": 0.18089005940905534,
+  "arithmetic_and_gain_identities": "verified",
+  "component_tests": [
+    {
+      "comparator": 0.0,
+      "z": 5.286574918329211,
+      "one_sided_p": 6.231389404443789e-08
+    },
+    {
+      "comparator": 0.01,
+      "z": 0.91197834195011,
+      "one_sided_p": 0.18089005940905534
+    },
+    {
+      "comparator": 0.05,
+      "z": 6.039441423072292,
+      "one_sided_p": 7.732432036654335e-10
+    },
+    {
+      "comparator": 0.2,
+      "z": 27.26253855010402,
+      "one_sided_p": 5.9012141660575226e-164
+    }
+  ],
+  "simulation_rerun_performed": false
+}

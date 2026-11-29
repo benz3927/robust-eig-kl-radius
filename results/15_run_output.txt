@@ -1,0 +1,21 @@
+mult=0.96 N=60 M=5 B=7200 reps=20000 eps~0.0157 | pick rates rule=0.7620 eps0.0=0.7568 eps0.01=0.7613 eps0.05=0.7644 eps0.2=0.7461
+mult=0.96 N=120 M=11 B=28800 reps=10000 eps~0.0037 | pick rates rule=0.8453 eps0.0=0.8412 eps0.01=0.8453 eps0.05=0.8373 eps0.2=0.7998
+mult=0.96 N=240 M=23 B=115200 reps=10000 eps~0.0009 | pick rates rule=0.9275 eps0.0=0.9265 eps0.01=0.9271 eps0.05=0.9178 eps0.2=0.8701
+mult=1.0 N=60 M=5 B=7200 reps=20000 eps~0.0161 | pick rates rule=0.6487 eps0.0=0.6415 eps0.01=0.6472 eps0.05=0.6541 eps0.2=0.6469
+mult=1.0 N=120 M=11 B=28800 reps=10000 eps~0.0038 | pick rates rule=0.6853 eps0.0=0.6809 eps0.01=0.6872 eps0.05=0.6856 eps0.2=0.6612
+mult=1.0 N=240 M=23 B=115200 reps=10000 eps~0.0009 | pick rates rule=0.7446 eps0.0=0.7433 eps0.01=0.7474 eps0.05=0.7391 eps0.2=0.6961
+mult=1.04 N=60 M=5 B=7200 reps=20000 eps~0.0167 | pick rates rule=0.4959 eps0.0=0.5012 eps0.01=0.4965 eps0.05=0.4916 eps0.2=0.4805
+mult=1.04 N=120 M=11 B=28800 reps=10000 eps~0.0039 | pick rates rule=0.5409 eps0.0=0.5437 eps0.01=0.5364 eps0.05=0.5264 eps0.2=0.5221
+mult=1.04 N=240 M=23 B=115200 reps=10000 eps~0.0010 | pick rates rule=0.5894 eps0.0=0.5923 eps0.01=0.5845 eps0.05=0.5736 eps0.2=0.5627
+
+Primary outcome: equal-weight mean gain of the rule over each comparator (nats)
+  rule vs fixed eps=0.0  : G=+0.000053  adjusted 95% [+0.000028, +0.000077]
+  rule vs fixed eps=0.01 : G=+0.000008  adjusted 95% [-0.000013, +0.000029]
+  rule vs fixed eps=0.05 : G=+0.000095  adjusted 95% [+0.000056, +0.000134]
+  rule vs fixed eps=0.2  : G=+0.000663  adjusted 95% [+0.000602, +0.000724]
+Joint one-sided p (maximum component p): 0.18089005940905534
+  eps=0.0 z=5.286575 one-sided p=6.2313894e-08
+  eps=0.01 z=0.911978 one-sided p=0.18089006
+  eps=0.05 z=6.039441 one-sided p=7.732432e-10
+  eps=0.2 z=27.262539 one-sided p=5.9012142e-164
+Verdict under the frozen criterion: NOT CONFIRMED
