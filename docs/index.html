@@ -120,7 +120,7 @@ Proposition 13 covers the tested exact-evidence radius formula with explicit num
 Likelihood costs are stated for an equivalent reference oracle; the implementation caches finite tables. Supporting results
 connect sampling calibration to asymptotic confidence bounds and give finite-sample prior-containment radii when real
 parameter observations come from a Gaussian family. These are conditional results built from standard tools.
-The general calibration problem and novelty remain unresolved. Finite-budget benefit is supported on the declared constructed families (Sections 5.10–5.11, not yet expert-reviewed).</p>
+The general calibration problem and novelty remain unresolved. Finite-budget benefit is supported on the declared constructed families (Sections 5.10–5.11, not yet expert-reviewed). Further exploratory transfer tests often fail, while a pharmacokinetic application shows larger gains over zero but weaker calibration than fixed alternatives (Section 5.12).</p>
 </div>
 
 <div class="finding" id="assigned-target"><span class="label">How this addresses the assigned Q01</span>
@@ -167,6 +167,7 @@ missing observations of the true prior.</p></div>
   <li><a href="#s5-9">A prospective test over a range of budgets</a></li>
   <li><a href="#s5-10">When a radius can help, and a class where it does</a></li>
   <li><a href="#s5-11">One fixed class at both budgets</a></li>
+  <li><a href="#s5-12">Transfer tests and an application benchmark</a></li>
   <li><a href="#q01-consistency">Finite-design consistency proof</a></li>
   <li><a href="#supporting-calibration">Supporting asymptotic calibration results</a></li>
   <li><a href="#s6">Discussion and conclusions</a></li>
@@ -292,8 +293,34 @@ below.</p>
       same method. All four were fixed, and the same review suggested the interval bracketing in Section 5.4.</li>
   <li><strong>A misleading figure.</strong> A plot title claimed "the safer choice depends on $\kappa$." The numbers
       showed the opposite, so the title was changed.</li>
+  <li><strong>A failed test, kept on record.</strong> We wrote a plan for Exp 15, pushed it, and ran it once.
+      It did not confirm the claim. The result stays in Section 5.9.</li>
+  <li><strong>Wrong predictions.</strong> The AI predicted a gain with ten designs on real scores, and a gain at
+      $N = 60$ with the constant its own theory called best. Both runs showed a loss. The second one moved the claimed
+      budget range to $N \ge 240$.</li>
+  <li><strong>One AI correcting the other.</strong> The second AI found a sign prediction that used the wrong spread,
+      a score range that was not a true worst-case bound, and a missing assumption in the limit theorem.</li>
+  <li><strong>Process slips.</strong> Two assistants ran Exp 15 at the same time with the same seed, and one
+      overwrote the other's files. Exp 20 was run before its plan was pushed, so it has only local file hashes as a
+      record. Both are stated where the results appear.</li>
 </ul>
 </div>
+
+<p><strong>What we changed after the first failed test.</strong> From Exp 15 on, each test that we count as evidence
+has a plan written before the run: the claim, the seeds, the comparators, and the pass criterion. For Exp 15, 18 and
+19 the plan was pushed to GitHub first, so the commit time shows it came before the result. Pilots and exploratory
+runs are labelled as such and are not counted as tests.</p>
+
+<p><strong>Reflection on AI use (Benjamin Zhao).</strong> Most of my part was pushing the work forward and checking
+it. The AI often stopped early, so I kept asking whether we could go further, and I kept going back to the exact
+wording of the course question. When I did not understand something, I asked for a plainer explanation or a picture.
+I used a second AI, Codex, to check the first one, and it found real mistakes.</p>
+<p>The hardest part was knowing when to stop. The work was mostly experiments, the question is open-ended, the KL
+radius is an abstract object, and there was no known answer to compare with. At times I was not sure the question
+had one right answer, and our results suggest it does not: the best radius depends on the problem. Another experiment was always possible, and a confident answer from an AI
+did not tell me whether we were done. My rule was to solve as much as we could in a principled way and to understand
+each step before moving on. Writing the plan before the run, keeping the failed tests, and treating agreement
+between two AIs as a check, not as proof, are what made that possible. A person still has to review the new proofs.</p>
 
 <p><strong>Team contribution.</strong> Shangqing Wei, Jiawei Zheng, and Benjamin Zhao discussed the project together. Claude and Codex assisted with code, proofs, experiments, drafting, and review. The verification methods and corrections above describe the checks actually performed; agreement between assistants is not a substitute for mathematical or empirical validation.</p>
 
@@ -778,6 +805,58 @@ The code does not measure those calls in the cached run and does not claim super
 Proposition 13 provides the same-rule consistency argument with declared numerical tolerances.
 The frozen experimental solver and the new tolerance-controlled implementation are distinguished explicitly. The latter defines radius zero if all empirical spreads coincide and uses a default score tolerance $N^{-2}$, filling a previously undefined 0/0 case without changing the completed experiment.
 This strengthens the restricted solution candidate; it is not a claim of expert verification or general novelty.</p>
+
+<h3 id="s5-12">5.12 Does the calibration transfer beyond the constructed class?</h3>
+<p><strong>Exploratory follow-up, not another confirmation.</strong> The restricted answer does not establish a
+broadly useful method. We tested that distinction directly; all families, budgets and comparators are retained.</p>
+<p><strong>Transfer stress test (Exp 21).</strong> We generated random categorical channels, continuous periodic
+likelihoods and near-tie periodic likelihoods, rather than equalizing their EIGs. Each cell contains 24 independent
+models and 60 sampling replicates per model, with exact evidence. EIG assessment does not enter calibration.</p>
+<div class="table-scroll"><table><tr><th>Family</th><th>N</th><th>Plug-in gain over zero (nats)</th><th>Marginal normal 95% model-cluster interval</th></tr><tr><td>categorical random</td><td>120</td><td>-0.000299</td><td>[-0.000532, -0.000066]</td></tr>
+<tr><td>categorical random</td><td>480</td><td>+0.000011</td><td>[-0.000011, +0.000033]</td></tr>
+<tr><td>periodic random</td><td>120</td><td>-0.000575</td><td>[-0.000859, -0.000292]</td></tr>
+<tr><td>periodic random</td><td>480</td><td>-0.000020</td><td>[-0.000059, +0.000019]</td></tr>
+<tr><td>periodic near ties</td><td>120</td><td>-0.000914</td><td>[-0.001163, -0.000664]</td></tr>
+<tr><td>periodic near ties</td><td>480</td><td>-0.000268</td><td>[-0.000350, -0.000187]</td></tr></table></div>
+<figure><img src="figures/21_transfer_stress.png" alt="Exploratory plug-in gains on six transfer cells, often negative."><figcaption>Uncertainty clusters over independent models. Intervals are unadjusted and exploratory.</figcaption></figure>
+<p><strong>A safe fallback is possible, but was unhelpful here.</strong> Proposition 14 in
+<code>research/q01_validation_guard_proof.md</code> uses a simultaneous validation bound over all design pairs.
+It returns the plug-in radius only when the samples certify a gain over the full-budget zero choice, otherwise
+radius zero. Both choices maximize empirical REIG at the returned radius. For known bounded unbiased outer terms,
+the chance of degrading nominal EIG is at most the declared $\delta$. Reusing the same samples is valid because
+the bound is uniform over all pairs. It requires no extra likelihood queries. In Exp 21, however, the bound certified
+<strong>zero switches in every cell</strong>: a controlled fallback is not evidence of benefit.</p>
+<p><strong>A published application benchmark (Exp 22).</strong> We implemented Go and Isaac's pharmacokinetic model
+<a class="cite" href="#ref-go2022">[1, Appendix A.4]</a>: three continuous lognormal parameters, nonlinear
+concentration and heteroskedastic Gaussian observations. The decision is a blood-sampling time from 12 fixed
+candidates. This uses plain NMC evidence, not the paper's trained VNMC/ACE estimators, and is not a replication of
+its figure. All methods share 300 sampling replicates at each budget and identical actual likelihood evaluation
+counts: 126,720 or 990,720 per replicate. The unchanged rule yields:</p>
+<div class="table-scroll"><table><tr><th>N, M</th><th>Plug-in gain over zero (nats)</th><th>Reduction in selection regret</th><th>Fixed .05 gain over zero</th></tr><tr><td>80, 32</td><td>+0.022440</td><td>26.9%</td><td>+0.040840</td></tr>
+<tr><td>160, 128</td><td>+0.007342</td><td>25.1%</td><td>+0.010801</td></tr></table></div>
+<p>The gains over zero have marginal 95% sampling intervals [0.014517,0.030363] and [0.004133,0.010550].
+They are larger than on the constructed toy family, but fixed radius .05 has larger observed gains.
+The plug-in and simple schedule selected identically on all 600 replicates.</p>
+<p><strong>Earlier discrepancy calibration (Exp 23).</strong> After seeing Exp 22, we tested the pre-existing capped
+upper/lower discrepancy rule unchanged with fresh seeds, clearly as exploration. Contrastive lower and NMC upper
+terms reuse the same likelihood arrays. Its gains over zero were +0.019775 [0.013050,0.026500] and +0.002152
+[&minus;0.000452,0.004757]. It lost to the schedule and all three fixed radii in both budgets under the reported
+marginal paired intervals. No new multiplier was fitted to rescue it.</p>
+<figure><img src="figures/23_pk_transfer.png" alt="All compared positive radii on the pharmacokinetic pilot; fixed radii outperform discrepancy calibration."><figcaption>Exp 23: application effect versus the remaining calibration weakness. Marginal normal 95% intervals, not a confirmatory test.</figcaption></figure>
+<p><strong>Assessment limits.</strong> External Gaussian-Hermite references with 9 and 13 prior nodes per dimension
+agree on the best time (16 hours); maximum EIG discrepancy is 0.000568 nats. Sensitivity of aggregate gains is much
+smaller than the gains and is saved per rule. This is not a rigorous quadrature error bound, and sampling intervals
+do not include reference error. One model/prior does not establish general application-family transfer.
+The biased, unbounded NMC scores are outside Propositions 13 and 14's exact-evidence, bounded-unbiased assumptions;
+we did not silently apply the safeguard or its guarantee to this application.</p>
+<div class="finding"><span class="label">What changed</span>
+The effect can be meaningfully larger on an application, but the existing adaptive calibration is still weak.
+Random-model tests often hurt, the validation guard lacks power, and fixed radii beat both adaptive rules on this
+application. A next method must address design-dependent estimator bias and ranking quality, with independent
+application-family testing and same-budget reallocated zero-radius controls. These are concrete remaining research
+requirements, not work already completed. The restricted Exp 20 result remains intact.</div>
+<p>Full settings, proofs, raw choices, hashes and arithmetic audits are recorded in
+<code>research/q01_broader_use_findings.md</code> and <code>results/transfer_independent_review.json</code>.</p>
 
 <!-- ============================================================ -->
 <h2 id="s-theory"><span class="num">6</span>Theory: conditional calibration rules</h2>

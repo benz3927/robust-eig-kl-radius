@@ -1,0 +1,225 @@
+{
+  "scope": "exploratory application transfer; quadrature differences are not rigorous error bounds",
+  "design_times": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    16.0,
+    24.0
+  ],
+  "reference9": [
+    0.9610598789856941,
+    1.0140304553955264,
+    0.971485973752865,
+    0.9066747902695144,
+    0.8971973501220085,
+    0.9115425592896751,
+    0.9628909212479413,
+    1.0250439592575202,
+    1.0869526134387404,
+    1.1401097010349257,
+    1.1979946570997542,
+    1.0825639858923923
+  ],
+  "reference13": [
+    0.9611285527032112,
+    1.014063188220794,
+    0.971496908173701,
+    0.9070739255717473,
+    0.8977649310118968,
+    0.911807356438715,
+    0.9629182804891381,
+    1.0250823095879458,
+    1.0871550806448842,
+    1.1405055365167995,
+    1.1983214798884627,
+    1.0826665629568586
+  ],
+  "max_reference_difference": 0.0005675808898882861,
+  "same_best_reference": true,
+  "results": [
+    {
+      "N": 80,
+      "M": 32,
+      "N2": 4,
+      "replicates": 300,
+      "likelihood_evaluations_per_replicate": 126720,
+      "summary": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "se": 0.0,
+          "normal95": [
+            0.0,
+            0.0
+          ],
+          "regret": 0.08351056431766482,
+          "correct_reference_best_rate": 0.37666666666666665,
+          "switch_rate": 0.0,
+          "reference9_gain": 0.0,
+          "gain_reference_sensitivity": 0.0
+        },
+        "schedule": {
+          "gain_vs_zero": 0.022439842200484575,
+          "se": 0.004042341722193063,
+          "normal95": [
+            0.014516852424986171,
+            0.03036283197598298
+          ],
+          "regret": 0.061070722117180246,
+          "correct_reference_best_rate": 0.4633333333333333,
+          "switch_rate": 0.19333333333333333,
+          "reference9_gain": 0.022430274771010564,
+          "gain_reference_sensitivity": 9.56742947401043e-06
+        },
+        "plugin": {
+          "gain_vs_zero": 0.022439842200484575,
+          "se": 0.004042341722193063,
+          "normal95": [
+            0.014516852424986171,
+            0.03036283197598298
+          ],
+          "regret": 0.061070722117180246,
+          "correct_reference_best_rate": 0.4633333333333333,
+          "switch_rate": 0.19333333333333333,
+          "reference9_gain": 0.022430274771010564,
+          "gain_reference_sensitivity": 9.56742947401043e-06
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": 0.02569647818098448,
+          "se": 0.004193414135132487,
+          "normal95": [
+            0.017477386476124804,
+            0.033915569885844155
+          ],
+          "regret": 0.05781408613668035,
+          "correct_reference_best_rate": 0.4766666666666667,
+          "switch_rate": 0.25,
+          "reference9_gain": 0.02568122393916404,
+          "gain_reference_sensitivity": 1.5254241820437942e-05
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": 0.040840390746010126,
+          "se": 0.005197241443287709,
+          "normal95": [
+            0.030653797517166216,
+            0.051026983974854036
+          ],
+          "regret": 0.042670173571654695,
+          "correct_reference_best_rate": 0.55,
+          "switch_rate": 0.5,
+          "reference9_gain": 0.04080724097062172,
+          "gain_reference_sensitivity": 3.314977538840247e-05
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": 0.037592268771723676,
+          "se": 0.005687570087362125,
+          "normal95": [
+            0.026444631400493912,
+            0.04873990614295344
+          ],
+          "regret": 0.04591829554594115,
+          "correct_reference_best_rate": 0.54,
+          "switch_rate": 0.63,
+          "reference9_gain": 0.037565164738824715,
+          "gain_reference_sensitivity": 2.710403289896135e-05
+        }
+      },
+      "mean_radius": 0.006250000000000002
+    },
+    {
+      "N": 160,
+      "M": 128,
+      "N2": 4,
+      "replicates": 300,
+      "likelihood_evaluations_per_replicate": 990720,
+      "summary": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "se": 0.0,
+          "normal95": [
+            0.0,
+            0.0
+          ],
+          "regret": 0.02930163613298882,
+          "correct_reference_best_rate": 0.65,
+          "switch_rate": 0.0,
+          "reference9_gain": 0.0,
+          "gain_reference_sensitivity": 0.0
+        },
+        "schedule": {
+          "gain_vs_zero": 0.007341682461777041,
+          "se": 0.0016369484360893999,
+          "normal95": [
+            0.004133263527041816,
+            0.010550101396512265
+          ],
+          "regret": 0.021959953671211778,
+          "correct_reference_best_rate": 0.72,
+          "switch_rate": 0.10333333333333333,
+          "reference9_gain": 0.007334890756872377,
+          "gain_reference_sensitivity": 6.791704904663201e-06
+        },
+        "plugin": {
+          "gain_vs_zero": 0.007341682461777041,
+          "se": 0.0016369484360893999,
+          "normal95": [
+            0.004133263527041816,
+            0.010550101396512265
+          ],
+          "regret": 0.021959953671211778,
+          "correct_reference_best_rate": 0.72,
+          "switch_rate": 0.10333333333333333,
+          "reference9_gain": 0.007334890756872377,
+          "gain_reference_sensitivity": 6.791704904663201e-06
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": 0.010609452784271257,
+          "se": 0.0019822424575353594,
+          "normal95": [
+            0.0067242575675019525,
+            0.014494648001040562
+          ],
+          "regret": 0.018692183348717563,
+          "correct_reference_best_rate": 0.7533333333333333,
+          "switch_rate": 0.14666666666666667,
+          "reference9_gain": 0.010599862421410065,
+          "gain_reference_sensitivity": 9.590362861192775e-06
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": 0.010801246760912448,
+          "se": 0.0023075033179817874,
+          "normal95": [
+            0.006278540257668145,
+            0.015323953264156752
+          ],
+          "regret": 0.018500389372076372,
+          "correct_reference_best_rate": 0.76,
+          "switch_rate": 0.21333333333333335,
+          "reference9_gain": 0.01079385744967494,
+          "gain_reference_sensitivity": 7.389311237507995e-06
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": 0.008650402784139349,
+          "se": 0.0027621810193775823,
+          "normal95": [
+            0.0032365279861592874,
+            0.01406427758211941
+          ],
+          "regret": 0.02065123334884947,
+          "correct_reference_best_rate": 0.73,
+          "switch_rate": 0.31666666666666665,
+          "reference9_gain": 0.008644327521445339,
+          "gain_reference_sensitivity": 6.075262694010125e-06
+        }
+      },
+      "mean_radius": 0.003122312363318207
+    }
+  ]
+}

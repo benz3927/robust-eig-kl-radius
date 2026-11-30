@@ -1,0 +1,23 @@
+{
+  "experiments": [
+    {
+      "experiment": "21_transfer_stress",
+      "source_hashes": "match",
+      "output_hashes": "match"
+    },
+    {
+      "experiment": "22_pharmacokinetic_transfer",
+      "source_hashes": "match",
+      "output_hashes": "match"
+    },
+    {
+      "experiment": "23_pk_discrepancy",
+      "source_hashes": "match",
+      "output_hashes": "match"
+    }
+  ],
+  "arithmetic": "reconstructed from per-model summaries and raw per-replicate choices",
+  "simulation_rerun": false,
+  "uncertainty": "Exploratory marginal intervals; not simultaneous or a confirmation test",
+  "reference": "9 vs 13 node quadrature checked, not a rigorous reference-error bound"
+}

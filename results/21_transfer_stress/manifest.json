@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-29T22:52:46.622219+00:00",
+  "source_sha256": {
+    "research/q01_broader_method_plan.md": "eadddcb41426185ef4d9345e3fa684ee348279e6c08fd0efc0a93c62c357a1e0",
+    "experiments/21_transfer_stress.py": "9bbdcc62ad912a1a054ff41d60db8e47ee9f641cfeea65d39eed6722205d123d",
+    "src/validation_guard.py": "ad6c19750deeb6aca72f1962335dc76183908d6029c6c09f58322d2b1025b911",
+    "src/radius_rules.py": "1a3a02d495fba81c49953852d260a290eeb65b7d682f181a778da97222eba2bf",
+    "src/q01_selection.py": "08163b4dfd93d42a3c4e9eb73f5d0293367d0346fd3c62c0d2d12358ff67121e"
+  },
+  "seed": 20261213,
+  "scope": "exploratory transfer test, not confirmation",
+  "finished_utc": "2026-11-29T22:53:21.746286+00:00",
+  "output_sha256": {
+    "summary.json": "03369eb474f93f74155edcbf151eb39c037153e88eb1728d269bdf09ef5623cc",
+    "categorical_random_120.json": "99a3de5e98f2d9308476fa8328d997d7d258d1e31d077e522690190c1e0cdbe1",
+    "periodic_random_480.json": "10271368f3c6a607e9a77b1c8aefb391d950c7aeeccc9d7be40417b4df2ab274",
+    "periodic_random_120.json": "898c8a27820378824bcf51fa64d126c76e3c90d435e71aa72a613a880f6bb7b0",
+    "categorical_random_480.json": "156b5b35678a0d96da6f8bf3730f0c7a6e5bf302388b1ed4bf6e2d1edc328929",
+    "periodic_near_ties_480.json": "b6a5262acd7ae23ea7616926841fd5f365290587370a9a68e676eab18be0b082",
+    "periodic_near_ties_120.json": "d95854af43248edff9dfe49e75d7b3e337470bf421e9d4217f7646abde9cb0c7"
+  }
+}

@@ -39,6 +39,15 @@ Exact EIG may be used for external assessment, not tuning.
   Gaussian prior fitted from real parameter observations. It does not answer the
   nominal-simulation core. Proposition 6 does not prove that core impossible.
 
+## Broader-use follow-up (exploratory)
+
+Exp 21--23 distinguish robustification from useful calibration. Random-model transfer
+mostly failed; a bounded-score validation guard defaulted to zero. The paper's
+pharmacokinetic application showed larger gains over zero, but fixed radii beat
+the adaptive rules. See blog Section 5.12 and `research/q01_broader_use_findings.md`.
+These are not new confirmation claims or general guarantees. The application uses
+plain NMC, independent quadrature assessment, and counted likelihood evaluations.
+
 ## Layout
 ```
 src/eig.py            EIG / REIG estimators, closed forms for the linear-Gaussian model

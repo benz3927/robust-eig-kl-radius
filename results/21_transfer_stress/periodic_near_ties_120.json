@@ -1,0 +1,1738 @@
+{
+  "family": "periodic_near_ties",
+  "N": 120,
+  "models": 24,
+  "reps_per_model": 60,
+  "N2": 4,
+  "reference_protocol_evaluations": 34560,
+  "summary": {
+    "zero": {
+      "gain_vs_zero": 0.0,
+      "cluster_se": 0.0,
+      "normal95": [
+        0.0,
+        0.0
+      ],
+      "regret": 0.00892195831757235,
+      "switch_rate": 0.0
+    },
+    "schedule": {
+      "gain_vs_zero": -0.000913929056460985,
+      "cluster_se": 0.00012727404624554467,
+      "normal95": [
+        -0.0011633861871022525,
+        -0.0006644719258197176
+      ],
+      "regret": 0.009835887374033335,
+      "switch_rate": 0.06319444444444444
+    },
+    "plugin": {
+      "gain_vs_zero": -0.000913929056460985,
+      "cluster_se": 0.00012727404624554467,
+      "normal95": [
+        -0.0011633861871022525,
+        -0.0006644719258197176
+      ],
+      "regret": 0.009835887374033335,
+      "switch_rate": 0.06319444444444444
+    },
+    "guarded_plugin": {
+      "gain_vs_zero": 0.0,
+      "cluster_se": 0.0,
+      "normal95": [
+        0.0,
+        0.0
+      ],
+      "regret": 0.00892195831757235,
+      "switch_rate": 0.0
+    },
+    "fixed 0.01": {
+      "gain_vs_zero": -0.0012879374536291304,
+      "cluster_se": 0.00012920803028635845,
+      "normal95": [
+        -0.001541185192990393,
+        -0.0010346897142678678
+      ],
+      "regret": 0.01020989577120148,
+      "switch_rate": 0.08888888888888889
+    },
+    "fixed 0.05": {
+      "gain_vs_zero": -0.0027304676083875546,
+      "cluster_se": 0.00026027438821445685,
+      "normal95": [
+        -0.00324060540928789,
+        -0.002220329807487219
+      ],
+      "regret": 0.011652425925959905,
+      "switch_rate": 0.1923611111111111
+    },
+    "fixed 0.2": {
+      "gain_vs_zero": -0.006727781391219961,
+      "cluster_se": 0.0005595158831053831,
+      "normal95": [
+        -0.007824432522106512,
+        -0.005631130260333411
+      ],
+      "regret": 0.015649739708792312,
+      "switch_rate": 0.38680555555555557
+    }
+  },
+  "per_model": [
+    {
+      "model_index": 0,
+      "truth": [
+        0.09877503971719884,
+        0.11069627309942143,
+        0.13449637392669006,
+        0.113339869095018,
+        0.08665095617783555,
+        0.09515020451430212,
+        0.07722428286338277,
+        0.1126255925719406
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.011055510597289745,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.003026071738388614,
+          "regret": 0.01408158233567836,
+          "switch_rate": 0.15,
+          "positive_changes": 0,
+          "negative_changes": 9
+        },
+        "plugin": {
+          "gain_vs_zero": -0.003026071738388614,
+          "regret": 0.01408158233567836,
+          "switch_rate": 0.15,
+          "positive_changes": 0,
+          "negative_changes": 9
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.011055510597289745,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0032569142859676437,
+          "regret": 0.014312424883257392,
+          "switch_rate": 0.16666666666666666,
+          "positive_changes": 0,
+          "negative_changes": 10
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.004743563199214376,
+          "regret": 0.015799073796504123,
+          "switch_rate": 0.25,
+          "positive_changes": 1,
+          "negative_changes": 14
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.008926636734159884,
+          "regret": 0.019982147331449634,
+          "switch_rate": 0.36666666666666664,
+          "positive_changes": 2,
+          "negative_changes": 20
+        }
+      }
+    },
+    {
+      "model_index": 1,
+      "truth": [
+        0.10886602649996806,
+        0.12343022824944977,
+        0.10116391465311414,
+        0.10352463174388082,
+        0.12394362240703029,
+        0.09852633740950631,
+        0.11259691122470222,
+        0.09930765312953746
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005049372765508807,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0014778684572121935,
+          "regret": 0.006527241222721,
+          "switch_rate": 0.1,
+          "positive_changes": 0,
+          "negative_changes": 6
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0014778684572121935,
+          "regret": 0.006527241222721,
+          "switch_rate": 0.1,
+          "positive_changes": 0,
+          "negative_changes": 6
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005049372765508807,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0018799113758773988,
+          "regret": 0.006929284141386206,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 7
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.003690482796088348,
+          "regret": 0.008739855561597157,
+          "switch_rate": 0.25,
+          "positive_changes": 0,
+          "negative_changes": 15
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.006831116604605508,
+          "regret": 0.011880489370114319,
+          "switch_rate": 0.45,
+          "positive_changes": 0,
+          "negative_changes": 27
+        }
+      }
+    },
+    {
+      "model_index": 2,
+      "truth": [
+        0.10110768218849339,
+        0.13607975104339554,
+        0.09378655753602355,
+        0.10840917188440839,
+        0.1068666245202903,
+        0.09894935041754893,
+        0.11385986196571503,
+        0.11219314490522139
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.012562789191730515,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0007962202046058048,
+          "regret": 0.013359009396336321,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0007962202046058048,
+          "regret": 0.013359009396336321,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.012562789191730515,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.001871438247690013,
+          "regret": 0.014434227439420529,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 4
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.005621353009995328,
+          "regret": 0.018184142201725848,
+          "switch_rate": 0.21666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 13
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.009971782594670122,
+          "regret": 0.02253457178640064,
+          "switch_rate": 0.4166666666666667,
+          "positive_changes": 2,
+          "negative_changes": 23
+        }
+      }
+    },
+    {
+      "model_index": 3,
+      "truth": [
+        0.1058020531824186,
+        0.12523205356162287,
+        0.09686094953067434,
+        0.08843745938998593,
+        0.12015657856873228,
+        0.0981656341403183,
+        0.12037348840635553,
+        0.10460396808764844
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005899876877022897,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005899876877022897,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005899876877022897,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005899876877022897,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -8.097608592112226e-05,
+          "regret": 0.00598085296294402,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 1
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0015359773099571947,
+          "regret": 0.0074358541869800916,
+          "switch_rate": 0.18333333333333332,
+          "positive_changes": 3,
+          "negative_changes": 8
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.006230645538481663,
+          "regret": 0.012130522415504559,
+          "switch_rate": 0.36666666666666664,
+          "positive_changes": 2,
+          "negative_changes": 20
+        }
+      }
+    },
+    {
+      "model_index": 4,
+      "truth": [
+        0.08799691886272956,
+        0.09420461577980138,
+        0.08350596295796425,
+        0.08106734759094009,
+        0.08890890074545293,
+        0.07712211993422263,
+        0.07411238590513218,
+        0.09824098163753761
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.007402962306241444,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0004683910904899044,
+          "regret": 0.007871353396731348,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 4
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0004683910904899044,
+          "regret": 0.007871353396731348,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 4
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.007402962306241444,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0008032615884010578,
+          "regret": 0.008206223894642503,
+          "switch_rate": 0.1,
+          "positive_changes": 1,
+          "negative_changes": 5
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0018236021996975227,
+          "regret": 0.009226564505938967,
+          "switch_rate": 0.2,
+          "positive_changes": 2,
+          "negative_changes": 10
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.0031833318694677475,
+          "regret": 0.010586294175709193,
+          "switch_rate": 0.43333333333333335,
+          "positive_changes": 8,
+          "negative_changes": 18
+        }
+      }
+    },
+    {
+      "model_index": 5,
+      "truth": [
+        0.1256965581740974,
+        0.09384801377206403,
+        0.1244957855676366,
+        0.09096841874162426,
+        0.12167219754362925,
+        0.10203986944304196,
+        0.0884941862220529,
+        0.10207883730567999
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005538405229234147,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0004446569695256142,
+          "regret": 0.005983062198759761,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 2,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0004446569695256142,
+          "regret": 0.005983062198759761,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 2,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005538405229234147,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.001070519093800289,
+          "regret": 0.0066089243230344355,
+          "switch_rate": 0.1,
+          "positive_changes": 2,
+          "negative_changes": 4
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.002629638893949605,
+          "regret": 0.008168044123183752,
+          "switch_rate": 0.16666666666666666,
+          "positive_changes": 1,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.008151378818079806,
+          "regret": 0.013689784047313953,
+          "switch_rate": 0.4166666666666667,
+          "positive_changes": 3,
+          "negative_changes": 22
+        }
+      }
+    },
+    {
+      "model_index": 6,
+      "truth": [
+        0.12151778506205045,
+        0.12204423492583895,
+        0.11415695652842661,
+        0.10307591703152677,
+        0.12301247144199097,
+        0.0909295651769053,
+        0.1450150117000864,
+        0.08919645471994384
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.008916438681871787,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0009229461721296507,
+          "regret": 0.009839384854001437,
+          "switch_rate": 0.05,
+          "positive_changes": 1,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0009229461721296507,
+          "regret": 0.009839384854001437,
+          "switch_rate": 0.05,
+          "positive_changes": 1,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.008916438681871787,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.001437247091657314,
+          "regret": 0.010353685773529102,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 1,
+          "negative_changes": 3
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.003408862370596495,
+          "regret": 0.012325301052468282,
+          "switch_rate": 0.18333333333333332,
+          "positive_changes": 2,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.011827910317996267,
+          "regret": 0.020744348999868056,
+          "switch_rate": 0.48333333333333334,
+          "positive_changes": 3,
+          "negative_changes": 26
+        }
+      }
+    },
+    {
+      "model_index": 7,
+      "truth": [
+        0.1244255060805459,
+        0.11329540426150653,
+        0.10508528045453311,
+        0.14149365533540306,
+        0.10743074765856095,
+        0.11928977810936021,
+        0.10547232511065088,
+        0.09942727683705241
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.0041632188312161885,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.013573308971018128,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0011309553701819054,
+          "regret": 0.014704264341200035,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 4
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0011309553701819054,
+          "regret": 0.014704264341200035,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 4
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.013573308971018128,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0015467479504777172,
+          "regret": 0.015120056921495846,
+          "switch_rate": 0.15,
+          "positive_changes": 2,
+          "negative_changes": 7
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0021458802736757164,
+          "regret": 0.015719189244693843,
+          "switch_rate": 0.2,
+          "positive_changes": 3,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.005246356503234465,
+          "regret": 0.0188196654742526,
+          "switch_rate": 0.36666666666666664,
+          "positive_changes": 4,
+          "negative_changes": 18
+        }
+      }
+    },
+    {
+      "model_index": 8,
+      "truth": [
+        0.09586426476132545,
+        0.08827956963343642,
+        0.10517814785609653,
+        0.09631097532835659,
+        0.11781832476912807,
+        0.08694707016578183,
+        0.13870795878684902,
+        0.08878614061707149
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.01113574731588345,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0012654465731540823,
+          "regret": 0.012401193889037532,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0012654465731540823,
+          "regret": 0.012401193889037532,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.01113574731588345,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0018242767553332906,
+          "regret": 0.01296002407121674,
+          "switch_rate": 0.05,
+          "positive_changes": 0,
+          "negative_changes": 3
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.004860217123059692,
+          "regret": 0.01599596443894314,
+          "switch_rate": 0.18333333333333332,
+          "positive_changes": 0,
+          "negative_changes": 11
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.012705474899318687,
+          "regret": 0.023841222215202133,
+          "switch_rate": 0.4166666666666667,
+          "positive_changes": 2,
+          "negative_changes": 23
+        }
+      }
+    },
+    {
+      "model_index": 9,
+      "truth": [
+        0.11366385854150142,
+        0.10503898641571419,
+        0.12928690945910454,
+        0.11626532743207016,
+        0.11899578878763414,
+        0.1124216163057451,
+        0.11547035893583019,
+        0.09696402585523428
+      ],
+      "truth_quadrature_error": 5.551115123125783e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.010411634707574065,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.00041689130095713006,
+          "regret": 0.010828526008531196,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 4
+        },
+        "plugin": {
+          "gain_vs_zero": -0.00041689130095713006,
+          "regret": 0.010828526008531196,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 4
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.010411634707574065,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.000955606027688301,
+          "regret": 0.011367240735262367,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 5
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0015478908060390952,
+          "regret": 0.01195952551361316,
+          "switch_rate": 0.15,
+          "positive_changes": 0,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.0032317215609208175,
+          "regret": 0.013643356268494881,
+          "switch_rate": 0.35,
+          "positive_changes": 4,
+          "negative_changes": 17
+        }
+      }
+    },
+    {
+      "model_index": 10,
+      "truth": [
+        0.09700049428896754,
+        0.11080775693070821,
+        0.0997112001642931,
+        0.11476480910701177,
+        0.10322785474103817,
+        0.0982801539801863,
+        0.09122714374746568,
+        0.0937996760994143
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.008601066089830049,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0002834680138548986,
+          "regret": 0.008884534103684947,
+          "switch_rate": 0.016666666666666666,
+          "positive_changes": 0,
+          "negative_changes": 1
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0002834680138548986,
+          "regret": 0.008884534103684947,
+          "switch_rate": 0.016666666666666666,
+          "positive_changes": 0,
+          "negative_changes": 1
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.008601066089830049,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0008304334098676136,
+          "regret": 0.009431499499697661,
+          "switch_rate": 0.05,
+          "positive_changes": 0,
+          "negative_changes": 3
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0014190031953601444,
+          "regret": 0.010020069285190194,
+          "switch_rate": 0.2,
+          "positive_changes": 3,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.003631737976559102,
+          "regret": 0.012232804066389153,
+          "switch_rate": 0.43333333333333335,
+          "positive_changes": 5,
+          "negative_changes": 21
+        }
+      }
+    },
+    {
+      "model_index": 11,
+      "truth": [
+        0.12689416321635316,
+        0.11674502270495288,
+        0.08800570992278012,
+        0.11299245892203515,
+        0.10380599139236577,
+        0.10566976731999173,
+        0.10708748321179437,
+        0.11511759067369828
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.011240580454569311,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0005854350031779909,
+          "regret": 0.011826015457747304,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0005854350031779909,
+          "regret": 0.011826015457747304,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.011240580454569311,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0014849367900697798,
+          "regret": 0.01272551724463909,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 5
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0025496518538787177,
+          "regret": 0.01379023230844803,
+          "switch_rate": 0.15,
+          "positive_changes": 0,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.00504068420273498,
+          "regret": 0.01628126465730429,
+          "switch_rate": 0.36666666666666664,
+          "positive_changes": 1,
+          "negative_changes": 21
+        }
+      }
+    },
+    {
+      "model_index": 12,
+      "truth": [
+        0.13389361284844312,
+        0.11149572736641189,
+        0.10969459526682994,
+        0.09675641425415367,
+        0.1091186800165966,
+        0.1005571532539356,
+        0.12427174195570428,
+        0.10675261728303401
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.011833926561684811,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0015874765170107246,
+          "regret": 0.013421403078695538,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 1,
+          "negative_changes": 6
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0015874765170107246,
+          "regret": 0.013421403078695538,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 1,
+          "negative_changes": 6
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.011833926561684811,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.001524130867014359,
+          "regret": 0.01335805742869917,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 1,
+          "negative_changes": 6
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0043163664620806345,
+          "regret": 0.016150293023765448,
+          "switch_rate": 0.25,
+          "positive_changes": 1,
+          "negative_changes": 14
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.007445874430142675,
+          "regret": 0.019279800991827488,
+          "switch_rate": 0.43333333333333335,
+          "positive_changes": 3,
+          "negative_changes": 23
+        }
+      }
+    },
+    {
+      "model_index": 13,
+      "truth": [
+        0.09710743474106809,
+        0.09284633960885605,
+        0.1012578562500807,
+        0.10877462088472285,
+        0.10445096674332048,
+        0.12490213896848401,
+        0.10407113135278526,
+        0.08437227526071538
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.010114135170065385,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0012788387750270731,
+          "regret": 0.011392973945092458,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 5
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0012788387750270731,
+          "regret": 0.011392973945092458,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 5
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.010114135170065385,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0013508996773837793,
+          "regret": 0.011465034847449164,
+          "switch_rate": 0.1,
+          "positive_changes": 0,
+          "negative_changes": 6
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.003834334329682566,
+          "regret": 0.013948469499747953,
+          "switch_rate": 0.25,
+          "positive_changes": 1,
+          "negative_changes": 14
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.0063572403727496654,
+          "regret": 0.01647137554281505,
+          "switch_rate": 0.4,
+          "positive_changes": 1,
+          "negative_changes": 23
+        }
+      }
+    },
+    {
+      "model_index": 14,
+      "truth": [
+        0.12423161036028607,
+        0.12668792248371957,
+        0.12303413575277457,
+        0.10537753378124422,
+        0.11609199147422347,
+        0.1108538084529499,
+        0.08482664901784971,
+        0.11843609378445313
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.006881162110262703,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0005429171146181517,
+          "regret": 0.007424079224880855,
+          "switch_rate": 0.1,
+          "positive_changes": 2,
+          "negative_changes": 4
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0005429171146181517,
+          "regret": 0.007424079224880855,
+          "switch_rate": 0.1,
+          "positive_changes": 2,
+          "negative_changes": 4
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.006881162110262703,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0009728541289113676,
+          "regret": 0.007854016239174071,
+          "switch_rate": 0.15,
+          "positive_changes": 3,
+          "negative_changes": 6
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0014801949639968017,
+          "regret": 0.008361357074259505,
+          "switch_rate": 0.26666666666666666,
+          "positive_changes": 5,
+          "negative_changes": 11
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.003902856645518825,
+          "regret": 0.010784018755781529,
+          "switch_rate": 0.38333333333333336,
+          "positive_changes": 4,
+          "negative_changes": 19
+        }
+      }
+    },
+    {
+      "model_index": 15,
+      "truth": [
+        0.07417803430626134,
+        0.08553951673940755,
+        0.11254097047908995,
+        0.10593278665576902,
+        0.10408275708934306,
+        0.10670943269214725,
+        0.10356205690155998,
+        0.0971675344610907
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.0058721463680510315,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.00032300889926304376,
+          "regret": 0.006195155267314074,
+          "switch_rate": 0.05,
+          "positive_changes": 0,
+          "negative_changes": 3
+        },
+        "plugin": {
+          "gain_vs_zero": -0.00032300889926304376,
+          "regret": 0.006195155267314074,
+          "switch_rate": 0.05,
+          "positive_changes": 0,
+          "negative_changes": 3
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.0058721463680510315,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0004418236327814439,
+          "regret": 0.006313970000832474,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 4
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0021281283149341287,
+          "regret": 0.008000274682985158,
+          "switch_rate": 0.31666666666666665,
+          "positive_changes": 5,
+          "negative_changes": 14
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.0049391107744000485,
+          "regret": 0.010811257142451076,
+          "switch_rate": 0.45,
+          "positive_changes": 4,
+          "negative_changes": 23
+        }
+      }
+    },
+    {
+      "model_index": 16,
+      "truth": [
+        0.13152882632688206,
+        0.12789589120095865,
+        0.07718168536205897,
+        0.10180132988249782,
+        0.08861806760052654,
+        0.10639820186929227,
+        0.10071120755279096,
+        0.0898662835442261
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.007804293655692758,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0009303676293807513,
+          "regret": 0.008734661285073508,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0009303676293807513,
+          "regret": 0.008734661285073508,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.007804293655692758,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0014258259034538219,
+          "regret": 0.00923011955914658,
+          "switch_rate": 0.05,
+          "positive_changes": 0,
+          "negative_changes": 3
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.003880110834371188,
+          "regret": 0.011684404490063947,
+          "switch_rate": 0.15,
+          "positive_changes": 0,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.009463417711286077,
+          "regret": 0.017267711366978838,
+          "switch_rate": 0.35,
+          "positive_changes": 1,
+          "negative_changes": 20
+        }
+      }
+    },
+    {
+      "model_index": 17,
+      "truth": [
+        0.09761918254186228,
+        0.10753711170556868,
+        0.10179842087059814,
+        0.14206001801276866,
+        0.11203425601653719,
+        0.11479150703856537,
+        0.09715313328812608,
+        0.08887517948518696
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.012358671515066607,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0014354069986630762,
+          "regret": 0.013794078513729683,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 1,
+          "negative_changes": 3
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0014354069986630762,
+          "regret": 0.013794078513729683,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 1,
+          "negative_changes": 3
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.012358671515066607,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0020107887704497425,
+          "regret": 0.014369460285516349,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 4
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.002077973688070281,
+          "regret": 0.014436645203136887,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 2,
+          "negative_changes": 5
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.00956985739986742,
+          "regret": 0.021928528914934024,
+          "switch_rate": 0.2833333333333333,
+          "positive_changes": 2,
+          "negative_changes": 15
+        }
+      }
+    },
+    {
+      "model_index": 18,
+      "truth": [
+        0.0729330218624903,
+        0.07705076704605582,
+        0.09583730969654934,
+        0.08405560072732156,
+        0.07712218140936322,
+        0.08665959296311254,
+        0.08524691692496797,
+        0.06618252338944952
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.008605061906243857,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.001067715537089362,
+          "regret": 0.009672777443333221,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 7
+        },
+        "plugin": {
+          "gain_vs_zero": -0.001067715537089362,
+          "regret": 0.009672777443333221,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 7
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.008605061906243857,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0011832725257220008,
+          "regret": 0.009788334431965858,
+          "switch_rate": 0.13333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 8
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.002594130997065916,
+          "regret": 0.011199192903309774,
+          "switch_rate": 0.21666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 13
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.004265630432814663,
+          "regret": 0.01287069233905852,
+          "switch_rate": 0.45,
+          "positive_changes": 4,
+          "negative_changes": 23
+        }
+      }
+    },
+    {
+      "model_index": 19,
+      "truth": [
+        0.13409525556274615,
+        0.11191356276046659,
+        0.1059237424579579,
+        0.08919436340432711,
+        0.08573222834240385,
+        0.12074833419707749,
+        0.11456028599024748,
+        0.11813483355313557
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.010242986926214902,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0013677673998150866,
+          "regret": 0.01161075432602999,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 4
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0013677673998150866,
+          "regret": 0.01161075432602999,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 4
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.010242986926214902,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0013677673998150866,
+          "regret": 0.01161075432602999,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 4
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.002826857047586828,
+          "regret": 0.013069843973801731,
+          "switch_rate": 0.16666666666666666,
+          "positive_changes": 1,
+          "negative_changes": 9
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.007818932573952858,
+          "regret": 0.018061919500167764,
+          "switch_rate": 0.38333333333333336,
+          "positive_changes": 2,
+          "negative_changes": 21
+        }
+      }
+    },
+    {
+      "model_index": 20,
+      "truth": [
+        0.1207030120577231,
+        0.09294828777565124,
+        0.1028080114446825,
+        0.11473159925395598,
+        0.12256863029373682,
+        0.09823765091554228,
+        0.1361859248512337,
+        0.15322333641199612
+      ],
+      "truth_quadrature_error": 5.551115123125783e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004163361288528452,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.012678691280437885,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0009254858119800424,
+          "regret": 0.013604177092417928,
+          "switch_rate": 0.05,
+          "positive_changes": 1,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0009254858119800424,
+          "regret": 0.013604177092417928,
+          "switch_rate": 0.05,
+          "positive_changes": 1,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.012678691280437885,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0011978275094098557,
+          "regret": 0.01387651878984774,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 2,
+          "negative_changes": 3
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0022335052906158324,
+          "regret": 0.014912196571053717,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 2,
+          "negative_changes": 5
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.008579526468661506,
+          "regret": 0.021258217749099383,
+          "switch_rate": 0.2833333333333333,
+          "positive_changes": 0,
+          "negative_changes": 17
+        }
+      }
+    },
+    {
+      "model_index": 21,
+      "truth": [
+        0.05185882137190583,
+        0.09574741311851345,
+        0.05752095204222024,
+        0.07250318732231077,
+        0.08114960826733819,
+        0.07687194461874829,
+        0.09300889777298454,
+        0.08538556605053248
+      ],
+      "truth_quadrature_error": 1.3877787807814457e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004153367490321035,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005789485469839737,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0005606620015761253,
+          "regret": 0.0063501474714158625,
+          "switch_rate": 0.05,
+          "positive_changes": 1,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0005606620015761253,
+          "regret": 0.0063501474714158625,
+          "switch_rate": 0.05,
+          "positive_changes": 1,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005789485469839737,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0007583168266702312,
+          "regret": 0.006547802296509967,
+          "switch_rate": 0.06666666666666667,
+          "positive_changes": 1,
+          "negative_changes": 3
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0015432435653492081,
+          "regret": 0.007332729035188943,
+          "switch_rate": 0.18333333333333332,
+          "positive_changes": 3,
+          "negative_changes": 8
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.006263108417639226,
+          "regret": 0.01205259388747896,
+          "switch_rate": 0.36666666666666664,
+          "positive_changes": 3,
+          "negative_changes": 19
+        }
+      }
+    },
+    {
+      "model_index": 22,
+      "truth": [
+        0.09846073075610451,
+        0.08280816442966135,
+        0.10832736878818987,
+        0.0887659987231233,
+        0.08567293857082764,
+        0.1026400315691742,
+        0.07864927113256716,
+        0.10075102558842192
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005620776576968507,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0005897640398435645,
+          "regret": 0.0062105406168120715,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0005897640398435645,
+          "regret": 0.0062105406168120715,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.005620776576968507,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0007542080070449872,
+          "regret": 0.006374984584013493,
+          "switch_rate": 0.05,
+          "positive_changes": 0,
+          "negative_changes": 3
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.001669994881306328,
+          "regret": 0.0072907714582748345,
+          "switch_rate": 0.11666666666666667,
+          "positive_changes": 0,
+          "negative_changes": 7
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.004247589515182753,
+          "regret": 0.009868366092151257,
+          "switch_rate": 0.3,
+          "positive_changes": 1,
+          "negative_changes": 17
+        }
+      }
+    },
+    {
+      "model_index": 23,
+      "truth": [
+        0.12234315075001723,
+        0.11676782527754355,
+        0.100118063306274,
+        0.10590705324932828,
+        0.1200388065150916,
+        0.09522198776043443,
+        0.11813879668091262,
+        0.09790708524862739
+      ],
+      "truth_quadrature_error": 2.7755575615628914e-17,
+      "known_score_range": 5.8888779583328805,
+      "guard_margin": 2.848879040374495,
+      "guard_switches": 0,
+      "radius_mean": 0.004166666666666667,
+      "metrics": {
+        "zero": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.004937968893433869,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "schedule": {
+          "gain_vs_zero": -0.0005065357371188475,
+          "regret": 0.005444504630552716,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "plugin": {
+          "gain_vs_zero": -0.0005065357371188475,
+          "regret": 0.005444504630552716,
+          "switch_rate": 0.03333333333333333,
+          "positive_changes": 0,
+          "negative_changes": 2
+        },
+        "guarded_plugin": {
+          "gain_vs_zero": 0.0,
+          "regret": 0.004937968893433869,
+          "switch_rate": 0.0,
+          "positive_changes": 0,
+          "negative_changes": 0
+        },
+        "fixed 0.01": {
+          "gain_vs_zero": -0.0008805149356909114,
+          "regret": 0.005818483829124781,
+          "switch_rate": 0.08333333333333333,
+          "positive_changes": 1,
+          "negative_changes": 4
+        },
+        "fixed 0.05": {
+          "gain_vs_zero": -0.0009702591947293722,
+          "regret": 0.005908228088163241,
+          "switch_rate": 0.13333333333333333,
+          "positive_changes": 2,
+          "negative_changes": 6
+        },
+        "fixed 0.2": {
+          "gain_vs_zero": -0.0036348310268343184,
+          "regret": 0.008572799920268187,
+          "switch_rate": 0.3333333333333333,
+          "positive_changes": 4,
+          "negative_changes": 16
+        }
+      }
+    }
+  ]
+}
