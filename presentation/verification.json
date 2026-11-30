@@ -1,30 +1,29 @@
 {
-  "deck": "presentation/output/Q01_Final_Project_Revised.pptx",
-  "sha256": "e8fa3d1cc71b887e8dce930d883fc057b4e5482a470e32e3ab00143c39c56d36",
+  "deck": "presentation/output/Q01_Final_Project_Current.pptx",
+  "sha256": "d0d4f4e596a9726a232b376745645657307550ef8d22c365634b83baedfffc18",
   "slides": 21,
+  "main_slides": 15,
+  "reference_slides": 1,
+  "backup_slides": 5,
   "native_tables": 3,
   "notes": 21,
+  "main_note_timing_minutes": 17.8333,
   "package_checks": "pass",
   "layout_checks": "pass",
   "first_party_reimport": "pass",
-  "visual_review": "all slides scanned; new and changed slides inspected at full size, unchanged originals previously inspected",
+  "visual_review": "direct imported edits preserved; slides9/13 rendered and inspected at full size",
   "native_powerpoint_ui_tested": false,
-  "regression_scripts": [
-    "00",
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
-    "06",
-    "10"
-  ],
-  "regression_csv_matches": 9,
-  "unit_tests": 7,
   "mathjax_errors": 0,
   "desktop_and_mobile_no_page_overflow": true,
-  "previous_deck": "presentation/output/Q01_Final_Project.pptx (superseded, kept for comparison)",
-  "main_slides": 15,
-  "reference_slides": 1,
-  "optional_backups": 5
+  "no_simulations_rerun": true,
+  "updated": "2026-11-30",
+  "source_reference_deck": "presentation/output/Q01_Final_Project_Revised.pptx",
+  "source_reference_preserved": true,
+  "application_slide_source": "Exp23 only;21\u201327% reduction",
+  "figure_matches_quoted_experiment": true,
+  "build_script_synced": true,
+  "changed_slides": [
+    9,
+    13
+  ]
 }

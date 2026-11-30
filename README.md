@@ -3,7 +3,7 @@
 Data Mining (16:960:588), Rutgers, Fall 2026 - final project, research question Q01.
 
 Based on: Go, J. and Isaac, T. (2022). *Robust Expected Information Gain for Optimal
-Bayesian Experimental Design Using Ambiguity Sets.* UAI 2022. arXiv:2205.09914.
+Bayesian Experimental Design Using Ambiguity Sets.* UAI 2022. [PMLR proceedings](https://proceedings.mlr.press/v180/go22a.html).
 
 ## Question
 Expected information gain (EIG) ranks experiments, but it depends on the prior.
@@ -122,7 +122,7 @@ failure under misspecification. This does not solve general radius selection.
 
 ## Presentation and verification
 
-- `presentation/output/Q01_Final_Project_Revised.pptx`: 15 main slides, one reference slide,
+- `presentation/output/Q01_Final_Project_Current.pptx`: 15 main slides, one reference slide,
   five optional backups, and speaker notes. Authors: Shangqing Wei,
   Jiawei Zheng, Benjamin Zhao. Contributions are described as joint discussion.
 - `presentation/REHEARSAL.md`: timing, likely questions, and the research status.
