@@ -10,3 +10,6 @@ results/big/
 
 # Presentation rendering and package validation intermediates
 presentation/.build/
+
+# Office temporary lock files
+~$*.pptx
