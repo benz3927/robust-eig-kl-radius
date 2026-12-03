@@ -1,3 +1,6 @@
+> **Historical guide for the earlier 21-slide deck.** The active Rutgers deck has 12 slides.
+> Use [RUTGERS_REVIEW.md](RUTGERS_REVIEW.md) for its current outline and key terms.
+
 # Presentation rehearsal
 
 **Current deck:** `output/Q01_Final_Project.pptx`. Earlier files are retained

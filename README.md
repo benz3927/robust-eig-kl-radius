@@ -122,8 +122,12 @@ failure under misspecification. This does not solve general radius selection.
 
 ## Presentation and verification
 
-- `presentation/output/Q01_Final_Project.pptx`: 15 main slides, one reference slide,
-  five optional backups, and speaker notes. Authors: Shangqing Wei,
+The active deck is the 12-slide Rutgers version. See `presentation/RUTGERS_REVIEW.md`
+for the reviewed-copy workflow and key terms. The older dark decks are historical.
+
+
+- `presentation/output/Q01_Final_Project.pptx`: Rutgers-themed deck with 12 slides
+  total, including the final reference slide, and no backup slides. Authors: Shangqing Wei,
   Jiawei Zheng, Benjamin Zhao. Contributions are described as joint discussion.
 - `presentation/REHEARSAL.md`: timing, likely questions, and the research status.
 - `SLIDES_OUTLINE.md`: synchronized outline.

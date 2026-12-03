@@ -1,0 +1,25 @@
+{
+  "deck": "presentation/output/Q01_Final_Project_Reviewed.pptx",
+  "sha256": "741a1a2d09c184198f8d718a5491b05245f6564684357673facd035f99873e7b",
+  "slides": 12,
+  "notes": 12,
+  "native_tables": 2,
+  "reference_input_sha256": "7e436f134516bf7badae18d5803d8943c1f2dc969c472389fdb19364dfc7cd3c",
+  "based_on": "latest on-disk Rutgers deck after b5b22d8, preserving its readable application plot and plain notes",
+  "original_deck_overwritten": false,
+  "package": "pass",
+  "layout": "pass",
+  "first_party_reimport": true,
+  "rendered_and_visually_inspected": true,
+  "native_powerpoint_tested": false,
+  "exp20_chart_source": "results/20_fixed_class/confirmation.json",
+  "normalized_regrets": [
+    97.48796353707947,
+    100,
+    111.32640910954763,
+    158.43466027185042,
+    221.96662186108134
+  ],
+  "simulation_reruns": false,
+  "separate_sources_due_to_concurrent_editor": true
+}
