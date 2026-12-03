@@ -39,3 +39,13 @@ Ben said the deck was too long. Reordered presentation/output/Q01_Final_Project_
 - Then the reference slide, then backups. Four former main slides moved to the backups and got "Backup:" in the title: literature, why radius selection is difficult, cost convention, what verification changed.
 - Page numbers updated. Checked in a LibreOffice render, not in PowerPoint.
 - presentation/build_deck.mjs was NOT updated; a rebuild from it restores the 15-slide order. REHEARSAL.md and SLIDES_OUTLINE.md still describe 15 main slides.
+
+## Deck rebuilt in the Rutgers template (Claude, during the team call)
+
+Ben asked for 12 slides, the name Q01_Final_Project.pptx, no appendix, and the Rutgers theme used in his Regression deck.
+- Removed the nine backup and appendix slides. They remain in git history.
+- Rebuilt the 12 slides on the Rutgers template taken from the Regression deck (rolling-validation-overfitting/slides/rolling_validation_slides_RU_10.pptx). Script: presentation/build_rutgers_deck.py (it needs that template file and the previous deck for the speaker notes, so it is a record, not a one-command build).
+- Wording made plainer after a teammate said the material was hard to follow. Numbers are unchanged. The Exp 15 table now shows all four comparisons (the earlier slide showed two).
+- Speaker notes carried over from the previous deck, slide for slide.
+- The drug-model figure is the white-background Exp 23 figure from docs/figures.
+- Checked in a LibreOffice render only. Codex's build scripts (build_deck.mjs, finalize_deck.mjs) still produce the old dark deck.
