@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "scope": "local short/full HTML browser and structural checks, plus summary wording review; no experiment reruns",
+  "browser": [
+    {
+      "page": "index.html",
+      "mathErrors": [],
+      "mathCount": 90,
+      "brokenImages": [],
+      "horizontalOverflow": false,
+      "mobile": {
+        "pageWidth": 390,
+        "viewport": 390,
+        "mathErrors": []
+      }
+    },
+    {
+      "page": "full.html",
+      "mathErrors": [],
+      "mathCount": 512,
+      "brokenImages": [],
+      "horizontalOverflow": false,
+      "mobile": {
+        "pageWidth": 390,
+        "viewport": 390,
+        "mathErrors": []
+      }
+    }
+  ],
+  "archive_article_matches_commit_821a302": true,
+  "archive_unchanged_by_review": true,
+  "internal_cross_page_anchors": "pass",
+  "local_link_targets": "pass",
+  "live_site_retrieval": "web tool could not retrieve URL; not independently verified live",
+  "new_wording_edits_pushed": false
+}

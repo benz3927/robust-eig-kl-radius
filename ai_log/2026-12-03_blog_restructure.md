@@ -11,3 +11,23 @@
 **Checks.** HTML tags balanced on both pages. Numbers in the new text copied from the existing blog (Exp 15 table; 2.5%; 21 to 27%). Not yet viewed in a browser at the time of writing.
 
 **Not changed.** No results, proofs or experiments. The deck was not changed.
+
+## Subsequent Codex review — December 3, 2026
+
+Checked the short page and the full record locally, including lower-half Exp20,
+application content and conclusions. Desktop/mobile browser checks found no MathJax
+errors, broken images or page-level horizontal overflow. Static internal/cross-page
+anchors and local file links passed. Compared the archived article against commit
+821a302: its article content is preserved exactly. The archive was not edited.
+
+Tightened the short abstract to say affine rather than genuine worst-case EIG,
+require gains over zero AND prespecified fixed radii, and distinguish strict
+universal benefit from class-specific benefit. Restored exact-evidence,
+independence, numerical-error and reference-cost qualifications in the summary.
+Removed an unsupported statistical-indistinguishability sentence; limited the
+random-channel negative result to tested radii. Stated the Gaussian-model spread
+assumptions and nonnegative lambda cap, qualified the schedule-equivalence claim,
+and repaired an accidental reference to the blog instead of the survey's Section6.1.
+No results, experiments or proof derivations were changed or rerun. Live URL was
+not retrievable through the web tool; browser checks used local files. These new
+wording edits are local/uncommitted, not yet on the published page.

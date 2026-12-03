@@ -108,11 +108,11 @@ from Nov 29 onward have not yet been reviewed by a person.</p>
 <div class="article">
 <div class="abstract">
 <span class="label">Abstract</span>
-<p>Robust expected information gain (REIG) scores an experiment by its worst case over priors inside a KL ball. The
+<p>Robust expected information gain (REIG) scores an experiment by the worst case of an affine approximation to EIG over priors inside a KL ball. It is distinct from genuine worst-case EIG. The
 method leaves the radius of the ball open. Q01 asks for a rule that chooses the radius from nominal simulations so
 that the selected design (i) loses no nominal information as the budget grows, and (ii) is better than with zero
-radius or a fixed radius at equal cost, on some class and budget range. We find that no radius rule can help on every
-class. We explain when a small radius helps: it corrects the overestimate of a noisy leading design. For a simple
+radius and prespecified fixed radii at equal cost, on some class and budget range. No radius rule gives a strict gain on every
+class. Under a Gaussian score model, a small radius can correct the overestimate of a noisy leading design. For a simple
 shrinking rule we prove consistency, and one planned experiment on a constructed class supports a small benefit over
 zero radius and three fixed radii. On a pharmacokinetic model from the source paper a radius helps more, but fixed
 radii beat our rule. So we have a restricted answer to Q01, and reliable radius choice on new problems stays open.</p>
@@ -120,9 +120,9 @@ radii beat our rule. So we have a restricted answer to Q01, and reliable radius 
 
 <div class="finding" id="assigned-target"><span class="label">Short answer to Q01</span>
 <div class="table-scroll"><table><thead><tr><th>Q01 asks for</th><th>What we have</th><th>Main limit</th></tr></thead><tbody>
-<tr><td>(i) Consistency: the selected design loses no nominal EIG as the budget grows</td><td>Proposition 13, for the rule we tested: radius at most $1/(2N)$, finite design set, bounded unbiased score terms</td><td>The bound is loose at practical budgets. No person has reviewed the proof</td></tr>
-<tr><td>(ii) Benefit over zero and fixed radii at equal cost, on some class and budget range</td><td>Exp 20: a small average gain over zero radius and over fixed radii 0.01, 0.05, 0.2, on one constructed class at two budgets</td><td>About 2.5% of the regret. The class is a small toy model. Not a gain in every setting</td></tr>
-<tr><td>Does it hold in general?</td><td>No. Proposition 12 gives a class where every radius rule is at most as good as zero radius</td><td>A benefit result must name its class</td></tr>
+<tr><td>(i) Consistency: the selected design loses no nominal EIG as the budget grows</td><td>Proposition 13, for the rule we tested: radius at most $1/(2N)$, finite design set, bounded unbiased score terms</td><td>Exact evidence, independent bounded unbiased outer terms, and vanishing numerical error are required. The bound is loose; expert review remains outstanding</td></tr>
+<tr><td>(ii) Benefit over zero and fixed radii at equal cost, on some class and budget range</td><td>Exp 20: a small average gain over zero radius and over fixed radii 0.01, 0.05, 0.2, on one constructed class at two budgets</td><td>About 2.5% less selection regret on average. Small toy class; reference-oracle cost convention with cached implementation. Not a gain in every setting</td></tr>
+<tr><td>Can a rule give a strict gain on every class?</td><td>No. Proposition 12 gives a class where every radius rule is at most as good as zero radius</td><td>A benefit result must name its class</td></tr>
 <tr><td>Does it carry over to other models?</td><td>Mixed. On a published pharmacokinetic model the rule cuts regret by 21&ndash;27% against zero radius, but fixed radii do better. On random model families it often loses</td><td>Exploratory runs only</td></tr>
 </tbody></table></div>
 <p>We present this as a <strong>restricted solution candidate</strong> for Q01, not as a general method for choosing the
@@ -267,7 +267,7 @@ made that possible. A person still has to review the new proofs.</p>
 them. We then tried the paper's own suggestion: set the radius from the gap between an estimator that is too high on
 average and one that is too low. This "discrepancy" rule gave good EIG estimates, but better estimates did not
 reliably give better design choices.</p>
-<p>We tested the rule three times on a class with two designs, at equal likelihood cost. The first test was a tie.
+<p>We tested the rule three times on a class with two designs, at equal likelihood cost. The first did not establish a gain.
 The second gave a partial result. For the third (Exp 15) we wrote the plan and pushed it to the repository before
 the run. The claim needed all four comparisons to pass.</p>
 <table>
@@ -291,17 +291,18 @@ its sample mean. The samples of B are equal, so every reweighting has the same m
 its sample mean. So a change of choice can only go from A to B, and each change loses EIG. $\square$</p></div>
 
 <p>If B is the better design, the same argument shows that every positive radius is at least as good as zero. The
-scores do not show which of the two cases holds. So a benefit result must state an assumption about the class: the
-sign depends on how EIG and score spread are linked across the designs. On a random class of channels the link was
-strongly positive (correlation 0.85) and every positive radius was worse than zero.</p>
+argument does not prove that the cases are statistically indistinguishable. A benefit result must state its model
+class. In one exploratory random-channel study, EIG and score spread were positively correlated (0.85), and all
+tested positive radii performed worse than zero in that study.</p>
 
 <p>The exact counterexample can be realized by deterministic eight-state channels: a 5/1/1/1 outcome partition has EIG about 1.074 nats with variable information terms, while a balanced two-outcome partition has constant terms and EIG $\log2$. Use the same tie-breaking rule for both procedures. This proves no strict universal improvement, not indistinguishability of favorable and unfavorable classes. Details: <a href="https://github.com/benz3927/robust-eig-kl-radius/blob/main/research/q01_prop12_realizable_example.md"><code>research/q01_prop12_realizable_example.md</code></a>.</p>
 
 <h3 id="why-helps"><span class="num">4.3</span>Why a small radius can help</h3>
 <p>Selecting the design with the highest noisy score is the
 optimizer's curse (Smith and Winkler 2006): the leader is usually overestimated, and a noisier leader is overestimated
-more. The robust score subtracts a spread penalty, which corrects in the right direction. In a Gaussian model of the
-scores, with EIG independent of spread across designs, we get:</p>
+more. The robust score subtracts a spread penalty, which corrects in the right direction. In the exchangeable Gaussian score model of Proposition 9, the latent design qualities are iid Gaussian and
+independent of fixed, unequal score spreads. The following are model-level calculations, not general claims about
+all Bayesian designs:</p>
 <ul>
 <li>With two designs there is no first-order gain. Sections 5.7 to 5.9 of the <a href="full.html">full record</a> used two designs.</li>
 <li>With three or more designs, some positive radius is strictly better than zero radius (Proposition 9 in the note).</li>
@@ -312,10 +313,10 @@ unless the budget is small and there are many designs.</li>
 
 <h3 id="tested-rule"><span class="num">4.4</span>The rule we tested, and its consistency</h3>
 <p>These results point to a simple rule. Use one radius for all designs, and make it shrink with the number of outer
-samples $N$: $\varepsilon_N = \lambda^2/(2N)$ with $\lambda \le 1$. Our "plug-in" version estimates $\lambda$ from the
-spread of the scores of the problem at hand. It uses no extra likelihood evaluations and no exact EIG. In practice it
-was almost always equal to the plain schedule $\varepsilon_N = 1/(2N)$, and estimating $\lambda$ did not add a
-measurable gain. A fixed radius does not shrink, so its penalty stays large when the noise is already small.</p>
+samples $N$: $\varepsilon_N = \lambda^2/(2N)$ with $0\le\lambda\le1$. Our "plug-in" version estimates $\lambda$ from the
+spread of the scores of the problem at hand. It uses no extra likelihood evaluations and no exact EIG. On the favorable constructed class the radius usually reached its cap; in the pharmacokinetic pilots it
+selected the same designs as the plain schedule $\varepsilon_N = 1/(2N)$. Estimating $\lambda$ did not establish
+an advantage over that schedule in these tests. A fixed radius does not shrink, so its penalty stays large when the noise is already small.</p>
 <div class="thm"><span class="label">Proposition 13 &mdash; Consistency for the tested exact-evidence estimator</span>
 <p>Fix an instance with $K&lt;\infty$ designs. For each design let its $N$ outer terms be independent,
 unbiased for its nominal EIG, and bounded in an interval of common length $R$. Independence between designs is
@@ -531,7 +532,7 @@ requirements, not work already completed. The restricted Exp 20 result remains i
       <a href="https://arxiv.org/abs/1610.03425">arXiv:1610.03425</a></li>
   <li id="ref-vdv1998">A. W. van der Vaart. <em>Asymptotic Statistics</em>. Cambridge University Press, 1998.</li>
   <li id="ref-huan-survey">X. Huan, J. Jagalur and Y. Marzouk. Optimal experimental design: Formulations and computations.
-      <em>Acta Numerica</em> 33 (2024), 715–840. April 29, 2026 arXiv revision, Section 6.1 of the <a href="full.html">full record</a>.
+      <em>Acta Numerica</em> 33 (2024), 715–840. April 29, 2026 arXiv revision, Section 6.1 of that survey.
       <a href="https://arxiv.org/html/2407.16212v2">arXiv:2407.16212v2</a></li>
   <li id="ref-abdulsamad2026">H. Abdulsamad, S. Iqbal, C. A. Naesseth, T. Matsubara and A. Corenflos.
       Maximin Robust Bayesian Experimental Design. November 8, 2026 revision.
