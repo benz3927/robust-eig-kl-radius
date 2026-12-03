@@ -1,6 +1,6 @@
 # Current presentation outline
 
-Use `presentation/output/Q01_Final_Project_Current.pptx` and
+Use `presentation/output/Q01_Final_Project.pptx` and
 `presentation/REHEARSAL.md`. Updated November 30, 2026; earlier decks are historical.
 
 1. Project and team

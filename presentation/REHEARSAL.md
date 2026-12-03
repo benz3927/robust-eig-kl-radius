@@ -1,6 +1,6 @@
 # Presentation rehearsal
 
-**Current deck:** `output/Q01_Final_Project_Current.pptx`. Earlier files are retained
+**Current deck:** `output/Q01_Final_Project.pptx`. Earlier files are retained
 for history and contain obsolete conclusions. Updated November 30, 2026.
 
 **Team:** Shangqing Wei, Jiawei Zheng, Benjamin Zhao discussed the project jointly.
