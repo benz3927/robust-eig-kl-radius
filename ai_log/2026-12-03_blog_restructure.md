@@ -31,3 +31,11 @@ and repaired an accidental reference to the blog instead of the survey's Section
 No results, experiments or proof derivations were changed or rerun. Live URL was
 not retrievable through the web tool; browser checks used local files. These new
 wording edits are local/uncommitted, not yet on the published page.
+
+## Deck shortened to 11 main slides (Claude, during the team call)
+
+Ben said the deck was too long. Reordered presentation/output/Q01_Final_Project_Current.pptx with python-pptx; no slide content changed.
+- Main (11): title, what Q01 asks, EIG and the robust criterion, AI-assisted research, counterexample, failed confirmation, tested rule, consistency, Exp 20, drug model, what we can claim.
+- Then the reference slide, then backups. Four former main slides moved to the backups and got "Backup:" in the title: literature, why radius selection is difficult, cost convention, what verification changed.
+- Page numbers updated. Checked in a LibreOffice render, not in PowerPoint.
+- presentation/build_deck.mjs was NOT updated; a rebuild from it restores the 15-slide order. REHEARSAL.md and SLIDES_OUTLINE.md still describe 15 main slides.
