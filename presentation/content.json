@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "6c0f788e7fb34f4718ad38744b84d40e1330e7404e88a03176246a4af3c380c6",
+  "template_sha256": "deb7cf318929023ae8e90698f89483b1975c84c03c33e0235e179a62bab3f91f",
   "texts": [
     {
       "slide": 1,
@@ -180,8 +180,8 @@
     {
       "slide": 8,
       "name": "Content Placeholder 3",
-      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost than ε = 0.",
-      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost than ε = 0."
+      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0.",
+      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0."
     },
     {
       "slide": 8,

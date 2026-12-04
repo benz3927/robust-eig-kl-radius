@@ -195,7 +195,7 @@ numerical reference calculations, (b) map out how $\varepsilon$ interacts with e
 
 <h2 id="s2"><span class="num">2</span>Background: what REIG actually computes</h2>
 
-<p>To distinguish the method from its goal, consider the true worst case $\inf_{q\in A(\varepsilon,p)} I(q,\xi)$, with
+<p>Computing the true worst case $\inf_{q\in A(\varepsilon,p)} I(q,\xi)$, where
 $A(\varepsilon,p)=\{q : \mathrm{KL}(q\,\|\,p)\le\varepsilon\}$, is hard: EIG is concave in $q$, so minimizing it over a
 convex set can have many local minima. Go and Isaac <a class="cite" href="#ref-go2022">[1]</a> replace EIG with its tangent approximation at $p$ and minimize that instead. “Affine” means that, once $p$ is fixed, the approximate score averages fixed information terms under $q$. It does not recompute genuine EIG for each $q$. The information term for one parameter value is</p>
 
