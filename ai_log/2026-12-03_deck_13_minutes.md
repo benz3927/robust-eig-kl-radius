@@ -85,3 +85,5 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
 - Bullets smoothed on slides 2, 4, 7, 8 and 10 (joined fragments, "family of problems" instead of "class"). PDF exported again.
 - Speaker notes split into short bullets (one idea each, 1-3 sentences), as in Ben's Regression deck, with [Point to ...] cues. Same words.
 - Slide 1 notes: intuitive introduction to epsilon (how far from our belief the method looks; small = trust, large = cautious; tuning like ridge).
+- Slide 1 notes made concrete: EIG, prior, robust EIG, KL divergence and the KL radius named, and Q01 stated.
+- Checked all notes against both announcements: slide 2 no longer repeats the intro; slide 4 says why the paper left the gap; slide 6 says AI suggested new directions; trimmed to about 1,760 spoken words; time targets updated.
