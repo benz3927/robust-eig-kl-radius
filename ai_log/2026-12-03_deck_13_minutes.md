@@ -47,3 +47,11 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
 
 - Ben 1-4, Garvey 5-7, Will 8-10 (about 3:50, 4:20, 4:35). Only the names in the notes changed.
   Garvey and Will have not confirmed it yet.
+
+## Codex review applied (Dec 4)
+
+- Slide 6: the three corrections are now in plain words. The numbers (0.500 against 0.841, N = 60, R = log 1576) stay in the speaker notes.
+- Slide 9: "our first rule, based on the paper's suggestion" instead of "the paper's rule".
+- Slide 6 notes: "there was no known solution to compare against".
+- PROJECT_HANDOFF.md: 12 slides changed to 10.
+- Rendered slides 6 and 9 in LibreOffice; PDF exported again.

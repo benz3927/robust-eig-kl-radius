@@ -48,7 +48,7 @@ for(let i=0;i<4;i++){
 const notes=await read(path.join(dir,'speaker_notes.json'));
 if(notes.length!==content.slides)throw Error('One notes entry per slide required');
 const {makeSpeakerNotesParagraphs}=await import(pathToFileURL(path.join(process.env.REIG_PRESENTATIONS_SKILL_DIR,'container_tools/artifact_tool_utils.mjs')).href);
-notes.forEach((text,i)=>{const [spoken,source='']=text.split('\nSources:\n');presentation.slides.items[i].speakerNotes.text=makeSpeakerNotesParagraphs({cues:[spoken],sources:source.split('\n').filter(Boolean)});});
+notes.forEach((text,i)=>{const [spoken,source='']=text.split('\nSources:\n');presentation.slides.items[i].speakerNotes.text=makeSpeakerNotesParagraphs({cues:spoken.split('\n\n').filter(Boolean),sources:source.split('\n').filter(Boolean)});});
 const run=path.join(dir,'.build','runs',`${Date.now()}-${crypto.randomUUID().slice(0,8)}`);
 await fs.mkdir(path.join(run,'slides'),{recursive:true});await fs.mkdir(path.join(run,'validated'));
 const candidate=path.join(run,'candidate.pptx');await (await PresentationFile.exportPptx(presentation)).save(candidate);

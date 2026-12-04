@@ -4,7 +4,7 @@ Team: Shangqing Wei, Jiawei Zheng, Benjamin Zhao. The team discussed the project
 
 ## Current files
 
-- `presentation/output/08_Wei_Q01.pptx`: current 12-slide Rutgers deck with speaker notes.
+- `presentation/output/08_Wei_Q01.pptx`: current 10-slide Rutgers deck with speaker notes (13-minute talk).
 - `presentation/README.md`: the single active build workflow; older workflows are archived.
 - `presentation/REHEARSAL.md`: current explanation and rehearsal guide.
 - `docs/index.html`: concise blog; `docs/full.html`: detailed research record.
@@ -20,4 +20,4 @@ The Gaussian finite-sample radius is a separate correctly specified Gaussian-pri
 
 ## Remaining review
 
-Have teammates check the proofs, assumptions, budget interpretation and explanation. Open the final deck in PowerPoint on the presentation computer. Rehearse the 12-slide flow and distinguish nominal simulation error from prior misspecification. No new simulations or human reviews are claimed by this handoff.
+Have teammates check the proofs, assumptions, budget interpretation and explanation. Open the final deck in PowerPoint on the presentation computer. Rehearse the 10-slide flow and distinguish nominal simulation error from prior misspecification. No new simulations or human reviews are claimed by this handoff.

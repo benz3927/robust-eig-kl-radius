@@ -34,10 +34,10 @@ def capture():
                 body=body[1:]
                 if 'Sources' in body:
                     split=body.index('Sources')
-                    spoken='\n'.join(body[:split]).strip()
+                    spoken='\n\n'.join(t for t in body[:split] if t.strip())
                     sources='\n'.join(body[split+1:]).strip()
                     notes.append(spoken+('\nSources:\n'+sources if sources else ''))
-                else:notes.append('\n'.join(body).strip())
+                else:notes.append('\n\n'.join(t for t in body if t.strip()))
             else:notes.append('\n'.join(body))
     (HERE/'assets/layout.pptx').write_bytes(data)
     (HERE/'content.json').write_text(json.dumps(dict(slides=count,template='assets/layout.pptx',template_sha256=hashlib.sha256(data).hexdigest(),texts=texts,tables=tables),indent=2,ensure_ascii=False)+'\n')

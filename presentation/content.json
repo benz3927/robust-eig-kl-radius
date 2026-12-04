@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "0ee93a726854269b9b39455557458eda77eb82dfb3664a64a70c85a5ac4e6a85",
+  "template_sha256": "8f982e138d40cf61b1925ebc9161a7bb8839b4e1ebe92fbce6b24454c2b19885",
   "texts": [
     {
       "slide": 1,
@@ -132,8 +132,8 @@
     {
       "slide": 6,
       "name": "Content Placeholder 3",
-      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
-      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
+      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
+      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
     },
     {
       "slide": 6,
@@ -204,8 +204,8 @@
     {
       "slide": 9,
       "name": "Content Placeholder 3",
-      "source_text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B.",
-      "text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B."
+      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B.",
+      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B."
     },
     {
       "slide": 9,

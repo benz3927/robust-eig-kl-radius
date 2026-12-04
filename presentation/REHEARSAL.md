@@ -1,7 +1,7 @@
 # Rehearsal for the current Rutgers deck
 
 10 slides total. The slot is 16 minutes: about 13 minutes of talk and 3 of questions
-(Monday Dec 7, 8:12–8:28 PM, team 8). The notes add up to about 12 minutes 45 seconds.
+(Monday Dec 7, 8:12–8:28 PM, team 8). The note targets add up to about 12 minutes 35 seconds. The spoken script is about 1,525 words, or about 12 minutes 12 seconds at 125 words per minute before pauses. Rehearse with a timer to fit the 13-minute talk.
 Upload `output/08_Wei_Q01.pptx` (one file per team) to the course Google Drive folder by Sunday Dec 6, 11:59 PM.
 `output/08_Wei_Q01.pdf` is a PDF copy of the same 10 slides, exported with LibreOffice. Use `output/08_Wei_Q01.pptx`; older decks/builds are archived.
 
@@ -49,3 +49,7 @@ this document does not invent proof review or approval.
 
 The complete research record remains in docs/full.html. Don't narrate all 23
 experiments during the presentation. The slides intentionally focus on the main story.
+
+## Reading the speaker notes
+
+Each slide begins with the speaker name and a target time. Those are preparation labels. The following short paragraphs form the spoken script, including figure explanations and transitions. The separate Sources section is for checking references and answering questions, not for reading aloud. The script defines its terms without requiring the blog. Keep Ben 1–4, Garvey 5–7 and Will 8–10.
