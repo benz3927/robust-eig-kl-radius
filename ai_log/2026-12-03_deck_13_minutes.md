@@ -76,3 +76,11 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
 - Slides: 5 (why the radius shrinks), 7 (regret defined in the red line), 8 (budget in plain words), 10 (plain wording for status and next step).
 - Notes: defined the upper limit on regret, lambda-hat's cap, the z bar, the easy/hard mix; replaced jargon (reference algorithm, tie-breaking rule, systematic estimation error, score bound).
 - About 1,690 spoken words. Numbers unchanged. PDF exported again.
+
+## Spoken flow (Dec 4)
+
+- Ben asked that the notes read smoothly aloud: not stiff, not choppy, not wordy.
+- Rewrote the spoken paragraphs on all ten slides: joined runs of short sentences, warmer openings, plain words. Same paragraphs, content and numbers.
+- About 1,720 spoken words (about 12.5 minutes). Visible slides unchanged.
+- Bullets smoothed on slides 2, 4, 7, 8 and 10 (joined fragments, "family of problems" instead of "class"). PDF exported again.
+- Speaker notes split into short bullets (one idea each, 1-3 sentences), as in Ben's Regression deck, with [Point to ...] cues. Same words.

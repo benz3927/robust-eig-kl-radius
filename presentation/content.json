@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "29a00dd45b10c10b5c263bdba57b7bf9ed04632378cee0cab1516fa39331ee6e",
+  "template_sha256": "e6e8dd5b147bcb3122ab65c42ca35b3b79ea81c47f5d15e1a8b921c06341829f",
   "texts": [
     {
       "slide": 1,
@@ -36,8 +36,8 @@
     {
       "slide": 2,
       "name": "Content Placeholder 3",
-      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open.",
-      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open."
+      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open.",
+      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open."
     },
     {
       "slide": 2,
@@ -84,8 +84,8 @@
     {
       "slide": 4,
       "name": "Content Placeholder 3",
-      "source_text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work.",
-      "text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work."
+      "source_text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work.",
+      "text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work."
     },
     {
       "slide": 4,
@@ -156,8 +156,8 @@
     {
       "slide": 7,
       "name": "Content Placeholder 3",
-      "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero.",
-      "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero."
+      "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nScores must be correct on average, and numerical error must go to zero.\nR is the score range, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero.",
+      "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nScores must be correct on average, and numerical error must go to zero.\nR is the score range, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero."
     },
     {
       "slide": 7,
@@ -180,8 +180,8 @@
     {
       "slide": 8,
       "name": "Content Placeholder 3",
-      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost on this fixed mixture.",
-      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost on this fixed mixture."
+      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost than ε = 0.",
+      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost than ε = 0."
     },
     {
       "slide": 8,
@@ -228,8 +228,8 @@
     {
       "slide": 10,
       "name": "Content Placeholder 3",
-      "source_text": "Status: partial answer. Proofs under stated assumptions, and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
-      "text": "Status: partial answer. Proofs under stated assumptions, and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
+      "source_text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
     },
     {
       "slide": 10,
