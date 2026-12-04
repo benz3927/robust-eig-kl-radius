@@ -62,3 +62,17 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
 - Visible text: slide 3 (what ε limits), slide 5 (where λ̂ comes from), slide 9 ("Here a radius can never help the choice"), slide 10 (AI lesson no longer repeats slide 6).
 - Notes: plainer wording on slides 3–10; removed stiff phrases and the repeated "two AIs agreeing" line. Numbers unchanged.
 - Rendered in LibreOffice; PDF exported again.
+
+## Transitions (Dec 4)
+
+- Ben asked for smooth transitions in the speaker notes.
+- Added a three-part roadmap on slide 1, a lead-in and a link to the next slide on every slide, and warm handoffs ("Thanks, Ben", "Thanks, Garvey").
+- Cut about 60 words elsewhere so the script stays near 12.5 minutes (about 1,620 spoken words).
+- Visible slides unchanged; numbers unchanged.
+
+## No loose ends (Dec 4)
+
+- Ben asked that no bullet or note leave the audience hanging.
+- Slides: 5 (why the radius shrinks), 7 (regret defined in the red line), 8 (budget in plain words), 10 (plain wording for status and next step).
+- Notes: defined the upper limit on regret, lambda-hat's cap, the z bar, the easy/hard mix; replaced jargon (reference algorithm, tie-breaking rule, systematic estimation error, score bound).
+- About 1,690 spoken words. Numbers unchanged. PDF exported again.

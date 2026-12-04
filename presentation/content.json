@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "2ffc0488354c5c85f7373228b3b47fb82f445fe1709d73fa441e67dec71a500b",
+  "template_sha256": "29a00dd45b10c10b5c263bdba57b7bf9ed04632378cee0cab1516fa39331ee6e",
   "texts": [
     {
       "slide": 1,
@@ -108,8 +108,8 @@
     {
       "slide": 5,
       "name": "Content Placeholder 3",
-      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N).",
-      "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N)."
+      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as N grows: more samples mean less noise.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N).",
+      "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as N grows: more samples mean less noise.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N)."
     },
     {
       "slide": 5,
@@ -156,8 +156,8 @@
     {
       "slide": 7,
       "name": "Content Placeholder 3",
-      "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), the information lost by our choice tends to zero.",
-      "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), the information lost by our choice tends to zero."
+      "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero.",
+      "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero."
     },
     {
       "slide": 7,
@@ -180,8 +180,8 @@
     {
       "slide": 8,
       "name": "Content Placeholder 3",
-      "source_text": "72,000 simulated problems with known answers.\nSame samples and reference likelihood budget.\n2.5% less information lost on this fixed mixture.",
-      "text": "72,000 simulated problems with known answers.\nSame samples and reference likelihood budget.\n2.5% less information lost on this fixed mixture."
+      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost on this fixed mixture.",
+      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost on this fixed mixture."
     },
     {
       "slide": 8,
@@ -228,8 +228,8 @@
     {
       "slide": 10,
       "name": "Content Placeholder 3",
-      "source_text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
-      "text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
+      "source_text": "Status: partial answer. Proofs under stated assumptions, and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Status: partial answer. Proofs under stated assumptions, and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
     },
     {
       "slide": 10,
