@@ -122,8 +122,8 @@ failure under misspecification. This does not solve general radius selection.
 
 ## Presentation and verification
 
-The active deck is the 12-slide Rutgers version. See `presentation/RUTGERS_REVIEW.md`
-for the reviewed-copy workflow and key terms. The older dark decks are historical.
+The active deck is the 12-slide Rutgers version. See `presentation/README.md`
+for the one build workflow. Earlier deck scripts are kept in `presentation/archive/2026-12-03/`.
 
 
 - `presentation/output/Q01_Final_Project.pptx`: Rutgers-themed deck with 12 slides

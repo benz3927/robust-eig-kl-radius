@@ -25,9 +25,10 @@ def gaussian_kl_pivot(n, z, v):
     Z and V must be independent to obtain the pivotal sampling distribution.
     The MLE variance uses denominator n, not n-1.
     """
-    z, v = np.asarray(z), np.asarray(v)
-    if n < 2 or np.any(v <= 0):
-        raise ValueError("n >= 2 and v > 0 are required")
+    _validate(n, 0.05)
+    z, v = np.asarray(z, dtype=float), np.asarray(v, dtype=float)
+    if not np.all(np.isfinite(z)) or not np.all(np.isfinite(v)) or np.any(v <= 0):
+        raise ValueError("finite z and finite v > 0 are required")
     return 0.5 * (np.log(v / n) + (n + z*z) / v - 1)
 
 

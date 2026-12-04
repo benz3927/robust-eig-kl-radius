@@ -1,26 +1,21 @@
 # Current presentation outline
 
-Use `presentation/output/Q01_Final_Project.pptx` and
-`presentation/REHEARSAL.md`. Updated November 30, 2026; earlier decks are historical.
+Use `presentation/output/Q01_Final_Project.pptx`: twelve slides in the Rutgers
+theme, no appendix. Build instructions: `presentation/README.md`.
 
-1. Project and team
-2. Q01's two requirements
-3. Source and literature
-4. Nominal EIG versus affine REIG
-5. AI-assisted research and joint discussion
-6. Obstacles
-7. A realizable no-universal-improvement counterexample
-8. The failed Exp15 confirmation
-9. The tested capped plug-in rule
-10. Proposition13: same-rule conditional consistency
-11. The fixed mixture and likelihood-cost convention
-12. Exp20: positive average result and its limits
-13. PK application gain and failed transfer
-14. What verification changed
-15. Restricted solution candidate; broader calibration remains open
-16. References
-17–21. Optional baseline, asymptotic calibration, Gaussian prior result,
-old NMC consistency proof and Gaussian pivot backups.
+1. Title and team
+2. Q01: consistency AND benefit at equal work
+3. EIG/REIG and p, q, theta, KL, epsilon
+4. AI-assisted research and verification
+5. Exp15: planned test not confirmed
+6. A/B counterexample to strict universal benefit
+7. Why a penalty can help; the data-chosen capped radius
+8. Proposition13 and its consistency assumptions
+9. Exp20: small average benefit on one fixed mixture
+10. Pharmacokinetic pilot: larger zero-radius gain, weaker calibration
+11. What the evidence supports and what remains open
+12. References and code
 
-Keep the main presentation within 15–20 minutes. Full details and failures stay in
-the blog and research notes; do not try to narrate all 23 experiments.
+The speaker-note split is Ben1–4/12, Garvey5–7, Will8–11; confirm it matches the
+team's assignment. Rehearsal details and key terms are in presentation/REHEARSAL.md.
+Older 21-slide outlines are archived and do not describe the active deck.

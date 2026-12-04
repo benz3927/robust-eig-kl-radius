@@ -7,7 +7,7 @@ worst-case EIG I_true (eq. 9), but  I(p) >= I_eps >= I_true  and
 
 Computation (eq. 18, Algorithm 1):
     d(theta) = KL( p(y|theta) || p(y) )   (>= 0), per prior sample
-    I_eps    = - inf_{lam>=0} lam*eps + lam*log E_p[exp(-d/lam)]
+    I_eps    = - inf_{lam>=0} [lam*eps + lam*log E_p[exp(-d/lam)]]
 
 Baseline model (linear-Gaussian, 1-D parameter, design x):
     theta ~ N(0, s_theta^2),   y | theta, x ~ N(x * theta, s_noise^2)
@@ -123,11 +123,22 @@ def _dual(d, eps, sign):
     return res.fun, float(np.exp(res.x) * scale)
 
 
+def _validated_dual_inputs(d, eps):
+    """Validate public empirical-dual inputs without changing valid calculations."""
+    d = np.asarray(d, dtype=float)
+    radius = np.asarray(eps, dtype=float)
+    if d.size == 0 or not np.all(np.isfinite(d)):
+        raise ValueError("finite, nonempty information scores required")
+    if radius.ndim != 0 or not np.isfinite(radius) or radius < 0:
+        raise ValueError("eps must be a finite nonnegative scalar")
+    return d, float(radius)
+
+
 def reig_dual(d, eps):
     """Algorithm 1, step 3 (eq. 21): I_eps = -inf_lam [lam*eps + lam*log mean exp(-d/lam)].
     = inf { E_q[d] : KL(q || p_hat) <= eps } over reweightings of the samples.
     The value always lies in [min d, mean d]."""
-    d = np.asarray(d, dtype=float)
+    d, eps = _validated_dual_inputs(d, eps)
     if eps <= 0:
         return d.mean(), np.inf
     val, lam = _dual(d, eps, -1.0)
@@ -137,7 +148,7 @@ def reig_dual(d, eps):
 def reig_max_dual(d, eps):
     """Risk-loving version, eq. (19): sup { E_q[d] : KL(q || p_hat) <= eps }.
     The value always lies in [mean d, max d]."""
-    d = np.asarray(d, dtype=float)
+    d, eps = _validated_dual_inputs(d, eps)
     if eps <= 0:
         return d.mean(), np.inf
     val, lam = _dual(d, eps, +1.0)

@@ -1,0 +1,18 @@
+{
+  "source": "results/20_fixed_class/confirmation.json",
+  "mean_zero_regret": 0.004586309146777151,
+  "normalized_regrets": [
+    97.48796353707947,
+    100,
+    111.32640910954763,
+    158.43466027185042,
+    221.96662186108134
+  ],
+  "labels": [
+    "plug-in rule\n$\\varepsilon\\leq1/(2N)$",
+    "zero\nradius",
+    "fixed\n0.01",
+    "fixed\n0.05",
+    "fixed\n0.2"
+  ]
+}

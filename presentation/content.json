@@ -1,0 +1,353 @@
+{
+  "slides": 12,
+  "template": "assets/layout.pptx",
+  "template_sha256": "741a1a2d09c184198f8d718a5491b05245f6564684357673facd035f99873e7b",
+  "texts": [
+    {
+      "slide": 1,
+      "name": "Title 1",
+      "source_text": "Calibrating the KL radius",
+      "text": "Calibrating the KL radius"
+    },
+    {
+      "slide": 1,
+      "name": "Subtitle 2",
+      "source_text": "Robust expected information gain: when does the radius help?",
+      "text": "Robust expected information gain: when does the radius help?"
+    },
+    {
+      "slide": 1,
+      "name": "Text Placeholder 3",
+      "source_text": "Shangqing Wei · Jiawei Zheng · Benjamin Zhao · Data Mining (16:960:588) · Q01 · Fall 2026",
+      "text": "Shangqing Wei · Jiawei Zheng · Benjamin Zhao · Data Mining (16:960:588) · Q01 · Fall 2026"
+    },
+    {
+      "slide": 2,
+      "name": "Title 1",
+      "source_text": "What Q01 asks",
+      "text": "What Q01 asks"
+    },
+    {
+      "slide": 2,
+      "name": "Text Placeholder 2",
+      "source_text": "The question",
+      "text": "The question"
+    },
+    {
+      "slide": 2,
+      "name": "Content Placeholder 3",
+      "source_text": "Choose the radius ε from simulations, so that:\nξ̂ = the experiment the method picks. I(p, ξ) = its true information gain.\nConsistency holds as the budget N grows. Benefit is at equal cost.\nOnly simulations from the model may be used.\nε is a tuning parameter, like the penalty in ridge regression. How do we tune it?",
+      "text": "Choose the radius ε from simulations, so that:\nξ̂ = the experiment the method picks. I(p, ξ) = its true information gain.\nConsistency holds as the budget N grows. Benefit is at equal cost.\nOnly simulations from the model may be used.\nε is a tuning parameter, like the penalty in ridge regression. How do we tune it?"
+    },
+    {
+      "slide": 2,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 3,
+      "name": "Title 1",
+      "source_text": "EIG and the robust score",
+      "text": "EIG and the robust score"
+    },
+    {
+      "slide": 3,
+      "name": "Text Placeholder 2",
+      "source_text": "Background",
+      "text": "Background"
+    },
+    {
+      "slide": 3,
+      "name": "Content Placeholder 3",
+      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nREIG takes the worst affine information score near p.\nε sets the allowed change in prior. The ball is a sketch.",
+      "text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nREIG takes the worst affine information score near p.\nε sets the allowed change in prior. The ball is a sketch."
+    },
+    {
+      "slide": 3,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 4,
+      "name": "Title 1",
+      "source_text": "AI-assisted research",
+      "text": "AI-assisted research"
+    },
+    {
+      "slide": 4,
+      "name": "Text Placeholder 2",
+      "source_text": "How we worked",
+      "text": "How we worked"
+    },
+    {
+      "slide": 4,
+      "name": "Content Placeholder 3",
+      "source_text": "Generate: AI wrote the code, proofs and drafts.\nCheck: against the paper, known answers, and a second AI.\nRefine: fix or drop the claim. Keep the failed attempts.\nPlan first: key tests had a written plan before the run.\nCaught: a wrong definition, overclaims, and a bound that was not a bound.",
+      "text": "Generate: AI wrote the code, proofs and drafts.\nCheck: against the paper, known answers, and a second AI.\nRefine: fix or drop the claim. Keep the failed attempts.\nPlan first: key tests had a written plan before the run.\nCaught: a wrong definition, overclaims, and a bound that was not a bound."
+    },
+    {
+      "slide": 4,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 5,
+      "name": "Title 1",
+      "source_text": "First rule: the planned test failed",
+      "text": "First rule: the planned test failed"
+    },
+    {
+      "slide": 5,
+      "name": "Text Placeholder 2",
+      "source_text": "Exp 15",
+      "text": "Exp 15"
+    },
+    {
+      "slide": 5,
+      "name": "Content Placeholder 3",
+      "source_text": "Needed all four to pass (z > 1.645). Fixed 0.01 did not.\nNot confirmed. We kept the result and asked why.",
+      "text": "Needed all four to pass (z > 1.645). Fixed 0.01 did not.\nNot confirmed. We kept the result and asked why."
+    },
+    {
+      "slide": 5,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 6,
+      "name": "Title 1",
+      "source_text": "No ε helps on every problem",
+      "text": "No ε helps on every problem"
+    },
+    {
+      "slide": 6,
+      "name": "Text Placeholder 2",
+      "source_text": "Proposition 12",
+      "text": "Proposition 12"
+    },
+    {
+      "slide": 6,
+      "name": "Content Placeholder 3",
+      "source_text": "A simple example with two experiments:\nA is better, but its scores are noisy.\nB is worse, but its scores never change.\nε penalizes noise, so it can only hurt A.\nHere every ε > 0 is useless or harmful.",
+      "text": "A simple example with two experiments:\nA is better, but its scores are noisy.\nB is worse, but its scores never change.\nε penalizes noise, so it can only hurt A.\nHere every ε > 0 is useless or harmful."
+    },
+    {
+      "slide": 6,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 7,
+      "name": "Title 1",
+      "source_text": "Why a small ε can help",
+      "text": "Why a small ε can help"
+    },
+    {
+      "slide": 7,
+      "name": "Text Placeholder 2",
+      "source_text": "The idea",
+      "text": "The idea"
+    },
+    {
+      "slide": 7,
+      "name": "Content Placeholder 3",
+      "source_text": "The top score is often a lucky overestimate.\nA small penalty can reduce that selection error.\nThe penalty shrinks as samples N grow.\nThe data choose λ̂. The cap shrinks with N.",
+      "text": "The top score is often a lucky overestimate.\nA small penalty can reduce that selection error.\nThe penalty shrinks as samples N grow.\nThe data choose λ̂. The cap shrinks with N."
+    },
+    {
+      "slide": 7,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 8,
+      "name": "Title 1",
+      "source_text": "Our rule is consistent",
+      "text": "Our rule is consistent"
+    },
+    {
+      "slide": 8,
+      "name": "Text Placeholder 2",
+      "source_text": "Proposition 13",
+      "text": "Proposition 13"
+    },
+    {
+      "slide": 8,
+      "name": "Content Placeholder 3",
+      "source_text": "Assume finite K, exact evidence, and independent bounded unbiased scores.\nWith ε ≤ 1/(2N) and vanishing numerical error, the bound tends to zero.\nR is the score range; δ is the failure probability.\nThe chosen experiment approaches the best information gain.",
+      "text": "Assume finite K, exact evidence, and independent bounded unbiased scores.\nWith ε ≤ 1/(2N) and vanishing numerical error, the bound tends to zero.\nR is the score range; δ is the failure probability.\nThe chosen experiment approaches the best information gain."
+    },
+    {
+      "slide": 8,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 9,
+      "name": "Title 1",
+      "source_text": "Main test: a small benefit",
+      "text": "Main test: a small benefit"
+    },
+    {
+      "slide": 9,
+      "name": "Text Placeholder 2",
+      "source_text": "Exp 20",
+      "text": "Exp 20"
+    },
+    {
+      "slide": 9,
+      "name": "Content Placeholder 3",
+      "source_text": "72,000 simulated problems with known answers.\nSame traces; stated likelihood-cost convention.\n2.5% lower mean regret on this fixed mixture.",
+      "text": "72,000 simulated problems with known answers.\nSame traces; stated likelihood-cost convention.\n2.5% lower mean regret on this fixed mixture."
+    },
+    {
+      "slide": 9,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 10,
+      "name": "Title 1",
+      "source_text": "A real model: a mixed result",
+      "text": "A real model: a mixed result"
+    },
+    {
+      "slide": 10,
+      "name": "Text Placeholder 2",
+      "source_text": "Application (exploratory)",
+      "text": "Application (exploratory)"
+    },
+    {
+      "slide": 10,
+      "name": "Content Placeholder 3",
+      "source_text": "Drug model from the original paper: our rule gives 21–27% less regret than ε = 0.\nBut fixed ε did better than our rule. Bars show 95% intervals.",
+      "text": "Drug model from the original paper: our rule gives 21–27% less regret than ε = 0.\nBut fixed ε did better than our rule. Bars show 95% intervals."
+    },
+    {
+      "slide": 10,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 11,
+      "name": "Title 1",
+      "source_text": "What we can claim",
+      "text": "What we can claim"
+    },
+    {
+      "slide": 11,
+      "name": "Text Placeholder 2",
+      "source_text": "Conclusion",
+      "text": "Conclusion"
+    },
+    {
+      "slide": 11,
+      "name": "Content Placeholder 3",
+      "source_text": "Proved: no strict improvement on every problem.\nProved under stated assumptions: the capped rule is consistent.\nExperiment: a small gain on one class of problems.\nDrug-model pilot: a radius helps, but fixed choices do better.\nA restricted solution candidate. Reliable calibration on new problems remains open.",
+      "text": "Proved: no strict improvement on every problem.\nProved under stated assumptions: the capped rule is consistent.\nExperiment: a small gain on one class of problems.\nDrug-model pilot: a radius helps, but fixed choices do better.\nA restricted solution candidate. Reliable calibration on new problems remains open."
+    },
+    {
+      "slide": 11,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    },
+    {
+      "slide": 12,
+      "name": "Title 1",
+      "source_text": "References and code",
+      "text": "References and code"
+    },
+    {
+      "slide": 12,
+      "name": "Text Placeholder 2",
+      "source_text": "References",
+      "text": "References"
+    },
+    {
+      "slide": 12,
+      "name": "Content Placeholder 3",
+      "source_text": "Go & Isaac (2022): robust EIG and ambiguity sets\nFoster et al. (2020): upper and lower EIG estimators\nDuchi, Glynn & Namkoong (2021): calibrating robust optimization\nSmith & Winkler (2006): the optimizer’s curse\nBlog: benz3927.github.io/robust-eig-kl-radius\nCode: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Go & Isaac (2022): robust EIG and ambiguity sets\nFoster et al. (2020): upper and lower EIG estimators\nDuchi, Glynn & Namkoong (2021): calibrating robust optimization\nSmith & Winkler (2006): the optimizer’s curse\nBlog: benz3927.github.io/robust-eig-kl-radius\nCode: github.com/benz3927/robust-eig-kl-radius"
+    },
+    {
+      "slide": 12,
+      "name": "Footer Placeholder 4",
+      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
+      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+    }
+  ],
+  "tables": [
+    {
+      "slide": 5,
+      "index": 0,
+      "source_values": [
+        [
+          "Our first rule against",
+          "Mean gain (nats)",
+          "One-sided z"
+        ],
+        [
+          "ε = 0",
+          "+0.000053",
+          "5.29"
+        ],
+        [
+          "fixed ε = 0.01",
+          "+0.000008",
+          "0.91"
+        ],
+        [
+          "fixed ε = 0.05",
+          "+0.000095",
+          "6.04"
+        ],
+        [
+          "fixed ε = 0.2",
+          "+0.000663",
+          "27.26"
+        ]
+      ]
+    },
+    {
+      "slide": 9,
+      "index": 0,
+      "source_values": [
+        [
+          "Our rule against",
+          "Gain (nats)",
+          "z"
+        ],
+        [
+          "ε = 0",
+          "+0.000115",
+          "6.5"
+        ],
+        [
+          "fixed 0.01",
+          "+0.000635",
+          "29.3"
+        ],
+        [
+          "fixed 0.05",
+          "+0.002795",
+          "80.4"
+        ],
+        [
+          "fixed 0.2",
+          "+0.005709",
+          "128.7"
+        ]
+      ]
+    }
+  ]
+}
