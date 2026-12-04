@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "8f982e138d40cf61b1925ebc9161a7bb8839b4e1ebe92fbce6b24454c2b19885",
+  "template_sha256": "2ffc0488354c5c85f7373228b3b47fb82f445fe1709d73fa441e67dec71a500b",
   "texts": [
     {
       "slide": 1,
@@ -60,8 +60,8 @@
     {
       "slide": 3,
       "name": "Content Placeholder 3",
-      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits KL disagreement. The circle is a sketch.",
-      "text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits KL disagreement. The circle is a sketch."
+      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch.",
+      "text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch."
     },
     {
       "slide": 3,
@@ -108,8 +108,8 @@
     {
       "slide": 5,
       "name": "Content Placeholder 3",
-      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N).",
-      "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N)."
+      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N).",
+      "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N)."
     },
     {
       "slide": 5,
@@ -204,8 +204,8 @@
     {
       "slide": 9,
       "name": "Content Placeholder 3",
-      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B.",
-      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B."
+      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice.",
+      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice."
     },
     {
       "slide": 9,
@@ -228,8 +228,8 @@
     {
       "slide": 10,
       "name": "Content Placeholder 3",
-      "source_text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: fast at code and drafts, but every claim needed a check. Two AIs agreeing is not proof.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
-      "text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: fast at code and drafts, but every claim needed a check. Two AIs agreeing is not proof.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
+      "source_text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
     },
     {
       "slide": 10,

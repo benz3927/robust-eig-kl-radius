@@ -55,3 +55,10 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
 - Slide 6 notes: "there was no known solution to compare against".
 - PROJECT_HANDOFF.md: 12 slides changed to 10.
 - Rendered slides 6 and 9 in LibreOffice; PDF exported again.
+
+## Plain-language pass (Dec 4)
+
+- Ben asked that slides and notes be clear, not repetitive and not pretentious.
+- Visible text: slide 3 (what ε limits), slide 5 (where λ̂ comes from), slide 9 ("Here a radius can never help the choice"), slide 10 (AI lesson no longer repeats slide 6).
+- Notes: plainer wording on slides 3–10; removed stiff phrases and the repeated "two AIs agreeing" line. Numbers unchanged.
+- Rendered in LibreOffice; PDF exported again.
