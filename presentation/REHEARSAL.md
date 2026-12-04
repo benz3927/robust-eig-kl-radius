@@ -10,8 +10,8 @@ Upload `output/08_Wei_Q01.pptx` (one file per team) to the course Google Drive f
 | Slides | Topic | Notes currently name |
 |---|---|---|
 | 1–4 | Part 1: title, the question, background, the challenge and the gap in the paper | Ben |
-| 5–7 | Part 2: our approach (why a small radius can help); working with AI. Part 3: consistency (Proposition 13) | Garvey |
-| 8–10 | Part 3: main test (Exp 20), two obstacles (Exp 15, Proposition 12), status and next steps | Will |
+| 5–7 | Part 2: our approach (why a small radius can help). Part 3: consistency (Proposition 13), main test (Exp 20) | Garvey |
+| 8–10 | Part 3: two obstacles (Exp 15, Proposition 12), working with AI, status and next steps | Will |
 
 There is no separate reference slide; the blog and code links are on slide 10. The drug-model (PK) result has no slide; it is one line on slide 10 and in its notes.
 

@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "deb7cf318929023ae8e90698f89483b1975c84c03c33e0235e179a62bab3f91f",
+  "template_sha256": "2f84b34c185c33de199d8c6cc8478c5cb4270adeade28a9f3701d805671931c2",
   "texts": [
     {
       "slide": 1,
@@ -120,46 +120,46 @@
     {
       "slide": 6,
       "name": "Title 1",
-      "source_text": "Working with AI",
-      "text": "Working with AI"
-    },
-    {
-      "slide": 6,
-      "name": "Text Placeholder 2",
-      "source_text": "Part 2: Working with AI",
-      "text": "Part 2: Working with AI"
-    },
-    {
-      "slide": 6,
-      "name": "Content Placeholder 3",
-      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
-      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
-    },
-    {
-      "slide": 6,
-      "name": "Footer Placeholder 4",
-      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
-      "text": "Data Mining Q01: Wei, Zheng, Zhao"
-    },
-    {
-      "slide": 7,
-      "name": "Title 1",
       "source_text": "More samples lead to the best choice",
       "text": "More samples lead to the best choice"
     },
     {
-      "slide": 7,
+      "slide": 6,
       "name": "Text Placeholder 2",
       "source_text": "Part 3: Results. Consistency (Proposition 13)",
       "text": "Part 3: Results. Consistency (Proposition 13)"
     },
     {
-      "slide": 7,
+      "slide": 6,
       "name": "Content Placeholder 3",
       "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nScores must be correct on average, and numerical error must go to zero.\nR is the score range, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero.",
       "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nScores must be correct on average, and numerical error must go to zero.\nR is the score range, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero."
     },
     {
+      "slide": 6,
+      "name": "Footer Placeholder 4",
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
+    },
+    {
+      "slide": 7,
+      "name": "Title 1",
+      "source_text": "Main test: a small benefit",
+      "text": "Main test: a small benefit"
+    },
+    {
+      "slide": 7,
+      "name": "Text Placeholder 2",
+      "source_text": "Part 3: Results. The main test (Exp 20)",
+      "text": "Part 3: Results. The main test (Exp 20)"
+    },
+    {
+      "slide": 7,
+      "name": "Content Placeholder 3",
+      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0.",
+      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0."
+    },
+    {
       "slide": 7,
       "name": "Footer Placeholder 4",
       "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
@@ -168,20 +168,20 @@
     {
       "slide": 8,
       "name": "Title 1",
-      "source_text": "Main test: a small benefit",
-      "text": "Main test: a small benefit"
+      "source_text": "Two obstacles along the way",
+      "text": "Two obstacles along the way"
     },
     {
       "slide": 8,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Results. The main test (Exp 20)",
-      "text": "Part 3: Results. The main test (Exp 20)"
+      "source_text": "Part 3: Obstacles and unsuccessful approaches",
+      "text": "Part 3: Obstacles and unsuccessful approaches"
     },
     {
       "slide": 8,
       "name": "Content Placeholder 3",
-      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0.",
-      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0."
+      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice.",
+      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice."
     },
     {
       "slide": 8,
@@ -192,20 +192,20 @@
     {
       "slide": 9,
       "name": "Title 1",
-      "source_text": "Two obstacles along the way",
-      "text": "Two obstacles along the way"
+      "source_text": "Working with AI",
+      "text": "Working with AI"
     },
     {
       "slide": 9,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Obstacles and unsuccessful approaches",
-      "text": "Part 3: Obstacles and unsuccessful approaches"
+      "source_text": "Part 3: Working with AI",
+      "text": "Part 3: Working with AI"
     },
     {
       "slide": 9,
       "name": "Content Placeholder 3",
-      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice.",
-      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice."
+      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
+      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
     },
     {
       "slide": 9,
@@ -240,7 +240,7 @@
   ],
   "tables": [
     {
-      "slide": 8,
+      "slide": 7,
       "index": 0,
       "source_values": [
         [
