@@ -1,7 +1,7 @@
 {
-  "slides": 12,
+  "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "67081924bd70bdab1df77206312e37da93427cf6b37dd90454fa3335c754fac8",
+  "template_sha256": "944eb8d07d96b7ab3d3335f442248464d812e187e74bef60d8439fd806b9b9c3",
   "texts": [
     {
       "slide": 1,
@@ -30,14 +30,14 @@
     {
       "slide": 2,
       "name": "Text Placeholder 2",
-      "source_text": "Part 1: Problem and background",
-      "text": "Part 1: Problem and background"
+      "source_text": "The question, and the gap in the paper",
+      "text": "The question, and the gap in the paper"
     },
     {
       "slide": 2,
       "name": "Content Placeholder 3",
-      "source_text": "Known: robust EIG picks experiments that stay good if our prior is a little wrong (Go & Isaac, 2022).\nIt has one tuning number, the radius ε.\nOpen: the paper gives no rule for ε. A 2026 survey still lists this as unsolved.\nOur goal: a rule for ε, from simulations only, that is safe in the long run and helps on some problems.\nShort answer: no ε helps on every problem. A shrinking ε helps on one class.",
-      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nOpen: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open."
+      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nGap: the paper leaves the choice of ε as future work.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open.",
+      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nGap: the paper leaves the choice of ε as future work.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open."
     },
     {
       "slide": 2,
@@ -54,13 +54,13 @@
     {
       "slide": 3,
       "name": "Text Placeholder 2",
-      "source_text": "Part 1: Background",
-      "text": "Part 1: Background"
+      "source_text": "Understanding the question: background",
+      "text": "Understanding the question: background"
     },
     {
       "slide": 3,
       "name": "Content Placeholder 3",
-      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: worst case of an approximate score, over priors near p.\nε sets the allowed change in prior. The ball is a sketch.",
+      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits KL disagreement. The circle is a sketch.",
       "text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits KL disagreement. The circle is a sketch."
     },
     {
@@ -78,13 +78,13 @@
     {
       "slide": 4,
       "name": "Text Placeholder 2",
-      "source_text": "Part 1: The precise question",
-      "text": "Part 1: The precise question"
+      "source_text": "The challenge",
+      "text": "The challenge"
     },
     {
       "slide": 4,
       "name": "Content Placeholder 3",
-      "source_text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: we never see the true gain, so we cannot cross-validate ε.\nHard: the scores are noisy, and a radius can make the choice worse.\nε is a tuning parameter, like the penalty in ridge regression. How do we tune it?",
+      "source_text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: simulations give noisy scores, so tuning ε needs an additional check.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nε is a tuning parameter, like the penalty in ridge regression. How do we tune it?",
       "text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: simulations give noisy scores, so tuning ε needs an additional check.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nε is a tuning parameter, like the penalty in ridge regression. How do we tune it?"
     },
     {
@@ -96,20 +96,20 @@
     {
       "slide": 5,
       "name": "Title 1",
-      "source_text": "How we worked: methods and AI",
-      "text": "How we worked: methods and AI"
+      "source_text": "Two obstacles changed our approach",
+      "text": "Two obstacles changed our approach"
     },
     {
       "slide": 5,
       "name": "Text Placeholder 2",
-      "source_text": "Part 2: Methods and AI-assisted research",
-      "text": "Part 2: Methods and AI-assisted research"
+      "source_text": "Obstacles: Exp 15 and Proposition 12",
+      "text": "Obstacles: Exp 15 and Proposition 12"
     },
     {
       "slide": 5,
       "name": "Content Placeholder 3",
-      "source_text": "Methods: test the paper’s idea, find why it failed, build a simpler rule, test it as planned.\nGenerate: Claude and Codex wrote the code, proofs and drafts.\nCheck: against the paper, known answers, and a second AI.\nRefine: fix or drop the claim. Keep the failed attempts.\nPlan first: key tests had a written plan before the run.\nCaught: a wrong definition, overclaims, and a bound that was not a bound.",
-      "text": "Methods: test the paper’s idea, study its failure, then test a shrinking radius.\nGenerate: Claude and Codex wrote the code, proofs and drafts.\nCheck: compare with the paper and known answers. Ask a second AI to review.\nRefine: fix or drop the claim. Keep the failed attempts.\nPlan first: key tests had a written plan before the run.\nChecks caught a wrong definition, overstated claims and an invalid error bound."
+      "source_text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B.",
+      "text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B."
     },
     {
       "slide": 5,
@@ -119,168 +119,120 @@
     },
     {
       "slide": 6,
-      "name": "Title 1",
-      "source_text": "First rule: the planned test failed",
-      "text": "First rule: the planned test failed"
-    },
-    {
-      "slide": 6,
-      "name": "Text Placeholder 2",
-      "source_text": "Part 3: Results. A failed attempt (Exp 15)",
-      "text": "Part 3: Results. A failed attempt (Exp 15)"
-    },
-    {
-      "slide": 6,
-      "name": "Content Placeholder 3",
-      "source_text": "Needed all four to pass (z > 1.645). Fixed 0.01 did not.\nNot confirmed. We kept the result and asked why.",
-      "text": "Needed all four to pass (z > 1.645). Fixed 0.01 did not.\nNot confirmed. We kept the result and asked why."
-    },
-    {
-      "slide": 6,
-      "name": "Footer Placeholder 4",
-      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
-      "text": "Data Mining Q01: Wei, Zheng, Zhao"
-    },
-    {
-      "slide": 7,
-      "name": "Title 1",
-      "source_text": "No ε helps on every problem",
-      "text": "A radius cannot improve every problem"
-    },
-    {
-      "slide": 7,
-      "name": "Text Placeholder 2",
-      "source_text": "Part 3: Results. An obstacle (Proposition 12)",
-      "text": "Part 3: Results. An obstacle (Proposition 12)"
-    },
-    {
-      "slide": 7,
-      "name": "Content Placeholder 3",
-      "source_text": "A simple example with two experiments:\nA is better, but its scores are noisy.\nB is worse, but its scores never change.\nε penalizes noise, so it can only hurt A.\nHere every ε > 0 is useless or harmful.",
-      "text": "A simple example with two experiments:\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA’s score can fall. B’s stays unchanged.\nHere a radius cannot improve the choice."
-    },
-    {
-      "slide": 7,
-      "name": "Footer Placeholder 4",
-      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
-      "text": "Data Mining Q01: Wei, Zheng, Zhao"
-    },
-    {
-      "slide": 8,
       "name": "Title 1",
       "source_text": "Why a small ε can help",
       "text": "Why a small ε can help"
     },
     {
-      "slide": 8,
+      "slide": 6,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Results. The idea",
-      "text": "Part 3: Results. The idea"
+      "source_text": "Our approach: the idea",
+      "text": "Our approach: the idea"
     },
     {
-      "slide": 8,
+      "slide": 6,
       "name": "Content Placeholder 3",
-      "source_text": "The top score is often a lucky overestimate.\nA small penalty can reduce that selection error.\nThe penalty shrinks as samples N grow.\nThe data choose λ̂. The cap shrinks with N.",
+      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N).",
       "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N)."
     },
     {
-      "slide": 8,
+      "slide": 6,
       "name": "Footer Placeholder 4",
       "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
       "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
-      "slide": 9,
+      "slide": 7,
       "name": "Title 1",
-      "source_text": "Our rule is consistent",
+      "source_text": "More samples lead to the best choice",
       "text": "More samples lead to the best choice"
     },
     {
-      "slide": 9,
+      "slide": 7,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Results. Consistency (Proposition 13)",
-      "text": "Part 3: Results. Consistency (Proposition 13)"
+      "source_text": "Our approach: consistency (Proposition 13)",
+      "text": "Our approach: consistency (Proposition 13)"
     },
     {
-      "slide": 9,
+      "slide": 7,
       "name": "Content Placeholder 3",
-      "source_text": "Assume finite K, exact evidence, and independent bounded unbiased scores.\nWith ε ≤ 1/(2N) and vanishing numerical error, the bound tends to zero.\nR is the score range; δ is the failure probability.\nThe chosen experiment approaches the best information gain.",
+      "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), the information lost by our choice tends to zero.",
       "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nThe scores must be correct on average. Numerical error must tend to zero.\nR is the score range. δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), the information lost by our choice tends to zero."
     },
     {
-      "slide": 9,
+      "slide": 7,
       "name": "Footer Placeholder 4",
       "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
       "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
-      "slide": 10,
+      "slide": 8,
       "name": "Title 1",
       "source_text": "Main test: a small benefit",
       "text": "Main test: a small benefit"
     },
     {
-      "slide": 10,
+      "slide": 8,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Results. Main test (Exp 20)",
-      "text": "Part 3: Results. Main test (Exp 20)"
+      "source_text": "Our approach: the main test (Exp 20)",
+      "text": "Our approach: the main test (Exp 20)"
     },
     {
-      "slide": 10,
+      "slide": 8,
       "name": "Content Placeholder 3",
-      "source_text": "72,000 simulated problems with known answers.\nSame samples and cost for every rule.\n2.5% lower mean regret on this fixed mixture.",
+      "source_text": "72,000 simulated problems with known answers.\nSame samples and reference likelihood budget.\n2.5% less information lost on this fixed mixture.",
       "text": "72,000 simulated problems with known answers.\nSame samples and reference likelihood budget.\n2.5% less information lost on this fixed mixture."
     },
     {
-      "slide": 10,
+      "slide": 8,
       "name": "Footer Placeholder 4",
       "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
       "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
-      "slide": 11,
+      "slide": 9,
       "name": "Title 1",
-      "source_text": "A real model: a mixed result",
-      "text": "A published drug model: a mixed result"
+      "source_text": "Working with AI",
+      "text": "Working with AI"
     },
     {
-      "slide": 11,
+      "slide": 9,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Results. A real model (exploratory)",
-      "text": "Part 3: Results. Simulated application (exploratory)"
+      "source_text": "What helped, what did not, and what we corrected",
+      "text": "What helped, what did not, and what we corrected"
     },
     {
-      "slide": 11,
+      "slide": 9,
       "name": "Content Placeholder 3",
-      "source_text": "Drug model from the original paper: our rule gives 21–27% less regret than ε = 0.\nBut fixed ε did better than our rule. Bars show 95% intervals.",
-      "text": "Simulated drug model: our rule loses 21–27% less information than ε = 0.\nFixed radii did better. Bars show approximate 95% uncertainty intervals."
+      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
+      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
     },
     {
-      "slide": 11,
+      "slide": 9,
       "name": "Footer Placeholder 4",
       "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
       "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
-      "slide": 12,
+      "slide": 10,
       "name": "Title 1",
       "source_text": "Status, and what we learned",
       "text": "Status, and what we learned"
     },
     {
-      "slide": 12,
+      "slide": 10,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Status, lessons and next steps",
-      "text": "Part 3: Status, lessons and next steps"
+      "source_text": "Status and next steps",
+      "text": "Status and next steps"
     },
     {
-      "slide": 12,
+      "slide": 10,
       "name": "Content Placeholder 3",
-      "source_text": "Status: partly answered. Two proofs (not yet expert-reviewed) and a small gain on one class of problems.\nObstacle: no ε helps everywhere, and fixed ε beat our rule on the drug model.\nAI lesson: fast at code and drafts, but every claim needed a check. Two AIs agreeing is not proof.\nNext: use the estimator’s bias to set ε, and test on more real models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
-      "text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nObstacle: a radius can hurt. Fixed radii beat our rule on the drug model.\nAI lesson: fast at code and drafts, but every claim needed a check. Two AIs agreeing is not proof.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
+      "source_text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: fast at code and drafts, but every claim needed a check. Two AIs agreeing is not proof.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Status: partial answer. Conditional proofs and a small gain on one class. Expert review is pending.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: fast at code and drafts, but every claim needed a check. Two AIs agreeing is not proof.\nNext: account for systematic score error and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
     },
     {
-      "slide": 12,
+      "slide": 10,
       "name": "Footer Placeholder 4",
       "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
       "text": "Data Mining Q01: Wei, Zheng, Zhao"
@@ -288,38 +240,7 @@
   ],
   "tables": [
     {
-      "slide": 6,
-      "index": 0,
-      "source_values": [
-        [
-          "Our first rule against",
-          "Mean gain (nats)",
-          "One-sided z"
-        ],
-        [
-          "ε = 0",
-          "+0.000053",
-          "5.29"
-        ],
-        [
-          "fixed ε = 0.01",
-          "+0.000008",
-          "0.91"
-        ],
-        [
-          "fixed ε = 0.05",
-          "+0.000095",
-          "6.04"
-        ],
-        [
-          "fixed ε = 0.2",
-          "+0.000663",
-          "27.26"
-        ]
-      ]
-    },
-    {
-      "slide": 10,
+      "slide": 8,
       "index": 0,
       "source_values": [
         [

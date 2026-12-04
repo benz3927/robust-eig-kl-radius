@@ -1,6 +1,6 @@
 # Presentation
 
-**Use `output/Q01_Final_Project.pptx`.** It is the agreed 12-slide Rutgers deck,
+**Use `output/Q01_Final_Project.pptx`.** It is the 10-slide Rutgers deck for the 13-minute slot,
 with a closing status/lessons slide and no appendix. References are in the blog.
 
 ## One active workflow
@@ -11,14 +11,14 @@ with a closing status/lessons slide and no appendix. References are in the blog.
 | `build.mjs` | Import the layout, populate text/results/notes, validate |
 | `figures.py` | Generate all diagrams, formulas and both result charts |
 | `content.json` | Editable slide text and source identities |
-| `speaker_notes.json` | Notes for all twelve slides |
+| `speaker_notes.json` | Notes for all ten slides |
 | `assets/layout.pptx` | Editable layout/content seed captured from the final deck |
 | `figures/` | Generated images and Exp20 chart calculation |
 | `output/Q01_Final_Project.pptx` | The one presentation to use |
 | `REHEARSAL.md` | Current flow, key explanations and rehearsal checklist |
 | `archive/2026-12-03/` | Earlier dark/Rutgers/review workflows, retained for history |
 
-`assets/layout.pptx` deliberately contains the final 12-slide layout and original
+`assets/layout.pptx` deliberately contains the final 10-slide layout and original
 text. It is not a blank university template. Keeping it allows the importer to
 preserve the logo, masters, native tables, font roles and image positions.
 

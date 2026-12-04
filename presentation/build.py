@@ -15,7 +15,7 @@ def capture():
     ns={'p':'http://schemas.openxmlformats.org/presentationml/2006/main','a':'http://schemas.openxmlformats.org/drawingml/2006/main'}
     with zipfile.ZipFile(final) as z:
         count=len([n for n in z.namelist() if n.startswith('ppt/slides/slide') and n.endswith('.xml')])
-        if count!=12:raise ValueError('Expected the agreed 12-slide layout; review any slide-count change first')
+        if count!=10:raise ValueError('Expected the agreed 10-slide layout; review any slide-count change first')
         for i in range(1,count+1):
             r=ET.fromstring(z.read(f'ppt/slides/slide{i}.xml'))
             for sp in r.findall('.//p:sp',ns):

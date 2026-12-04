@@ -1,18 +1,21 @@
 # Rehearsal for the current Rutgers deck
 
-12 slides total. Aim for approximately 17 minutes inside the
-15–20 minute slot. Use `output/Q01_Final_Project.pptx`; older decks/builds are archived.
+10 slides total. The slot is 16 minutes: about 13 minutes of talk and 3 of questions
+(Monday Dec 7, 8:12–8:28 PM, team 8). The notes add up to about 12 minutes 35 seconds.
+Upload the deck as `08_Wei_Q01.pptx` to the course Google Drive folder by Sunday Dec 6, 11:59 PM. Use `output/Q01_Final_Project.pptx`; older decks/builds are archived.
 
 ## Current flow
 
 | Slides | Topic | Notes currently name |
 |---|---|---|
-| 1–5 | Part 1: title, the open problem, background, the precise question. Part 2: methods and AI | Ben |
-| 6–8 | Part 3: failed test, counterexample, why a penalty can help | Garvey |
-| 9–12 | Part 3: consistency, Exp20, application, status and lessons | Will |
+| 1–2 | Title; the question and the gap in the paper | Ben |
+| 3–5 | Background; the challenge; two obstacles (Exp 15, Proposition 12) | Garvey |
+| 6–8 | Our approach: the idea, consistency (Proposition 13), main test (Exp 20) | Will |
+| 9–10 | Working with AI; status and next steps | Ben |
 
-There is no separate reference slide; the blog and code links are on slide 12.
+There is no separate reference slide; the blog and code links are on slide 10. The drug-model (PK) result has no slide; it is one line on slide 10 and in its notes.
 
+The split above is a proposal in the notes (about 4:45 Ben, 3:55 Garvey, 3:55 Will).
 The team reported that roles were assigned and everyone would read before a joint
 meeting Sunday December 6 at 3 pm. Check the named split against that agreement;
 this document does not invent proof review or approval.
