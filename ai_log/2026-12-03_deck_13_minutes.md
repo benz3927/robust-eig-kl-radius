@@ -84,3 +84,4 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
 - About 1,720 spoken words (about 12.5 minutes). Visible slides unchanged.
 - Bullets smoothed on slides 2, 4, 7, 8 and 10 (joined fragments, "family of problems" instead of "class"). PDF exported again.
 - Speaker notes split into short bullets (one idea each, 1-3 sentences), as in Ben's Regression deck, with [Point to ...] cues. Same words.
+- Slide 1 notes: intuitive introduction to epsilon (how far from our belief the method looks; small = trust, large = cautious; tuning like ridge).
