@@ -1,6 +1,6 @@
 # Presentation
 
-**Use `output/Q01_Final_Project.pptx`.** It is the 10-slide Rutgers deck for the 13-minute slot,
+**Use `output/08_Wei_Q01.pptx`.** It is the 10-slide Rutgers deck for the 13-minute slot,
 with a closing status/lessons slide and no appendix. References are in the blog.
 
 ## One active workflow
@@ -14,7 +14,7 @@ with a closing status/lessons slide and no appendix. References are in the blog.
 | `speaker_notes.json` | Notes for all ten slides |
 | `assets/layout.pptx` | Editable layout/content seed captured from the final deck |
 | `figures/` | Generated images and Exp20 chart calculation |
-| `output/Q01_Final_Project.pptx` | The one presentation to use |
+| `output/08_Wei_Q01.pptx` | The one presentation to use |
 | `REHEARSAL.md` | Current flow, key explanations and rehearsal checklist |
 | `archive/2026-12-03/` | Earlier dark/Rutgers/review workflows, retained for history |
 

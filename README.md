@@ -126,7 +126,7 @@ The active deck is the 10-slide Rutgers version. See `presentation/README.md`
 for the one build workflow. Earlier deck scripts are kept in `presentation/archive/2026-12-03/`.
 
 
-- `presentation/output/Q01_Final_Project.pptx`: Rutgers-themed deck with 10 slides
+- `presentation/output/08_Wei_Q01.pptx`: Rutgers-themed deck with 10 slides
   total, including the final reference slide, and no backup slides. Authors: Shangqing Wei,
   Jiawei Zheng, Benjamin Zhao. Contributions are described as joint discussion.
 - `presentation/REHEARSAL.md`: timing, likely questions, and the research status.

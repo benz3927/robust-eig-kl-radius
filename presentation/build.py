@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 HERE=Path(__file__).resolve().parent
 
 def capture():
-    final=HERE/'output/Q01_Final_Project.pptx';data=final.read_bytes();(HERE/'assets').mkdir(exist_ok=True)
+    final=HERE/'output/08_Wei_Q01.pptx';data=final.read_bytes();(HERE/'assets').mkdir(exist_ok=True)
     texts=[];tables=[];notes=[]
     ns={'p':'http://schemas.openxmlformats.org/presentationml/2006/main','a':'http://schemas.openxmlformats.org/drawingml/2006/main'}
     with zipfile.ZipFile(final) as z:

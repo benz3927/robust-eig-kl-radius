@@ -1,6 +1,6 @@
 # Current presentation outline
 
-Use `presentation/output/Q01_Final_Project.pptx`: ten slides in the Rutgers
+Use `presentation/output/08_Wei_Q01.pptx`: ten slides in the Rutgers
 theme, no appendix. Build instructions: `presentation/README.md`.
 
 The order follows the six points in the "Final Presentation Arrangement"

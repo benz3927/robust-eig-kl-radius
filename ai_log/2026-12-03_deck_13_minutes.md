@@ -27,3 +27,9 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
   Exp 15 table removed). I could not run it: it needs the Codex runtime. Run
   `python presentation/build.py --check` there before a rebuild.
 - No experiment or proof work in this session.
+
+## Rename
+
+- At Ben's request the deck is now `presentation/output/08_Wei_Q01.pptx`, the name the course requires.
+  A PDF copy `08_Wei_Q01.pdf` is next to it (LibreOffice export of the same file).
+- Active files and build scripts use the new name. Older logs and the archive keep the old name as history.

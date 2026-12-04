@@ -2,7 +2,8 @@
 
 10 slides total. The slot is 16 minutes: about 13 minutes of talk and 3 of questions
 (Monday Dec 7, 8:12–8:28 PM, team 8). The notes add up to about 12 minutes 35 seconds.
-Upload the deck as `08_Wei_Q01.pptx` to the course Google Drive folder by Sunday Dec 6, 11:59 PM. Use `output/Q01_Final_Project.pptx`; older decks/builds are archived.
+Upload `output/08_Wei_Q01.pptx` (one file per team) to the course Google Drive folder by Sunday Dec 6, 11:59 PM.
+`output/08_Wei_Q01.pdf` is a PDF copy of the same 10 slides, exported with LibreOffice. Use `output/08_Wei_Q01.pptx`; older decks/builds are archived.
 
 ## Current flow
 

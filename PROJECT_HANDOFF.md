@@ -4,7 +4,7 @@ Team: Shangqing Wei, Jiawei Zheng, Benjamin Zhao. The team discussed the project
 
 ## Current files
 
-- `presentation/output/Q01_Final_Project.pptx`: current 12-slide Rutgers deck with speaker notes.
+- `presentation/output/08_Wei_Q01.pptx`: current 12-slide Rutgers deck with speaker notes.
 - `presentation/README.md`: the single active build workflow; older workflows are archived.
 - `presentation/REHEARSAL.md`: current explanation and rehearsal guide.
 - `docs/index.html`: concise blog; `docs/full.html`: detailed research record.
