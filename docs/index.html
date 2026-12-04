@@ -107,21 +107,31 @@ experiment, failed attempt and side result is kept in the <a href="full.html">fu
 from Nov 29 onward have not yet been reviewed by a person.</p>
 <div class="article">
 <div class="abstract">
-<span class="label">Abstract</span>
-<p>Robust expected information gain (REIG) scores an experiment by the worst case of an affine approximation to EIG over priors inside a KL ball. It is distinct from genuine worst-case EIG. The
-method leaves the radius of the ball open. Q01 asks for a rule that chooses the radius from nominal simulations so
-that the selected design (i) loses no nominal information as the budget grows, and (ii) is better than with zero
-radius and prespecified fixed radii at equal cost, on some class and budget range. No radius rule gives a strict gain on every
-class. Under a Gaussian score model, a small radius can correct the overestimate of a noisy leading design. For a simple
-shrinking rule we prove consistency, and one planned experiment on a constructed class supports a small benefit over
-zero radius and three fixed radii. On a pharmacokinetic model from the source paper a radius helps more, but fixed
-radii beat our rule. So we have a restricted answer to Q01, and reliable radius choice on new problems stays open.</p>
+<span class="label">Overview</span>
+<p>How do we choose an experiment when its estimated information gain is noisy? Robust expected information gain
+(REIG) lowers the score of an experiment when some nearby prior beliefs give it a worse score. The radius
+$\varepsilon$ controls how much those beliefs may differ. Choosing that radius is the open question.</p>
+<p>We studied a rule that chooses $\varepsilon$ from simulations and makes it shrink as the sample count grows.
+Under stated assumptions, we prove that the information lost by its choice tends to zero. In a planned test on one
+constructed family of problems, it reduced average information loss by about 2.5% compared with zero radius and
+also beat three fixed radii. Results on new models were mixed: in a simulated drug model the rule helped more,
+but fixed radii did better. This is a restricted solution candidate. We have not established a reliable way to
+choose the radius on a new problem, and expert review of the proofs is still pending.</p>
+
 </div>
 
+<div class="callout" id="quick-start">
+<p>Start here: the question in one example</p>
+<p>Suppose we can take one blood sample and must choose when. Each candidate time gets a score for how much we
+expect to learn about the drug. We estimate those scores by simulation. The highest estimate might simply be lucky.
+A small radius lowers some variable scores and can improve the choice. It can also penalize a genuinely better
+choice. Our project asks when this adjustment helps, and how to choose its size.</p>
+<p>For a quick read, follow Sections 1, 3, 4.1 and 4.5, then the conclusion. Section 2 and the proof give the technical details.</p>
+</div>
 <div class="finding" id="assigned-target"><span class="label">Short answer to Q01</span>
 <div class="table-scroll"><table><thead><tr><th>Q01 asks for</th><th>What we have</th><th>Main limit</th></tr></thead><tbody>
-<tr><td>(i) Consistency: the selected design loses no nominal EIG as the budget grows</td><td>Proposition 13, for the rule we tested: radius at most $1/(2N)$, finite design set, bounded unbiased score terms</td><td>Exact evidence, independent bounded unbiased outer terms, and vanishing numerical error are required. The bound is loose; expert review remains outstanding</td></tr>
-<tr><td>(ii) Benefit over zero and fixed radii at equal cost, on some class and budget range</td><td>Exp 20: a small average gain over zero radius and over fixed radii 0.01, 0.05, 0.2, on one constructed class at two budgets</td><td>About 2.5% less selection regret on average. Small toy class; reference-oracle cost convention with cached implementation. Not a gain in every setting</td></tr>
+<tr><td>(i) Consistency: with more samples, the chosen experiment approaches the best one under our assumed model</td><td>Proposition 13, for the rule we tested: radius at most $1/(2N)$, finite design set, bounded unbiased score terms</td><td>Requires exact outcome probabilities and independent bounded scores that are correct on average. Numerical error must tend to zero. The bound is loose; expert review is pending</td></tr>
+<tr><td>(ii) Benefit over zero and fixed radii at equal cost, on some class and budget range</td><td>Exp 20: a small average gain over zero radius and over fixed radii 0.01, 0.05, 0.2, on one constructed class at two budgets</td><td>About 2.5% less information lost than zero radius on average. Small toy class. Cost uses a stated likelihood-evaluation protocol, with stored tables in the actual code. Individual settings can lose</td></tr>
 <tr><td>Can a rule give a strict gain on every class?</td><td>No. Proposition 12 gives a class where every radius rule is at most as good as zero radius</td><td>A benefit result must name its class</td></tr>
 <tr><td>Does it carry over to other models?</td><td>Mixed. On a published pharmacokinetic model the rule cuts regret by 21&ndash;27% against zero radius, but fixed radii do better. On random model families it often loses</td><td>Exploratory runs only</td></tr>
 </tbody></table></div>
@@ -129,23 +139,39 @@ radii beat our rule. So we have a restricted answer to Q01, and reliable radius 
 radius.</p></div>
 
 <nav class="toc"><span class="label">Contents</span>
+<ol style="list-style:none;padding-left:0">
+<li><a href="#s1">1 Problem and motivation</a></li>
+<li><a href="#s2">2 Background: what REIG computes</a></li>
+<li><a href="#s4">3 AI-assisted research process</a></li>
+<li><a href="#s5">4 Results</a>
 <ol>
-  <li><a href="#s1">Problem and motivation</a></li>
-  <li><a href="#s2">Background: what REIG computes</a></li>
-  <li><a href="#s4">AI-assisted research process</a></li>
-  <li><a href="#s5">Results</a></li>
-  <li><a href="#first-attempts">4.1 First attempts, and a test that failed</a></li>
-  <li><a href="#s5-10">4.2 No radius rule helps on every class</a></li>
-  <li><a href="#why-helps">4.3 Why a small radius can help</a></li>
-  <li><a href="#tested-rule">4.4 The rule we tested, and its consistency</a></li>
-  <li><a href="#s5-11">4.5 A fixed class at two budgets (Exp 20)</a></li>
-  <li><a href="#s5-12">4.6 Does it transfer?</a></li>
-  <li><a href="#s6">Discussion and conclusions</a></li>
-  <li><a href="#full-record">Full research record</a></li>
-  <li><a href="#references">References</a></li>
-</ol>
-</nav>
+<li><a href="#first-attempts">4.1 First attempts, and a test that failed</a></li>
+<li><a href="#s5-10">4.2 A radius cannot improve every problem</a></li>
+<li><a href="#why-helps">4.3 Why a small radius can help</a></li>
+<li><a href="#tested-rule">4.4 The rule we tested, and its consistency</a></li>
+<li><a href="#s5-11">4.5 The main test: one fixed family at two budgets</a></li>
+<li><a href="#s5-12">4.6 Does it work on new models?</a></li>
+</ol></li>
+<li><a href="#s6">5 Discussion and conclusions</a></li>
+<li><a href="#full-record">6 Full research record</a></li>
+<li><a href="#references">References</a></li>
+</ol></nav>
 
+<div class="callout" id="glossary">
+<p>A short glossary</p>
+<ul>
+<li><strong>Design $\xi$:</strong> the experiment we choose, such as a blood-sampling time.</li>
+<li><strong>Parameter $\theta$:</strong> what we want to learn, such as a drug’s absorption rate.</li>
+<li><strong>Prior $p$ and alternative prior $q$:</strong> probability distributions describing possible values of $\theta$. Neither is a dataset. $q$ need not be the truth.</li>
+<li><strong>Likelihood:</strong> the model’s probability or density for an outcome, given a parameter value and experiment.</li>
+<li><strong>Outcome $y$:</strong> the observation an experiment could produce. Our tests use simulated outcomes.</li>
+<li><strong>KL divergence:</strong> a measure of disagreement between distributions. It is asymmetric, so the circular “ball” is only an illustration.</li>
+<li><strong>Nominal EIG:</strong> expected information gain under our assumed prior $p$.</li>
+<li><strong>Selection regret:</strong> the best available EIG minus the EIG of the experiment we chose. Lower is better. A 2.5% reduction in regret means 2.5% less information lost, not 2.5% more total EIG.</li>
+<li><strong>Budget:</strong> the likelihood evaluations charged to a procedure. $N$ counts outer parameter samples. $M$ counts inner samples used to estimate an outcome probability.</li>
+<li><strong>Nats:</strong> information units obtained by using natural logarithms.</li>
+</ul>
+</div>
 <h2 id="s1"><span class="num">1</span>Problem and motivation</h2>
 
 <p>Bayesian experimental design picks the experiment that is expected to teach us the most. The usual score is the
@@ -155,12 +181,10 @@ about an unknown parameter $\theta$. For a prior $p(\theta)$, likelihood $p(y\mi
 $$ I(p,\xi) \;=\; \mathbb{E}_{p(\theta)}\Big[\,\mathrm{KL}\big(p(y\mid\theta,\xi)\,\big\|\,p(y\mid\xi)\big)\Big]. $$
 
 <p>The catch is that EIG is computed under the prior, and priors are often chosen for convenience. If the prior is a
-little wrong, the ranking of experiments can change. EIG is also usually estimated by nested Monte Carlo, and sampling
-error acts much like a perturbed prior.</p>
+little wrong, the ranking of experiments can change. EIG is also usually estimated by nested Monte Carlo: simulate a parameter and outcome, then use another set of samples to estimate the outcome’s probability. This introduces sampling error. REIG can respond to that error as well as to changes in the prior.</p>
 
-<p>Go and Isaac <a class="cite" href="#ref-go2022">[1]</a> proposed <strong>robust EIG (REIG)</strong>: score each design by its worst case over all priors
-$q$ within a KL ball of radius $\varepsilon$ around $p$. Their approach is elegant and cheap to compute, but it leaves one
-number open. <strong>How large should $\varepsilon$ be?</strong> Too small and REIG is just EIG. Too large and every
+<p>Go and Isaac <a class="cite" href="#ref-go2022">[1]</a> proposed <strong>robust EIG (REIG)</strong>: score each design by the lowest value of an approximate information score over priors
+$q$ with $\mathrm{KL}(q\|p)\le\varepsilon$. The likelihood stays fixed. This approximation makes the calculation manageable, but leaves one number open. <strong>How large should $\varepsilon$ be?</strong> Too small and REIG is just EIG. Too large and every
 design looks bad, and the method becomes overly cautious. The authors say directly that "a definite a priori estimate
 for $\varepsilon$ seems unlikely in most cases" and suggest, as future work, tying $\varepsilon$ to the error of the
 sampling estimator.</p>
@@ -171,14 +195,13 @@ numerical reference calculations, (b) map out how $\varepsilon$ interacts with e
 
 <h2 id="s2"><span class="num">2</span>Background: what REIG actually computes</h2>
 
-<p>The true worst case $\inf_{q\in A(\varepsilon,p)} I(q,\xi)$, with
+<p>To distinguish the method from its goal, consider the true worst case $\inf_{q\in A(\varepsilon,p)} I(q,\xi)$, with
 $A(\varepsilon,p)=\{q : \mathrm{KL}(q\,\|\,p)\le\varepsilon\}$, is hard: EIG is concave in $q$, so minimizing it over a
-convex set can have many local minima. Go and Isaac <a class="cite" href="#ref-go2022">[1]</a> replace EIG with its tangent (affine) approximation at $p$ and
-minimize that instead. Writing</p>
+convex set can have many local minima. Go and Isaac <a class="cite" href="#ref-go2022">[1]</a> replace EIG with its tangent approximation at $p$ and minimize that instead. “Affine” means that, once $p$ is fixed, the approximate score averages fixed information terms under $q$. It does not recompute genuine EIG for each $q$. The information term for one parameter value is</p>
 
 $$ d(\theta) \;=\; \mathrm{KL}\big(p(y\mid\theta,\xi)\,\big\|\,p(y\mid\xi)\big) \;\ge 0 , $$
 
-<p>By convex duality <a class="cite" href="#ref-shapiro2017">[4]</a>, REIG becomes a one-dimensional convex problem (their eq. 18):</p>
+<p>A standard optimization result, convex duality <a class="cite" href="#ref-shapiro2017">[4]</a>, reduces the calculation to a search over one number, $\lambda$ (their eq. 18). This $\lambda$ is an optimization variable, distinct from the tuning factor used in our later radius rule:</p>
 
 $$ I_\varepsilon(p,\xi) \;=\; -\inf_{\lambda\ge 0}\Big\{\lambda\varepsilon + \lambda\log \mathbb{E}_{p(\theta)}\big[e^{-d(\theta)/\lambda}\big]\Big\}. $$
 
@@ -187,7 +210,7 @@ $$ I_\varepsilon(p,\xi) \;=\; -\inf_{\lambda\ge 0}\Big\{\lambda\varepsilon + \la
   <li>The KL ball is on the <strong>prior of $\theta$ only</strong>. The likelihood is held fixed.</li>
   <li>REIG sits between EIG and the true worst case, $I(p)\ge I_\varepsilon \ge I^{\text{true}}_\varepsilon$, and is
       within $\varepsilon$ of the true worst case.</li>
-  <li>With samples $d_1,\dots,d_N$, REIG is a "log-sum-exp" reweighting that leans toward the smallest $d_i$ as
+  <li>With samples $d_1,\dots,d_N$, the formula gives more weight to smaller information terms as
       $\varepsilon$ grows (their Algorithm 1). At large $\varepsilon$ it approaches $\min_i d_i$.</li>
 </ul>
 
@@ -200,8 +223,7 @@ $$ I_\varepsilon(p,\xi) \;=\; -\inf_{\lambda\ge 0}\Big\{\lambda\varepsilon + \la
   <li><strong>Generate.</strong> An AI assistant (Claude) wrote most of the code and ran the experiments.</li>
   <li><strong>Check against something independent.</strong> Closed-form answers, the paper's equations, the paper's own
       numbers, and physical sense (information can't be negative).</li>
-  <li><strong>Get a second opinion.</strong> A second AI model reviewed the code, the first model's pasted
-      reasoning and the results, and re-ran the experiments.</li>
+  <li><strong>Get a second opinion.</strong> Codex reviewed code, reasoning and saved results. Some earlier experiments were independently rerun; later checks included saved-data arithmetic and source-hash checks. A saved-data audit is not a fresh simulation run.</li>
   <li><strong>Reproduce.</strong> Scripts record fixed seeds and the new work records package versions. Earlier experiments were checked by local reruns, including an independent code review. The new finite-sample and equal-work experiments were run locally. Reproducibility means matching the stated environment and procedure, rather than promising bitwise identity on every machine.</li>
   <li><strong>Log it.</strong> Each session is recorded in <code>ai_log/</code>: what was asked, what came back, how it was
       checked, and what changed.</li>
@@ -223,7 +245,7 @@ $$ I_\varepsilon(p,\xi) \;=\; -\inf_{\lambda\ge 0}\Big\{\lambda\varepsilon + \la
       same method. All four were fixed, and the same review suggested the interval bracketing in Section 5.4 of the <a href="full.html">full record</a>.</li>
   <li><strong>A misleading figure.</strong> A plot title claimed "the safer choice depends on $\kappa$." The numbers
       showed the opposite, so the title was changed.</li>
-  <li><strong>A failed test, kept on record.</strong> We wrote a plan for Exp 15, pushed it, and ran it once.
+  <li><strong>A failed test, kept on record.</strong> We wrote and pushed the plan for Exp 15 before execution. Two assistants then executed the same seeded run; those executions count as one dataset, not independent replications.
       It did not confirm the claim. The result stays in Section 5.9 of the <a href="full.html">full record</a>.</li>
   <li><strong>Wrong predictions.</strong> The AI predicted a gain with ten designs on real scores, and a gain at
       $N = 60$ with the constant its own theory called best. Both runs showed a loss. The second one moved the claimed
@@ -269,7 +291,7 @@ average and one that is too low. This "discrepancy" rule gave good EIG estimates
 reliably give better design choices.</p>
 <p>We tested the rule three times on a class with two designs, at equal likelihood cost. The first did not establish a gain.
 The second gave a partial result. For the third (Exp 15) we wrote the plan and pushed it to the repository before
-the run. The claim needed all four comparisons to pass.</p>
+the run. The claim needed all four comparisons to pass. A positive gain means our chosen experiments had higher true EIG on average. The $z$ score divides that gain by its estimated standard error. The planned threshold was $z&gt;1.645$ for every comparator.</p>
 <table>
 <tr><th>Rule compared with</th><th>Mean gain (nats)</th><th>One-sided z</th></tr>
 <tr><td>zero radius</td><td>+0.000053</td><td>+5.29</td></tr>
@@ -298,13 +320,13 @@ tested positive radii performed worse than zero in that study.</p>
 <p>The exact counterexample can be realized by deterministic eight-state channels: a 5/1/1/1 outcome partition has EIG about 1.074 nats with variable information terms, while a balanced two-outcome partition has constant terms and EIG $\log2$. Use the same tie-breaking rule for both procedures. This proves no strict universal improvement, not indistinguishability of favorable and unfavorable classes. Details: <a href="https://github.com/benz3927/robust-eig-kl-radius/blob/main/research/q01_prop12_realizable_example.md"><code>research/q01_prop12_realizable_example.md</code></a>.</p>
 
 <h3 id="why-helps"><span class="num">4.3</span>Why a small radius can help</h3>
-<p>Selecting the design with the highest noisy score is the
-optimizer's curse (Smith and Winkler 2006): the leader is usually overestimated, and a noisier leader is overestimated
-more. The robust score subtracts a spread penalty, which corrects in the right direction. In the exchangeable Gaussian score model of Proposition 9, the latent design qualities are iid Gaussian and
-independent of fixed, unequal score spreads. The following are model-level calculations, not general claims about
-all Bayesian designs:</p>
+<p>When we select the largest estimate, we may select an experiment whose noise happened to push its score up.
+This selection effect is called the <em>optimizer’s curse</em> (Smith and Winkler 2006). A small radius lowers variable scores more,
+which can help if the apparent winner is lucky. It can hurt if the genuinely better experiment has the more variable scores.
+To study this mechanism, Proposition 9 uses a simplified model: true design qualities are independent draws from the same
+Gaussian distribution, independent of the designs’ fixed, unequal score variability. In that model:</p>
 <ul>
-<li>With two designs there is no first-order gain. Sections 5.7 to 5.9 of the <a href="full.html">full record</a> used two designs.</li>
+<li>With two designs the leading-order change in average performance is zero. Sections 5.7 to 5.9 of the <a href="full.html">full record</a> used two designs.</li>
 <li>With three or more designs, some positive radius is strictly better than zero radius (Proposition 9 in the note).</li>
 <li>On a fixed class the best radius is about $c/N^2$ and the gain is about $1/N$ of the regret (Proposition 10 in the
 note; a derivation, with constants that match exact numerical integration to 3 or 4 digits). So the gain is small
@@ -312,11 +334,12 @@ unless the budget is small and there are many designs.</li>
 </ul>
 
 <h3 id="tested-rule"><span class="num">4.4</span>The rule we tested, and its consistency</h3>
-<p>These results point to a simple rule. Use one radius for all designs, and make it shrink with the number of outer
-samples $N$: $\varepsilon_N = \lambda^2/(2N)$ with $0\le\lambda\le1$. Our "plug-in" version estimates $\lambda$ from the
-spread of the scores of the problem at hand. It uses no extra likelihood evaluations and no exact EIG. On the favorable constructed class the radius usually reached its cap; in the pharmacokinetic pilots it
+<p>We tested a simple rule: use one radius for all candidate experiments, and shrink it as the number of parameter
+samples $N$ grows: $\varepsilon_N = \lambda^2/(2N)$ with $0\le\lambda\le1$. Our data-based version, called the <em>plug-in rule</em>, estimates $\lambda$ from the variability of the available scores. It uses no extra likelihood evaluations and no exact EIG. On the favorable constructed class the radius usually reached its cap; in the pharmacokinetic pilots it
 selected the same designs as the plain schedule $\varepsilon_N = 1/(2N)$. Estimating $\lambda$ did not establish
 an advantage over that schedule in these tests. A fixed radius does not shrink, so its penalty stays large when the noise is already small.</p>
+<p><strong>What consistency means here.</strong> As we draw more samples, the chosen experiment’s true EIG approaches the best available EIG under $p$. This does not guarantee a useful gain at today’s budget. The proof assumes a fixed finite number of choices and independent scores that stay within known limits and are correct on average. “Exact evidence” means we compute the model’s marginal outcome probabilities exactly instead of estimating them with inner samples.</p>
+<details><summary>Technical statement, proof and score assumptions (Proposition 13)</summary>
 <div class="thm"><span class="label">Proposition 13 &mdash; Consistency for the tested exact-evidence estimator</span>
 <p>Fix an instance with $K&lt;\infty$ designs. For each design let its $N$ outer terms be independent,
 unbiased for its nominal EIG, and bounded in an interval of common length $R$. Independence between designs is
@@ -338,7 +361,8 @@ $R=\log(1576)\approx7.363$: likelihoods lie in $[0.005,0.985]$ and the uniform e
 bounds log ratios above by $\log8$. The smaller range previously quoted was not a global certificate.
 The finite-budget regret bound remains conservative. Biased evidence estimators require the separate control of
 Proposition 8.</p>
-<p><em>Budget accounting.</em> Exp 19/20 share identical sampling traces across comparators. The reference protocol
+</details>
+<p><em>How we count computational work.</em> Exp 19/20 share identical sampling traces across comparators. The reference protocol
 charges $8N\times10\times9$ likelihood evaluations (172,800 or 345,600); the plug-in radius requires zero extra
 likelihood queries and no validation data. However, the implementation caches finite likelihood tables:
 these charges are a declared reference protocol, <strong>not instrumented actual-call counts</strong>.
@@ -351,7 +375,15 @@ those development costs per-instance costs.</p>
 also passed. They are in the <a href="full.html#s5-10">full record</a>. Exp 20 removes that weakness: one class, two
 budgets.</p>
 
-<p><strong>Prospective result: CONFIRMED.</strong> The earlier local family changed with the budget.
+<div class="callout"><p>How the main experiment works</p>
+<ol>
+<li>Draw a small problem with eight candidate experiments from a fixed family.</li>
+<li>Give every radius rule the same simulated scores. Only the radius changes.</li>
+<li>Let each rule choose an experiment without seeing its exact EIG.</li>
+<li>Use exact EIG afterward to assess the choice. Repeat across four difficulty levels at two budgets.</li>
+</ol>
+<p>The result averages difficulty levels equally and budgets equally. We count likelihood evaluations under the reference protocol described above, rather than compare elapsed computer time.</p></div>
+<p><strong>The planned test passed.</strong> The earlier local family changed with the budget.
 Here one fixed distribution over problems is used at both $N=240$ and $N=480$: an equal mixture of four
 EIG-perturbation standard deviations $\tau\in\{0.0086,0.0121,0.0172,0.0243\}$.
 For each draw, channel construction clips and interpolates the target; assessment uses the exact EIG of the
@@ -362,18 +394,17 @@ were locally frozen before any samples, with file hashes in <a href="https://git
 This was not externally registered or committed before execution. Only one run was made. No pilot was run on this
 exact fixed-mixture experiment, but its component difficulties derive from earlier exploratory work.
 The primary claim averages the four difficulty levels equally and the two budgets equally.</p>
-<div class="table-scroll"><table><tr><th>Rule compared with</th><th>Mean selected-EIG gain (nats)</th><th>One-sided z</th><th>Marginal normal 95% interval</th></tr>
+<div class="table-scroll"><table><tr><th>Rule compared with</th><th>Mean improvement in chosen EIG (nats)</th><th>One-sided z</th><th>Approximate 95% interval</th></tr>
 <tr><td>zero</td><td>+0.0001152</td><td>6.53</td><td>[+0.0000806, +0.0001498]</td></tr>
 <tr><td>fixed 0.01</td><td>+0.0006347</td><td>29.26</td><td>[+0.0005922, +0.0006772]</td></tr>
 <tr><td>fixed 0.05</td><td>+0.0027952</td><td>80.37</td><td>[+0.0027270, +0.0028634]</td></tr>
 <tr><td>fixed 0.2</td><td>+0.0057090</td><td>128.66</td><td>[+0.0056220, +0.0057959]</td></tr>
 </table></div>
-<p>The prespecified joint criterion requires all four one-sided $z&gt;1.645$.
-The maximum component one-sided p-value is 3.36e-11.
-This is an intersection-union test of the single claim that all four average gains are positive;
-the displayed intervals are marginal, not simultaneous. The sampling-normal approximation is an assumption of
-this statistical assessment. No comparator or cell was dropped after observing results.</p>
-<div class="table-scroll"><table><tr><th>Outer budget</th><th>Fixed-mixture gain over zero (nats)</th><th>One-sided z</th></tr>
+<p>Before running, we required positive average gains against all four comparators, each with one-sided $z&gt;1.645$. All four passed. The largest one-sided p-value is 3.36e-11.
+This joint procedure is called an <em>intersection-union test</em>: the overall claim passes only when every comparison passes.
+Each displayed 95% interval describes one gain separately. They do not provide 95% coverage of all gains together.
+The calculations assume approximately normal sampling errors. We retained every planned comparator and setting.</p>
+<div class="table-scroll"><table><tr><th>Parameter samples N</th><th>Fixed-mixture gain over zero (nats)</th><th>One-sided z</th></tr>
 <tr><td>240</td><td>+0.0001443</td><td>5.27</td></tr>
 <tr><td>480</td><td>+0.0000862</td><td>3.87</td></tr>
 </table></div>
@@ -386,26 +417,25 @@ Rule minus the simple schedule has aggregate $z=-1.34$;
 this is a secondary comparison, not evidence that adapting per instance improves on the schedule.</p>
 <p><strong>Scope.</strong> This removes the budget-dependent-class objection for the tested mixture and two budgets.
 It does not establish improvement on every problem, every difficulty, all budgets, or over every fixed radius.
-The equal-work interpretation remains the explicit reference likelihood-oracle protocol described above;
+The equal-work interpretation remains the explicit likelihood-evaluation protocol described above;
 <a href="https://github.com/benz3927/robust-eig-kl-radius/blob/main/research/verify_reference_cost.py"><code>research/verify_reference_cost.py</code></a> checks its algebraic equivalence to the cached scores.
 The code does not measure those calls in the cached run and does not claim superiority to exact enumeration.
 Proposition 13 provides the same-rule consistency argument with declared numerical tolerances.
-The frozen experimental solver and the new tolerance-controlled implementation are distinguished explicitly. The latter defines radius zero if all empirical spreads coincide and uses a default score tolerance $N^{-2}$, filling a previously undefined 0/0 case without changing the completed experiment.
+The code used in the completed experiment is preserved. A later implementation explicitly controls numerical accuracy: it uses radius zero when all sample spreads coincide and a default score tolerance $N^{-2}$. This defines a previously missing 0/0 case without rewriting the experimental results.
 This strengthens the restricted solution candidate; it is not a claim of expert verification or general novelty.</p>
 
 <h3 id="s5-12"><span class="num">4.6</span>Does it transfer? A published application and random models</h3>
 <p><strong>Exploratory follow-up, not another confirmation.</strong> The restricted answer does not establish a
 broadly useful method. We tested that distinction directly; all families, budgets and comparators are retained.</p>
-<p><strong>Transfer stress test (Exp 21).</strong> We generated random categorical channels, continuous periodic
-likelihoods and near-tie periodic likelihoods, rather than equalizing their EIGs. Each cell contains 24 independent
+<p><strong>Testing new model families (Exp 21).</strong> We generated models with a finite set of outcomes (categorical channels), models with periodically varying outcome probabilities, and versions where experiments have nearly tied EIGs. We did not force their EIGs to match. Each cell contains 24 independent
 models and 60 sampling replicates per model, with exact evidence. EIG assessment does not enter calibration.</p>
-<div class="table-scroll"><table><tr><th>Family</th><th>N</th><th>Plug-in gain over zero (nats)</th><th>Marginal normal 95% model-cluster interval</th></tr><tr><td>categorical random</td><td>120</td><td>-0.000299</td><td>[-0.000532, -0.000066]</td></tr>
+<div class="table-scroll"><table><tr><th>Family</th><th>N</th><th>Plug-in gain over zero (nats)</th><th>Approximate 95% interval across models</th></tr><tr><td>categorical random</td><td>120</td><td>-0.000299</td><td>[-0.000532, -0.000066]</td></tr>
 <tr><td>categorical random</td><td>480</td><td>+0.000011</td><td>[-0.000011, +0.000033]</td></tr>
 <tr><td>periodic random</td><td>120</td><td>-0.000575</td><td>[-0.000859, -0.000292]</td></tr>
 <tr><td>periodic random</td><td>480</td><td>-0.000020</td><td>[-0.000059, +0.000019]</td></tr>
 <tr><td>periodic near ties</td><td>120</td><td>-0.000914</td><td>[-0.001163, -0.000664]</td></tr>
 <tr><td>periodic near ties</td><td>480</td><td>-0.000268</td><td>[-0.000350, -0.000187]</td></tr></table></div>
-<figure><img src="figures/21_transfer_stress.png" alt="Exploratory plug-in gains on six transfer cells, often negative."><figcaption>Uncertainty clusters over independent models. Intervals are unadjusted and exploratory.</figcaption></figure>
+<figure><img src="figures/21_transfer_stress.png" alt="Exploratory plug-in gains on six transfer cells, often negative."><figcaption>Intervals account for repeated runs within the same model by treating each independently generated model as one group. They are exploratory and do not adjust for the number of comparisons.</figcaption></figure>
 <p><strong>A safe fallback is possible, but was unhelpful here.</strong> Proposition 14 in
 <a href="https://github.com/benz3927/robust-eig-kl-radius/blob/main/research/q01_validation_guard_proof.md"><code>research/q01_validation_guard_proof.md</code></a> uses a simultaneous validation bound over all design pairs.
 It returns the plug-in radius only when the samples certify a gain over the full-budget zero choice, otherwise
@@ -414,22 +444,19 @@ the chance of degrading nominal EIG is at most the declared $\delta$. Reusing th
 the bound is uniform over all pairs. It requires no extra likelihood queries. In Exp 21, however, the bound certified
 <strong>zero switches in every cell</strong>: a controlled fallback is not evidence of benefit.</p>
 <p><strong>A published application benchmark (Exp 22).</strong> We implemented Go and Isaac's pharmacokinetic model
-<a class="cite" href="#ref-go2022">[1, Appendix A.4]</a>: three continuous lognormal parameters, nonlinear
-concentration and heteroskedastic Gaussian observations. The decision is a blood-sampling time from 12 fixed
-candidates. This uses plain NMC evidence, not the paper's trained VNMC/ACE estimators, and is not a replication of
-its figure. All methods share 300 sampling replicates at each budget and identical actual likelihood evaluation
+<a class="cite" href="#ref-go2022">[1, Appendix A.4]</a>: three positive parameters with lognormal priors, a nonlinear concentration curve, and Gaussian measurement noise whose variance changes with concentration. The decision is a blood-sampling time from 12 fixed
+candidates. We estimate outcome probabilities by ordinary nested Monte Carlo (NMC). The paper uses trained estimators called VNMC and ACE, so our experiment does not replicate its figure. All methods share 300 sampling replicates at each budget and identical actual likelihood evaluation
 counts: 126,720 or 990,720 per replicate. The unchanged rule yields:</p>
 <div class="table-scroll"><table><tr><th>N, M</th><th>Plug-in gain over zero (nats)</th><th>Reduction in selection regret</th><th>Fixed .05 gain over zero</th></tr><tr><td>80, 32</td><td>+0.022440</td><td>26.9%</td><td>+0.040840</td></tr>
 <tr><td>160, 128</td><td>+0.007342</td><td>25.1%</td><td>+0.010801</td></tr></table></div>
 <p>The gains over zero have marginal 95% sampling intervals [0.014517,0.030363] and [0.004133,0.010550].
 They are larger than on the constructed toy family, but fixed radius .05 has larger observed gains.
 The plug-in and simple schedule selected identically on all 600 replicates.</p>
-<p><strong>Earlier discrepancy calibration (Exp 23).</strong> After seeing Exp 22, we tested the pre-existing capped
-upper/lower discrepancy rule unchanged with fresh seeds, clearly as exploration. Contrastive lower and NMC upper
-terms reuse the same likelihood arrays. Its gains over zero were +0.019775 [0.013050,0.026500] and +0.002152
+<p><strong>Revisiting the first calibration idea (Exp 23).</strong> After seeing Exp 22, we tested the pre-existing capped
+upper/lower discrepancy rule unchanged with fresh seeds, clearly as exploration. The lower and upper estimators reuse the same likelihood calculations. Its gains over zero were +0.019775 [0.013050,0.026500] and +0.002152
 [&minus;0.000452,0.004757]. It lost to the schedule and all three fixed radii in both budgets under the reported
 marginal paired intervals. No new multiplier was fitted to rescue it.</p>
-<figure><img src="figures/23_pk_transfer.png" alt="All compared positive radii on the pharmacokinetic pilot; fixed radii outperform discrepancy calibration."><figcaption>Exp 23: application effect versus the remaining calibration weakness. Marginal normal 95% intervals, not a confirmatory test.</figcaption></figure>
+<figure><img src="figures/23_pk_transfer.png" alt="All compared positive radii on the pharmacokinetic pilot; fixed radii outperform discrepancy calibration."><figcaption>Exp 23: application effect versus the remaining calibration weakness. Approximate 95% intervals, not a confirmatory test.</figcaption></figure>
 <p><strong>Assessment limits.</strong> External Gaussian-Hermite references with 9 and 13 prior nodes per dimension
 agree on the best time (16 hours); maximum EIG discrepancy is 0.000568 nats. Sensitivity of aggregate gains is much
 smaller than the gains and is saved per rule. This is not a rigorous quadrature error bound, and sampling intervals
@@ -449,60 +476,31 @@ requirements, not work already completed. The restricted Exp 20 result remains i
 
 <h2 id="s6"><span class="num">5</span>Discussion and conclusions</h2>
 
-<p><strong>Q01 status.</strong> Proposition 13 supplies a conditional same-rule consistency argument for exact-evidence sampling, including numerical tolerances; a total tolerance-controlled implementation specifies the degenerate-data case. Exp 20 supports the planned average benefit over zero and three fixed radii on one fixed constructed distribution at two budgets, using realized channel EIG. The likelihood-budget interpretation is an explicitly charged oracle protocol algebraically equivalent to the cached scores. Earlier failed confirmations remain reported. These results support a restricted solution candidate to the assigned sampling-error formulation, not a general calibration theorem or a claim of verified novelty. Expert review, including numerical and oracle-access assumptions, remains outstanding. Gaussian prior containment is a separate side result.</p>
+<p><strong>Q01 status.</strong> We have a restricted solution candidate with two parts. Proposition 13 says that the tested rule approaches the best experiment as the sample count grows, under its stated assumptions. Exp 20 found a small average benefit over zero radius and three fixed radii on one constructed family at two budgets. Its cost comparison uses the explicit reference protocol, with stored likelihood tables in the implementation.</p>
+<p>This does not establish a reliable calibration method for new problems. Exp 15 failed its planned test, several new model families showed losses, and fixed radii beat our rule in the drug model. The proofs still need expert review, and we have not established that the results are new. The Gaussian-prior coverage theorem in the full record addresses a separate question.</p>
+
 <p>What we learned:</p>
 <ul>
-  <li><strong>$\varepsilon$ has two jobs.</strong> It is meant to cover prior misspecification, but in practice it also
-      absorbs estimator noise, and the two pull in different directions. A radius that is sensible for the prior can be
-      far too aggressive for a noisy estimator.</li>
-  <li><strong>The tangent approximation cuts both ways.</strong> It can hide sensitivity completely (two-test example),
-      and it can also reveal non-Gaussian worst cases that a "wrong mean or variance" check misses (sensor example).</li>
-  <li><strong>REIG's switch can be verified.</strong> Bracketing the true worst case with the paper's bound gave
-      intervals tight enough to confirm REIG's design choice at the tested radii except the unresolved case, within grid accuracy.</li>
-  <li><strong>"Robust" needs a definition.</strong> Maximizing the worst-case EIG and minimizing regret (over the priors
-      we tested) chose different sensors in the same problem.</li>
-  <li><strong>Part of the open question has a principled, conditional answer.</strong> For a nominal EIG sampling-coverage target, $z^2/(2N)$ provides an asymptotic calibration under the stated assumptions. The interval and paired decisions inherit asymptotic, rather than exact finite-sample, guarantees. For prior error, Section 6 of the <a href="full.html">full record</a>
-      gives an asymptotic rule when the prior was fitted from data with a correctly specified family, and shows that,
-      under stated conditions, simulation alone cannot supply such a rule. General prior misspecification remains
-      open. Proposition 7 gives finite-sample containment in the correctly specified Gaussian case, averaging over calibration randomness for the rank method.</li>
-  <li><strong>Robustification and radius calibration are different achievements.</strong> Proposition 12 rules out strict improvement on every class. Exp 20 supports a small average gain on one fixed mixture. The pharmacokinetic pilot shows larger gains over zero, but fixed radii outperform the adaptive rules; random-model transfer often fails. The optimizer's-curse explanation applies under its model assumptions and is not a complete explanation of biased NMC application scores.</li>
-  <li><strong>Pairing an over- and under-estimator gives a usable radius.</strong> The crossing rule gave the
-      most accurate EIG estimates we tried on our toy problems, which supports the paper's suggestion. A more accurate
-      estimate did not always mean a better design choice, though (Section 5.5 of the <a href="full.html">full record</a>, $M=5$).</li>
+<li><strong>Better estimates do not always give better choices.</strong> Our first rule improved estimates on toy models but failed the planned design-selection test. The final decision must be evaluated directly.</li>
+<li><strong>A radius has two possible roles.</strong> It can account for a wrong prior, or lower scores affected by simulation error. Q01 tests the second role by assessing choices under the assumed prior $p$.</li>
+<li><strong>Robustness needs a stated objective.</strong> Maximizing the worst-case information gain and minimizing regret can prefer different experiments. REIG also uses an approximation to the genuine worst case.</li>
+<li><strong>AI helped us find errors as well as ideas.</strong> Known-answer checks, saved results and repeated challenges to the claims mattered more than how confidently an assistant stated them.</li>
 </ul>
-
-<p>Limitations:</p>
+<p>Limits of the current answer:</p>
 <ul>
-  <li>Most models are small. Exp 22–23 test the paper's three-parameter pharmacokinetic model with plain NMC, not its trained VNMC/ACE implementation. One model/prior and a finite design grid do not establish broad application transfer; the A/B and preference benchmarks remain untested here.</li>
-  <li>The true worst case is only bracketed, not computed, in the sensor model, and all sensor values rely on a numerical grid.</li>
-  <li>The crossing rule is an estimation heuristic, not a proved design-quality calibration. Section 5.6 of the <a href="full.html">full record</a> concerns conditional asymptotic coverage; it does not replace the equal-budget design-selection requirement. In the pharmacokinetic pilot the discrepancy rule loses to the tested fixed radii.</li>
-  <li>Theorems 2&ndash;4 are asymptotic and assume bounded (or light-tailed) $d$, independent inner samples (Theorem 3) and
-      a correctly specified, regular parametric family for the prior (Theorem 4); Theorem 4's bound is conservative in
-      practice. Coverage experiments support these results but do not prove them, and the asymptotic guarantees are not
-      exact at the sample sizes we tested. The proofs have not been reviewed by an expert or formally verified, and we
-      have not checked whether these combinations of known results are new.</li>
-  <li>Section 5.10 of the <a href="full.html">full record</a> is new and unreviewed. Theorem 11 is a proof sketch on a local class whose EIG differences shrink
-      with the budget. The Exp 18 rule uses a constant tuned by pilots on the same class, covers only $N = 240$ and
-      $N = 480$, and is a schedule, not a radius estimated from each instance.</li>
-  <li>The calibrated radius is an asymptotic result. Coverage was slightly below target (94%) for the most skewed model
-      at moderate $N$, and the combined radius for prior plus sampling error is a first-order rule tested only on the
-      linear-Gaussian model.</li>
+<li>Exp 20 is a small constructed family. The advantage is an average over the stated mixture and two budgets. It can disappear or reverse on individual problems. Exact enumeration is cheap in this model, so the test concerns a specified sampling method rather than the fastest way to solve the toy problem.</li>
+<li>The consistency proof needs bounded, unbiased scores and exact outcome probabilities. The drug-model NMC scores do not satisfy these assumptions. Its experiments use simulated observations, one prior and 12 candidate times.</li>
+<li>The drug-model reference calculation agrees closely at two integration resolutions, but has no rigorous error bound. The uncertainty intervals exclude this reference error.</li>
+<li>The full record contains additional asymptotic results, a Gaussian-prior finite-sample theorem and a corrected limit-theorem sketch. Their assumptions and review status differ. They do not replace the two requirements of Q01.</li>
+<li>The proofs have no expert or formal verification, and novelty remains unchecked.</li>
 </ul>
-
-<p>Future directions:</p>
-<ul>
-  <li>Improve and independently test data-selected calibration across multiple application instances. The existing plug-in rule was already tested in Exp 19–23; it did not improve on the simple schedule and often hurt on random-model transfer tests.</li>
-  <li>Show a benefit on one fixed class at all budgets. The gain there is of order $1/N^2$, so a proof needs expansions finer than the central limit theorem.</li>
-  <li>Extend the consistency argument to unbounded likelihood ratios and continuous design spaces.</li>
-  <li>Extend the pharmacokinetic pilot to multiple priors and design grids, include zero-radius controls with reallocated inner/outer effort, and test learned estimators. Preserve the current pilot as exploratory evidence.</li>
-  <li>A finite-sample version of the calibrated radius (for example via a bootstrap) for skewed $d(\theta)$.</li>
-  <li>Eliciting $\varepsilon_p$ for subjective priors, for example from disagreement between experts or an "effective
-      sample size" for the prior. Such an interpretation is a heuristic and does not inherit Theorem 4's real-data coverage guarantee.</li>
-  <li>Using the second-order term $\kappa_3\varepsilon/(3\sigma^2)$ to correct coverage for skewed $d(\theta)$.</li>
-  <li>Compare REIG with regret-based robust design on problems with many candidate designs.</li>
-</ul>
-
-
+<p>Most useful next steps:</p>
+<ol>
+<li>Account for systematic estimation error, which can differ between candidate experiments, when choosing the radius.</li>
+<li>Test the resulting rule on multiple application models and priors, with fixed evaluation plans and fresh random seeds. Include a zero-radius method that can spend the same total budget differently.</li>
+<li>Extend the consistency result to unbounded scores and continuously varying experiment choices.</li>
+</ol>
+<p>Further questions about skewed scores, subjective priors and regret-based objectives are documented in the <a href="full.html#s6">full discussion</a>.</p>
 
 <h2 id="full-record"><span class="num">6</span>Full research record</h2>
 <p>The <a href="full.html">full record</a> keeps everything that this page leaves out:</p>
@@ -542,8 +540,7 @@ requirements, not work already completed. The restricted Exp 20 result remains i
       <a href="https://arxiv.org/abs/1711.06565">arXiv:1711.06565</a></li>
 </ol>
 
-<footer>All figures can be reproduced from the repository with
-<code>for f in experiments/[0-9][0-9]_*.py; do python "$f"; done</code> (about 20 minutes). Built as a single static HTML page and hosted on GitHub Pages.</footer>
+<footer>Code, saved results and reproduction instructions are in the <a href="https://github.com/benz3927/robust-eig-kl-radius">repository</a>. Run individual experiments in a separate copy if you want to preserve the recorded result files. This is a static HTML article hosted on GitHub Pages.</footer>
 </div>
 </main>
 </body>

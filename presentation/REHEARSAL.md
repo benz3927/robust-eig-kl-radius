@@ -1,40 +1,39 @@
 # Rehearsal for the current Rutgers deck
 
-12 slides total, including references. Aim for approximately16 minutes inside the
+12 slides total. Aim for approximately 17 minutes inside the
 15–20 minute slot. Use `output/Q01_Final_Project.pptx`; older decks/builds are archived.
 
 ## Current flow
 
 | Slides | Topic | Notes currently name |
 |---|---|---|
-| 1–4 | Title, question, background, AI process | Ben |
-| 5–7 | Failed test, counterexample, why a penalty can help | Garvey |
-| 8–11 | Conditional consistency, Exp20, application, conclusion | Will |
-| 12 | References/questions | Ben |
+| 1–5 | Part 1: title, the open problem, background, the precise question. Part 2: methods and AI | Ben |
+| 6–8 | Part 3: failed test, counterexample, why a penalty can help | Garvey |
+| 9–12 | Part 3: consistency, Exp20, application, status and lessons | Will |
+
+There is no separate reference slide; the blog and code links are on slide 12.
 
 The team reported that roles were assigned and everyone would read before a joint
-meeting Sunday December6 at3pm. Check the named split against that agreement;
+meeting Sunday December 6 at 3 pm. Check the named split against that agreement;
 this document does not invent proof review or approval.
 
 ## Explain these without reading the notes
 
 - **p and q:** priors over the SAME unknown parameter theta, not training/test data.
 - **y and xi:** simulated outcome and candidate experiment, respectively.
-- **KL/epsilon:** directional prior divergence and its allowed radius; the drawing
+- **KL/epsilon:** disagreement between priors and the allowed limit; the drawing
   is schematic. The criterion uses fixed information scores under the reference p.
-- **EIG vs REIG:** nominal average learning versus the worst affine score in a KL ball.
-- **Consistency vs benefit:** eventual nominal quality versus a finite-budget gain.
+- **EIG vs REIG:** average learning under p versus the lowest approximate score over allowed priors.
+- **Consistency vs benefit:** approaching the best choice with more samples versus helping at a limited budget.
 - **Regret:** best nominal EIG minus the EIG of the chosen design.
-- **Counterexample:** forbids strict improvement everywhere, not Q01's existential
-  benefit requirement. Use the same tie rule for both selectors.
+- **Counterexample:** rules out a strict gain everywhere. Q01 asks for a gain on a stated family. Use the same tie rule for both selectors.
 - **Prop13:** exact evidence, independent bounded unbiased outer terms, finite K,
   and vanishing numerical errors. It does not automatically cover biased PK NMC.
 - **Exp20:** small positive mean gain on one fixed mixture, averaged over two budgets;
-  some individual settings lose. Work uses a reference-oracle charge equivalent to
-  the cached scores. Exact enumeration is cheap on this tiny model.
+  some individual settings lose. Work uses a stated likelihood-evaluation protocol. The code stores tables to avoid repeated calls. Exact enumeration is cheap on this tiny model.
 - **PK:** simulation of a published drug model, not patient data. A radius helps
   over zero, but fixed radii beat adaptive calibration. Plain NMC, not VNMC/ACE.
-- **Radius:** the tested plug-in may choose below1/(2N); it is not always the schedule.
+- **Radius:** the tested plug-in may choose below 1/(2N); it is not always the schedule.
 
 ## Before Monday
 
@@ -45,5 +44,5 @@ this document does not invent proof review or approval.
 4. Confirm that the blog's shared “we” reflection accurately describes everyone's work.
 5. Decide who answers proof, numerical and experiment questions by actual understanding.
 
-The complete research record remains in docs/full.html. Don't narrate all23
+The complete research record remains in docs/full.html. Don't narrate all 23
 experiments during the presentation. The slides intentionally focus on the main story.

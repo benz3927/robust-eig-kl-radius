@@ -19,3 +19,7 @@ Exp 20's benefit is an average on its fixed mixture and budgets, with a referenc
 Native PowerPoint behavior was not checked. The build depends on the Codex Artifact Tool runtime, as documented in the presentation README. No publication, commit or push was performed by this audit.
 
 Machine-readable saved-data checks: `results/project_audit_2026-12-03.json`.
+
+## Subsequent clarity edit
+
+A later December 3 editorial pass revised the slide wording and speaker scripts, and simplified the main blog. The deck hash above describes the earlier cleanup audit. See `ai_log/2026-12-03_clarity_readability.md` for the later changes and checks. Research result files and the full research archive were preserved.

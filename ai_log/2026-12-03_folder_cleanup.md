@@ -31,3 +31,13 @@ Ben asked for no dots in the slides. Edited `presentation/output/Q01_Final_Proje
 - Footer on slides 2 to 12 is now "Data Mining Q01: Wei, Zheng, Zhao".
 - The dotted rule under the Rutgers logo is part of the template and was kept.
 Then ran `python presentation/build.py --capture` so `assets/layout.pptx`, `content.json` and `speaker_notes.json` match the edited deck. Checked slides 1 and 2 in a LibreOffice render.
+
+## Later: deck reordered to follow the course announcement (Claude)
+
+Ben asked for a coherent order that first introduces the open problem, what is already done and what was needed, following the structure in Prof. Hu's announcement.
+- New slide 2, "The open problem": known, open, our goal, short answer.
+- Order is now Part 1 (problem, background, the precise question and why it is hard), Part 2 (methods and AI), Part 3 (results: failed test, counterexample, the idea, consistency, Exp 20, drug model, status and lessons). Each slide's red label names its part.
+- The methods steps were added to the AI slide. The conclusion slide now covers status, obstacle, AI lesson and next steps, and carries the blog and code links. The separate reference slide was removed to stay at 12 slides.
+- Two bullets reworded in plain terms (slides 3 and 10). Dash bullets restored on all bullet paragraphs.
+- Speaker notes: new notes for slides 2, 4, 5 and 12; the rest carried over. Split is Ben 1 to 5, Garvey 6 to 8, Will 9 to 12, about 17 minutes. The team has not confirmed this split.
+- No numbers changed. Edited the PowerPoint directly, then ran `python presentation/build.py --capture` to sync the sources. Checked all 12 slides in a LibreOffice render.

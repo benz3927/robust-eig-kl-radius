@@ -1,7 +1,7 @@
 # Presentation
 
 **Use `output/Q01_Final_Project.pptx`.** It is the agreed 12-slide Rutgers deck,
-including the final reference slide, with no appendix. Cleanup does not replace it.
+with a closing status/lessons slide and no appendix. References are in the blog.
 
 ## One active workflow
 

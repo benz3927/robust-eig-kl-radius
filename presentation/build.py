@@ -29,7 +29,16 @@ def capture():
             for sp in nr.findall('.//p:sp',ns):
                 ph=sp.find('p:nvSpPr/p:nvPr/p:ph',ns)
                 if ph is not None and ph.get('type')=='body':body=[''.join(x.text or '' for x in p.findall('.//a:t',ns)) for p in sp.findall('p:txBody/a:p',ns)]
-            notes.append('\n'.join(body))
+            # Normalize native Notes/Sources formatting back into editable scripts.
+            if body and body[0]=='Notes':
+                body=body[1:]
+                if 'Sources' in body:
+                    split=body.index('Sources')
+                    spoken='\n'.join(body[:split]).strip()
+                    sources='\n'.join(body[split+1:]).strip()
+                    notes.append(spoken+('\nSources:\n'+sources if sources else ''))
+                else:notes.append('\n'.join(body).strip())
+            else:notes.append('\n'.join(body))
     (HERE/'assets/layout.pptx').write_bytes(data)
     (HERE/'content.json').write_text(json.dumps(dict(slides=count,template='assets/layout.pptx',template_sha256=hashlib.sha256(data).hexdigest(),texts=texts,tables=tables),indent=2,ensure_ascii=False)+'\n')
     (HERE/'speaker_notes.json').write_text(json.dumps(notes,indent=2,ensure_ascii=False)+'\n')
