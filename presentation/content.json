@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "944eb8d07d96b7ab3d3335f442248464d812e187e74bef60d8439fd806b9b9c3",
+  "template_sha256": "0ee93a726854269b9b39455557458eda77eb82dfb3664a64a70c85a5ac4e6a85",
   "texts": [
     {
       "slide": 1,
@@ -24,20 +24,20 @@
     {
       "slide": 2,
       "name": "Title 1",
-      "source_text": "The open problem",
-      "text": "The open problem"
+      "source_text": "The question",
+      "text": "The question"
     },
     {
       "slide": 2,
       "name": "Text Placeholder 2",
-      "source_text": "The question, and the gap in the paper",
-      "text": "The question, and the gap in the paper"
+      "source_text": "Part 1: The problem",
+      "text": "Part 1: The problem"
     },
     {
       "slide": 2,
       "name": "Content Placeholder 3",
-      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nGap: the paper leaves the choice of ε as future work.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open.",
-      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nGap: the paper leaves the choice of ε as future work.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open."
+      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open.",
+      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt considers alternative prior beliefs. ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one class. Choosing ε for new problems remains open."
     },
     {
       "slide": 2,
@@ -54,8 +54,8 @@
     {
       "slide": 3,
       "name": "Text Placeholder 2",
-      "source_text": "Understanding the question: background",
-      "text": "Understanding the question: background"
+      "source_text": "Part 1: Background",
+      "text": "Part 1: Background"
     },
     {
       "slide": 3,
@@ -72,20 +72,20 @@
     {
       "slide": 4,
       "name": "Title 1",
-      "source_text": "What Q01 asks, and why it is hard",
-      "text": "What Q01 asks, and why it is hard"
+      "source_text": "Why it is hard, and the gap in the paper",
+      "text": "Why it is hard, and the gap in the paper"
     },
     {
       "slide": 4,
       "name": "Text Placeholder 2",
-      "source_text": "The challenge",
-      "text": "The challenge"
+      "source_text": "Part 1: The challenge, and the gap in the paper",
+      "text": "Part 1: The challenge, and the gap in the paper"
     },
     {
       "slide": 4,
       "name": "Content Placeholder 3",
-      "source_text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: simulations give noisy scores, so tuning ε needs an additional check.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nε is a tuning parameter, like the penalty in ridge regression. How do we tune it?",
-      "text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: simulations give noisy scores, so tuning ε needs an additional check.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nε is a tuning parameter, like the penalty in ridge regression. How do we tune it?"
+      "source_text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work.",
+      "text": "Choose ε from simulations, so that both hold. ξ̂ is the experiment we pick; I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work."
     },
     {
       "slide": 4,
@@ -95,45 +95,45 @@
     },
     {
       "slide": 5,
-      "name": "Title 1",
-      "source_text": "Two obstacles changed our approach",
-      "text": "Two obstacles changed our approach"
-    },
-    {
-      "slide": 5,
-      "name": "Text Placeholder 2",
-      "source_text": "Obstacles: Exp 15 and Proposition 12",
-      "text": "Obstacles: Exp 15 and Proposition 12"
-    },
-    {
-      "slide": 5,
-      "name": "Content Placeholder 3",
-      "source_text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B.",
-      "text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B."
-    },
-    {
-      "slide": 5,
-      "name": "Footer Placeholder 4",
-      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
-      "text": "Data Mining Q01: Wei, Zheng, Zhao"
-    },
-    {
-      "slide": 6,
       "name": "Title 1",
       "source_text": "Why a small ε can help",
       "text": "Why a small ε can help"
     },
     {
+      "slide": 5,
+      "name": "Text Placeholder 2",
+      "source_text": "Part 2: Our approach",
+      "text": "Part 2: Our approach"
+    },
+    {
+      "slide": 5,
+      "name": "Content Placeholder 3",
+      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N).",
+      "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N)."
+    },
+    {
+      "slide": 5,
+      "name": "Footer Placeholder 4",
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
+    },
+    {
+      "slide": 6,
+      "name": "Title 1",
+      "source_text": "Working with AI",
+      "text": "Working with AI"
+    },
+    {
       "slide": 6,
       "name": "Text Placeholder 2",
-      "source_text": "Our approach: the idea",
-      "text": "Our approach: the idea"
+      "source_text": "Part 2: Working with AI",
+      "text": "Part 2: Working with AI"
     },
     {
       "slide": 6,
       "name": "Content Placeholder 3",
-      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N).",
-      "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as the sample count N grows.\nThe samples set λ̂ between 0 and 1. The radius is at most 1/(2N)."
+      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
+      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
     },
     {
       "slide": 6,
@@ -150,8 +150,8 @@
     {
       "slide": 7,
       "name": "Text Placeholder 2",
-      "source_text": "Our approach: consistency (Proposition 13)",
-      "text": "Our approach: consistency (Proposition 13)"
+      "source_text": "Part 3: Results. Consistency (Proposition 13)",
+      "text": "Part 3: Results. Consistency (Proposition 13)"
     },
     {
       "slide": 7,
@@ -174,8 +174,8 @@
     {
       "slide": 8,
       "name": "Text Placeholder 2",
-      "source_text": "Our approach: the main test (Exp 20)",
-      "text": "Our approach: the main test (Exp 20)"
+      "source_text": "Part 3: Results. The main test (Exp 20)",
+      "text": "Part 3: Results. The main test (Exp 20)"
     },
     {
       "slide": 8,
@@ -192,20 +192,20 @@
     {
       "slide": 9,
       "name": "Title 1",
-      "source_text": "Working with AI",
-      "text": "Working with AI"
+      "source_text": "Two obstacles along the way",
+      "text": "Two obstacles along the way"
     },
     {
       "slide": 9,
       "name": "Text Placeholder 2",
-      "source_text": "What helped, what did not, and what we corrected",
-      "text": "What helped, what did not, and what we corrected"
+      "source_text": "Part 3: Obstacles and unsuccessful approaches",
+      "text": "Part 3: Obstacles and unsuccessful approaches"
     },
     {
       "slide": 9,
       "name": "Content Placeholder 3",
-      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
-      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula gave 0.500. The exact value was 0.841.\nCorrected: a predicted gain at N = 60 did not appear. The claim moved to N ≥ 240.\nCorrected: a score bound was not valid in all cases. The fix gave R = log 1576.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
+      "source_text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B.",
+      "text": "Obstacle 1: the paper’s rule failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nA radius can only move the choice from A to B."
     },
     {
       "slide": 9,
@@ -222,8 +222,8 @@
     {
       "slide": 10,
       "name": "Text Placeholder 2",
-      "source_text": "Status and next steps",
-      "text": "Status and next steps"
+      "source_text": "Part 3: Status, lessons and next steps",
+      "text": "Part 3: Status, lessons and next steps"
     },
     {
       "slide": 10,

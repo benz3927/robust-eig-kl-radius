@@ -23,7 +23,7 @@ for(const entry of content.texts){
  const target=presentation.resolve(matches[0].id);
  for(let i=0;i<from.length;i++)if(from[i]!==to[i]){if(!from[i])throw Error('Edit an empty paragraph in PowerPoint then capture the layout');target.text.replace(from[i],to[i]);}
 }
-const imageMap={4:['m_cons.png','m_ben.png'],3:['f_ball.png','m_eig.png','m_reig.png'],5:['f_ab.png','m_ab.png'],6:['f_lucky.png','m_rule.png'],7:['m_bound.png'],8:['f_exp20.png']};
+const imageMap={4:['m_cons.png','m_ben.png'],3:['f_ball.png','m_eig.png','m_reig.png'],5:['f_lucky.png','m_rule.png'],7:['m_bound.png'],8:['f_exp20.png'],9:['f_ab.png','m_ab.png']};
 for(const [number,names] of Object.entries(imageMap)){
  const slide=presentation.slides.items[Number(number)-1];
  if(slide.images.items.length!==names.length)throw Error(`Image layout changed on slide ${number}`);
@@ -41,7 +41,7 @@ function setNumber(slide,row,col,value){
 const signed=(v,d)=>`${Number(v)>=0?'+':''}${Number(v).toFixed(d)}`;
 for(let i=0;i<4;i++){
  const r15=exp15.find(x=>Number(x.comparator_eps)===[0,.01,.05,.2][i]);if(!r15)throw Error('Missing Exp15 comparator');
- // The Exp 15 table is no longer on a slide (10-slide deck, Dec 3). Its z value 0.91 is slide 5 text.
+ // The Exp 15 table is no longer on a slide (10-slide deck, Dec 3). Its z value 0.91 is slide 9 text.
  const r20=exp20.primary[['zero','fixed 0.01','fixed 0.05','fixed 0.2'][i]];
  setNumber(8,i+1,1,signed(r20.gain,6));setNumber(8,i+1,2,r20.z.toFixed(1));
 }

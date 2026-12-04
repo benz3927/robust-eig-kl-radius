@@ -1,7 +1,7 @@
 # Rehearsal for the current Rutgers deck
 
 10 slides total. The slot is 16 minutes: about 13 minutes of talk and 3 of questions
-(Monday Dec 7, 8:12–8:28 PM, team 8). The notes add up to about 12 minutes 35 seconds.
+(Monday Dec 7, 8:12–8:28 PM, team 8). The notes add up to about 12 minutes 45 seconds.
 Upload `output/08_Wei_Q01.pptx` (one file per team) to the course Google Drive folder by Sunday Dec 6, 11:59 PM.
 `output/08_Wei_Q01.pdf` is a PDF copy of the same 10 slides, exported with LibreOffice. Use `output/08_Wei_Q01.pptx`; older decks/builds are archived.
 
@@ -9,14 +9,13 @@ Upload `output/08_Wei_Q01.pptx` (one file per team) to the course Google Drive f
 
 | Slides | Topic | Notes currently name |
 |---|---|---|
-| 1–2 | Title; the question and the gap in the paper | Ben |
-| 3–5 | Background; the challenge; two obstacles (Exp 15, Proposition 12) | Garvey |
-| 6–8 | Our approach: the idea, consistency (Proposition 13), main test (Exp 20) | Will |
-| 9–10 | Working with AI; status and next steps | Ben |
+| 1–4 | Part 1: title, the question, background, the challenge and the gap in the paper | Ben |
+| 5–7 | Part 2: our approach (why a small radius can help); working with AI. Part 3: consistency (Proposition 13) | Garvey |
+| 8–10 | Part 3: main test (Exp 20), two obstacles (Exp 15, Proposition 12), status and next steps | Will |
 
 There is no separate reference slide; the blog and code links are on slide 10. The drug-model (PK) result has no slide; it is one line on slide 10 and in its notes.
 
-The split above is a proposal in the notes (about 4:45 Ben, 3:55 Garvey, 3:55 Will).
+The split above is the one Ben chose on Dec 3 (about 3:50 Ben, 4:20 Garvey, 4:35 Will); each person speaks once.
 The team reported that roles were assigned and everyone would read before a joint
 meeting Sunday December 6 at 3 pm. Check the named split against that agreement;
 this document does not invent proof review or approval.

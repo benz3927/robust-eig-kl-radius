@@ -33,3 +33,17 @@ Assistant: Claude. Request from Ben after the "Final Presentation Arrangement" a
 - At Ben's request the deck is now `presentation/output/08_Wei_Q01.pptx`, the name the course requires.
   A PDF copy `08_Wei_Q01.pdf` is next to it (LibreOffice export of the same file).
 - Active files and build scripts use the new name. Older logs and the archive keep the old name as history.
+
+## Reorder to the three-part announcement structure
+
+- Ben asked for the order of the Nov 14 announcement: problem and background, methodology and AI, results and lessons.
+  New order: title, question, background, challenge and gap | approach, AI | Proposition 13, Exp 20, obstacles, status.
+- The gap in the paper moved from slide 2 to slide 4. Red labels now say Part 1, 2 or 3.
+- Proposed split so each person speaks once: Garvey 1-4, Ben 5-6, Will 7-10. Not yet agreed by the team.
+- Same content and numbers. Rendered in LibreOffice only. `build.mjs` slide numbers updated by hand, not run.
+  The PDF copy was exported again from the new file.
+
+## Speaker split set by Ben
+
+- Ben 1-4, Garvey 5-7, Will 8-10 (about 3:50, 4:20, 4:35). Only the names in the notes changed.
+  Garvey and Will have not confirmed it yet.
