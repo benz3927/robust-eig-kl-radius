@@ -23,3 +23,11 @@
 - Codex's `presentation/build.py` needs the Codex runtime, so Claude could not run a full rebuild. The final PowerPoint does not depend on it.
 - The changed `src` files were not rerun against the saved experiment results by Claude. The changes are input validation only; Codex reported its audit scripts passed.
 - No person has reviewed the proofs. The Dec 3 team call was for coordination.
+
+## Later: separator dots removed from the deck (Claude)
+
+Ben asked for no dots in the slides. Edited `presentation/output/Q01_Final_Project.pptx` directly (text only):
+- Title slide byline is now two lines: "Shangqing Wei, Jiawei Zheng, Benjamin Zhao" and "Data Mining, Research Question Q01".
+- Footer on slides 2 to 12 is now "Data Mining Q01: Wei, Zheng, Zhao".
+- The dotted rule under the Rutgers logo is part of the template and was kept.
+Then ran `python presentation/build.py --capture` so `assets/layout.pptx`, `content.json` and `speaker_notes.json` match the edited deck. Checked slides 1 and 2 in a LibreOffice render.

@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-03",
+  "saved_data_audits": [
+    {
+      "script": "research/review_exp14.py",
+      "exit_code": 0
+    },
+    {
+      "script": "research/verify_exp15.py",
+      "exit_code": 0
+    },
+    {
+      "script": "research/review_exp20.py",
+      "exit_code": 0
+    },
+    {
+      "script": "research/review_transfer_results.py",
+      "exit_code": 0
+    },
+    {
+      "script": "research/verify_prop13.py",
+      "exit_code": 0
+    },
+    {
+      "script": "research/verify_reference_cost.py",
+      "exit_code": 0
+    }
+  ],
+  "rebuilt_text_matches": {
+    "slides": true,
+    "notesSlides": true
+  },
+  "final_deck_sha256": "741a1a2d09c184198f8d718a5491b05245f6564684357673facd035f99873e7b",
+  "simulation_rerun": false,
+  "native_powerpoint_checked": false,
+  "python_syntax": "pass"
+}

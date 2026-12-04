@@ -1,7 +1,7 @@
 {
   "slides": 12,
   "template": "assets/layout.pptx",
-  "template_sha256": "741a1a2d09c184198f8d718a5491b05245f6564684357673facd035f99873e7b",
+  "template_sha256": "b58cf98ee9ffa3fb24ed132c60eba07a34bc73a4752f62917005a4c4bee37f01",
   "texts": [
     {
       "slide": 1,
@@ -18,8 +18,8 @@
     {
       "slide": 1,
       "name": "Text Placeholder 3",
-      "source_text": "Shangqing Wei · Jiawei Zheng · Benjamin Zhao · Data Mining (16:960:588) · Q01 · Fall 2026",
-      "text": "Shangqing Wei · Jiawei Zheng · Benjamin Zhao · Data Mining (16:960:588) · Q01 · Fall 2026"
+      "source_text": "Shangqing Wei, Jiawei Zheng, Benjamin Zhao\nData Mining, Research Question Q01",
+      "text": "Shangqing Wei, Jiawei Zheng, Benjamin Zhao\nData Mining, Research Question Q01"
     },
     {
       "slide": 2,
@@ -42,8 +42,8 @@
     {
       "slide": 2,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 3,
@@ -66,8 +66,8 @@
     {
       "slide": 3,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 4,
@@ -90,8 +90,8 @@
     {
       "slide": 4,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 5,
@@ -114,8 +114,8 @@
     {
       "slide": 5,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 6,
@@ -138,8 +138,8 @@
     {
       "slide": 6,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 7,
@@ -162,8 +162,8 @@
     {
       "slide": 7,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 8,
@@ -186,8 +186,8 @@
     {
       "slide": 8,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 9,
@@ -210,8 +210,8 @@
     {
       "slide": 9,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 10,
@@ -234,8 +234,8 @@
     {
       "slide": 10,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 11,
@@ -258,8 +258,8 @@
     {
       "slide": 11,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     },
     {
       "slide": 12,
@@ -282,8 +282,8 @@
     {
       "slide": 12,
       "name": "Footer Placeholder 4",
-      "source_text": "Wei · Zheng · Zhao · Data Mining · Q01",
-      "text": "Wei · Zheng · Zhao · Data Mining · Q01"
+      "source_text": "Data Mining Q01: Wei, Zheng, Zhao",
+      "text": "Data Mining Q01: Wei, Zheng, Zhao"
     }
   ],
   "tables": [

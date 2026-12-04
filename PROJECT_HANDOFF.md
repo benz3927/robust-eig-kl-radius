@@ -1,71 +1,23 @@
-# Q01 project handoff — November 28, 2026
+# Q01 project handoff — December 3, 2026
 
-**Team:** Shangqing Wei, Jiawei Zheng, Benjamin Zhao. Contribution statement:
-joint project discussion, with Claude and Codex assisting generation and checking.
+Team: Shangqing Wei, Jiawei Zheng, Benjamin Zhao. The team discussed the project together; Claude and Codex assisted with generation and checking. Human proof approval has not been established by this audit.
 
-## Ready to review
+## Current files
 
-- `presentation/output/Q01_Final_Project_Revised.pptx`: editable final deck, 15 main
-  slides, one reference slide, five optional backups, speaker notes.
-- `presentation/REHEARSAL.md`: a 17–19 minute flow and likely questions.
-- `docs/index.html`: revised local research blog with team names, scope tables,
-  new consistency proof, controlled experiment, assumptions and retained failures.
-- `src/q01_selection.py`, Exp 12, the confirmation plan and all pilot/confirmation
-  data: the new attempt at the assigned nominal-simulation task.
-- `src/finite_sample.py`, Exp 11 and Proposition 7: the earlier finite-sample
-  Gaussian-prior side result.
+- `presentation/output/Q01_Final_Project.pptx`: current 12-slide Rutgers deck with speaker notes.
+- `presentation/README.md`: the single active build workflow; older workflows are archived.
+- `presentation/REHEARSAL.md`: current explanation and rehearsal guide.
+- `docs/index.html`: concise blog; `docs/full.html`: detailed research record.
+- `PROJECT_REVIEW.md`: scope and limits of the December 3 audit.
 
-## The correct research claim
+## Defensible claim
 
-We establish a conditional nominal-consistency result for a finite candidate set
-and finite outcome alphabet with bounded positive likelihoods, shared-inner NMC,
-increasing N and M, a shrinking common radius cap, and controlled optimization
-error. This proof uses standard tools and has not had expert/formal verification.
+Proposition 13 establishes conditional consistency for the tested capped rule under its stated finite-design, bounded-score and estimator assumptions. Exp 20 supports an average equal-reference-budget benefit over zero and the prespecified fixed radii on one fixed problem mixture at two budgets. This is a restricted solution candidate, not a general calibration method or an expert-verified solution.
 
-We do NOT establish Q01's other requirement: a reliable nominal-quality benefit
-over zero and fixed radii at the same total likelihood-evaluation work. The
-fresh-seed confirmation preserved the small positive point estimate, but adjusted
-intervals against zero include zero on all three main models. The Gaussian
-real-data theorem is a separate restricted result, not a solution to that core.
+The oracle budget is a reference algorithm's likelihood-evaluation cost; the cached implementation avoids repeated evaluations. Exp 15 failed its planned confirmation criterion. Exp 21 shows transfer failures. In the pharmacokinetic tests, the plug-in rule improves over zero but fixed radii do better. Exp 23 supplies the current slide's 21–27% regret reduction. Those exploratory results do not satisfy Proposition 13's bounded-unbiased assumptions automatically.
 
-## What was checked
+The Gaussian finite-sample radius is a separate correctly specified Gaussian-prior result. The counterexample rules out strict improvement everywhere, not useful improvement under additional conditions. Theorem 11 remains a corrected sketch.
 
-- Seven numerical/budget/calibration tests pass with unittest.
-- Exp 12: 36 retained exploratory pilots, then 20,000 fresh-seed repeats for each
-  of three main channel models, plus two larger-budget exploratory settings.
-  Equal model-likelihood budgets include all traces required for the radius.
-- Independent SLSQP primal comparisons check the new empirical KL optimizer.
-- Reran experiments 00–06 and 10 in an isolated copy. All exited successfully.
-  Nine CSVs (including the sensor intervals and regret) matched saved results
-  within 1e-11. This session did not rerun the long 07–09 coverage studies.
-- The original 17-slide deck was inspected at full size; the revised deck was scanned in full and all new/changed slides inspected at full size. The package, geometry,
-  slide count, fonts, three native tables and first-party reimport checks pass.
-  Preview checks do not establish native PowerPoint behavior; rehearse in the app.
-- Local Chrome rendered the blog's math without MathJax errors and loaded every
-  figure. Checked desktop and 390px mobile width; fixed page-level overflow.
-- Proofs and simulations remain distinct. No novelty or complete-solution claim.
+## Remaining review
 
-## Suggested final preparation
-
-1. Rehearse the editable deck together and decide speaking handoffs.
-2. Ask Hu about the consistency assumptions and the interpretation of the
-   equal-work negative result. This is recommended expert feedback, not a
-   prerequisite silently assumed completed.
-3. If the team accepts the local changes, commit and push them to update Pages.
-4. Confirm the public blog link serves the updated text after Pages deploys.
-5. Presentation: Dec 7. Public GitHub blog submission: Dec 11, per the later
-   announcement. Slide-upload instructions were to be supplied separately.
-
-Nothing in this handoff commits, pushes, publishes, messages the team, or submits
-coursework. The live slide editor could not start; the delivered deck is the
-validated local PowerPoint fallback.
-
-## November 29 follow-up
-
-Exp 13's original 25 summary rows were reproduced. The rule has small adjusted
-positive gains over zero in two of five tested models, but does not establish a
-joint gain over the declared zero and fixed baselines. The original spread
-prediction used true d spread, whereas the implemented penalty uses noisy traces;
-their orderings can reverse. The blog now distinguishes them and removes any
-inference of safety from a nonsignificant loss. The deck's Exp 12 findings remain
-unchanged and explicitly refer to that experiment.
+Have teammates check the proofs, assumptions, budget interpretation and explanation. Open the final deck in PowerPoint on the presentation computer. Rehearse the 12-slide flow and distinguish nominal simulation error from prior misspecification. No new simulations or human reviews are claimed by this handoff.
