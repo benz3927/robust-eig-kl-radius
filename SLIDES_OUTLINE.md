@@ -18,12 +18,12 @@ Part 1: problem and background
 Part 2: methodology
 5. Our approach: why a small epsilon can help; the capped radius
 
-Part 3: results, obstacles, AI, status
+Part 3: results, obstacles, status, AI
 6. Result: Proposition 13 and its consistency assumptions
 7. Result: Exp 20, a small average benefit on one fixed mixture
 8. Obstacles and unsuccessful approaches: Exp 15 failed; no radius helps on every problem (Proposition 12)
-9. Working with AI: what helped, what did not, three corrections
-10. Status, lessons, what is still open (including the drug-model result), next steps, links
+9. Status, what is still open (including the drug-model result), next steps, links
+10. Working with AI: what helped, what did not, three corrections (last slide, as in Hu's list)
 
 Speaker split in the notes (chosen by Ben, Dec 3): Ben 1-4, Garvey 5-7, Will 8-10.
 Confirm it with the team. Rehearsal details are in presentation/REHEARSAL.md.

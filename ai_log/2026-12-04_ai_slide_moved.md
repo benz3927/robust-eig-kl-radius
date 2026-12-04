@@ -6,3 +6,11 @@ Ben noticed that Hu's Dec 3 list ends with obstacles and then working with AI, a
 - Notes: hand-offs rewritten for slides 5-9; slide 1 roadmap and slide 4 closing line updated; slide 9 label now "Part 3: Working with AI".
 - build.mjs image map and native-table slide number updated (6 m_bound, 7 f_exp20, 8 f_ab and m_ab; table on slide 7). build.mjs was not run.
 - build.py --capture run. The PDF was re-exported from the pptx with LibreOffice (text can be selected; fonts may differ slightly from Codex image copy). Upload the pptx, or a PDF exported from PowerPoint.
+
+## Update, 6:55 PM: AI is now the last slide
+
+Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we worked and does not pull attention from the results. It also matches the order of Hu's Dec 3 list. Final order: 8 obstacles, 9 status, 10 working with AI. Will speaks 8-10.
+- The "AI lesson" bullet was removed from the status slide (slide 9) because slide 10 says it. Blog and code links stay on slide 9.
+- Slide 9 notes now end "Last, here is how we used AI along the way." Slide 10 notes open "Last, how we used AI." and end with the thanks and the call for questions.
+- Slide 1 roadmap: "results, the obstacles we hit, where things stand, and finally how we used AI."
+- build.py --capture run; PDF re-exported with LibreOffice.

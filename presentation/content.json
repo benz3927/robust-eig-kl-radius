@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "2f84b34c185c33de199d8c6cc8478c5cb4270adeade28a9f3701d805671931c2",
+  "template_sha256": "c78e4527658f3b8bdc374e8d42bdf304f1f05696ab6b975750eaaf67c95b5de5",
   "texts": [
     {
       "slide": 1,
@@ -228,8 +228,8 @@
     {
       "slide": 10,
       "name": "Content Placeholder 3",
-      "source_text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
-      "text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nAI lesson: it made the work much faster, but we still had to check each claim ourselves.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
+      "source_text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
     },
     {
       "slide": 10,

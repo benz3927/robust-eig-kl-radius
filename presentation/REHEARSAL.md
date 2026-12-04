@@ -11,9 +11,9 @@ Upload `output/08_Wei_Q01.pptx` (one file per team) to the course Google Drive f
 |---|---|---|
 | 1–4 | Part 1: title, the question, background, the challenge and the gap in the paper | Ben |
 | 5–7 | Part 2: our approach (why a small radius can help). Part 3: consistency (Proposition 13), main test (Exp 20) | Garvey |
-| 8–10 | Part 3: two obstacles (Exp 15, Proposition 12), working with AI, status and next steps | Will |
+| 8–10 | Part 3: two obstacles (Exp 15, Proposition 12), status and next steps, working with AI (last slide) | Will |
 
-There is no separate reference slide; the blog and code links are on slide 10. The drug-model (PK) result has no slide; it is one line on slide 10 and in its notes.
+There is no separate reference slide; the blog and code links are on slide 9. The drug-model (PK) result has no slide; it is one line on slide 9 and in its notes.
 
 The split above is the one Ben chose on Dec 3 (targets: about 4:35 Ben, 3:55 Garvey, 3:55 Will); each person speaks once.
 The team reported that roles were assigned and everyone would read before a joint
