@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "cd68292d37280dea6e987ee481e5b47488467bee15d482d81b7d0785af4aa5f6",
+  "template_sha256": "ae1eb705757c7223bbf239445486faf3aa3133b0bb67fdcc03ec6810023c0fc7",
   "texts": [
     {
       "slide": 1,
@@ -36,8 +36,8 @@
     {
       "slide": 2,
       "name": "Content Placeholder 3",
-      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open.",
-      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open."
+      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nWhy it matters: each experiment costs time and money, and a wrong prior can lead us to a poor choice.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open.",
+      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nWhy it matters: each experiment costs time and money, and a wrong prior can lead us to a poor choice.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open."
     },
     {
       "slide": 2,

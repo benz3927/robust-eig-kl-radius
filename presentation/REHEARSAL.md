@@ -1,7 +1,7 @@
 # Rehearsal for the current Rutgers deck
 
 10 slides total. The slot is 16 minutes: about 13 minutes of talk and 3 of questions
-(Monday Dec 7, 8:12–8:28 PM, team 8). The note targets total 12 minutes 25 seconds. The spoken script contains about 1,660 words, excluding speaker labels, pointing cues and Sources. At 135 words per minute that is about 12.3 minutes (13.2 at 125) before pauses. This is an estimate, not a timed rehearsal. Rehearse together and keep the talk within 13 minutes.
+(Monday Dec 7, 8:12–8:28 PM, team 8). The note targets total about 12 minutes 25 seconds. The spoken script contains about 1,720 words, excluding speaker labels, pointing cues and Sources. At 135 words per minute that is about 12.7 minutes (13.8 at 125) before pauses. This is an estimate, not a timed rehearsal. Rehearse together and keep the talk within 13 minutes.
 Upload `output/08_Wei_Q01.pptx` (one file per team) to the course Google Drive folder by Sunday Dec 6, 11:59 PM.
 `output/08_Wei_Q01.pdf` is a PDF copy of the same 10 slides, made from checked slide renders to preserve the fonts (a static image-based copy). Use `output/08_Wei_Q01.pptx`; older decks/builds are archived.
 
