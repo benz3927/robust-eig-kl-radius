@@ -14,3 +14,5 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - Slide 9 notes now end "Last, here is how we used AI along the way." Slide 10 notes open "Last, how we used AI." and end with the thanks and the call for questions.
 - Slide 1 roadmap: "results, the obstacles we hit, where things stand, and finally how we used AI."
 - build.py --capture run; PDF re-exported with LibreOffice.
+
+- 6:58 PM: toned down the last line of slide 10 ("Did not help: overconfident answers, and one test run twice. Two AIs agreeing was not enough on its own.") and the matching sentence in its notes. PDF re-exported.

@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "c78e4527658f3b8bdc374e8d42bdf304f1f05696ab6b975750eaaf67c95b5de5",
+  "template_sha256": "5839ffd75848fc0ffc9c2f68fc8e48b23e994353ed3c6bc8685c9d299fc7a4eb",
   "texts": [
     {
       "slide": 1,
@@ -192,20 +192,20 @@
     {
       "slide": 9,
       "name": "Title 1",
-      "source_text": "Working with AI",
-      "text": "Working with AI"
+      "source_text": "Status, and what we learned",
+      "text": "Status, and what we learned"
     },
     {
       "slide": 9,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Working with AI",
-      "text": "Part 3: Working with AI"
+      "source_text": "Part 3: Status, lessons and next steps",
+      "text": "Part 3: Status, lessons and next steps"
     },
     {
       "slide": 9,
       "name": "Content Placeholder 3",
-      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof.",
-      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: confident overclaims, and one test run twice. Two AIs agreeing is not proof."
+      "source_text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
     },
     {
       "slide": 9,
@@ -216,20 +216,20 @@
     {
       "slide": 10,
       "name": "Title 1",
-      "source_text": "Status, and what we learned",
-      "text": "Status, and what we learned"
+      "source_text": "Working with AI",
+      "text": "Working with AI"
     },
     {
       "slide": 10,
       "name": "Text Placeholder 2",
-      "source_text": "Part 3: Status, lessons and next steps",
-      "text": "Part 3: Status, lessons and next steps"
+      "source_text": "Part 3: Working with AI",
+      "text": "Part 3: Working with AI"
     },
     {
       "slide": 10,
       "name": "Content Placeholder 3",
-      "source_text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
-      "text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
+      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: overconfident answers, and one test run twice. Two AIs agreeing was not enough on its own.",
+      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: overconfident answers, and one test run twice. Two AIs agreeing was not enough on its own."
     },
     {
       "slide": 10,
