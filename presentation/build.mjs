@@ -41,9 +41,9 @@ function setNumber(slide,row,col,value){
 const signed=(v,d)=>`${Number(v)>=0?'+':''}${Number(v).toFixed(d)}`;
 for(let i=0;i<4;i++){
  const r15=exp15.find(x=>Number(x.comparator_eps)===[0,.01,.05,.2][i]);if(!r15)throw Error('Missing Exp15 comparator');
- // The Exp 15 table is no longer on a slide (10-slide deck, Dec 3). Its z value 0.91 is slide 9 text.
+ // The Exp 15 table is no longer on a slide (10-slide deck, Dec 3). Its z value 0.91 is slide 8 text.
  const r20=exp20.primary[['zero','fixed 0.01','fixed 0.05','fixed 0.2'][i]];
- setNumber(8,i+1,1,signed(r20.gain,6));setNumber(8,i+1,2,r20.z.toFixed(1));
+ setNumber(7,i+1,1,signed(r20.gain,6));setNumber(7,i+1,2,r20.z.toFixed(1));
 }
 const notes=await read(path.join(dir,'speaker_notes.json'));
 if(notes.length!==content.slides)throw Error('One notes entry per slide required');

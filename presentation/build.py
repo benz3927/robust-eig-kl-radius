@@ -25,7 +25,8 @@ def capture():
                 if text.strip():texts.append(dict(slide=i,name=info.get('name'),source_text=text,text=text))
             for j,t in enumerate(r.findall('.//a:tbl',ns)):
                 tables.append(dict(slide=i,index=j,source_values=[[''.join(x.text or '' for x in c.findall('.//a:t',ns)) for c in row.findall('a:tc',ns)] for row in t.findall('a:tr',ns)]))
-            nr=ET.fromstring(z.read(f'ppt/notesSlides/notesSlide{i}.xml'));body=[]
+            rel=ET.fromstring(z.read(f'ppt/slides/_rels/slide{i}.xml.rels'));tgt=[x.get('Target') for x in rel if x.get('Type','').endswith('/notesSlide')][0]
+            nr=ET.fromstring(z.read('ppt/notesSlides/'+tgt.split('/')[-1]));body=[]
             for sp in nr.findall('.//p:sp',ns):
                 ph=sp.find('p:nvSpPr/p:nvPr/p:ph',ns)
                 if ph is not None and ph.get('type')=='body':body=[''.join(x.text or '' for x in p.findall('.//a:t',ns)) for p in sp.findall('p:txBody/a:p',ns)]

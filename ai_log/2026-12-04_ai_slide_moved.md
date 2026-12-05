@@ -24,3 +24,8 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 7:40 PM: slide 10 last line: "Did not help: special-case answers that sounded general. We read closely to see what actually held." The AI often labelled results as model-level or exploratory (see ai_log winners_curse), so the notes now say it often said so but the answers still sounded general, and the reading was on us.
 
 - 7:55 PM: added "Why it matters" to slide 2 (slide bullet and Ben's notes), because Hu's Nov 14 list asks why the problem is interesting. Slide 10 notes now name the loop (propose, check against the paper or a known answer, second assistant reviews, failures go back for a fix and are checked again) and were trimmed. Whole-deck check against the Nov 14 and Dec 3 lists: every question is on a slide or in the notes. Spoken length is about 1,720 words (Ben 634, Garvey 523, Will 564), about 12.7 min at 135 wpm and 13.8 at 125; trim slide 7 and 8 notes first if the timed run is long.
+
+## 8:55 PM: build sources fixed after Codex review of 8f2a13a
+- build.mjs: Exp 20 table now fills slide 7 (was slide 8).
+- build.py capture: notes are now read through each slide's own relationship, not by notesSlide file number. This was why speaker_notes.json kept the old order.
+- speaker_notes.json recaptured in final order (10 = AI). Full rebuild not run (needs Codex runtime).
