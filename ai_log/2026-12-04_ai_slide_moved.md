@@ -18,3 +18,5 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 6:58 PM: toned down the last line of slide 10 ("Did not help: overconfident answers, and one test run twice. Two AIs agreeing was not enough on its own.") and the matching sentence in its notes. PDF re-exported.
 
 - 7:30 PM: slide 10 last line now "Did not help: answers that sounded general but held only in some cases. We checked what each result actually proved." Notes: the closing paragraph says results were right in some cases but sounded general, so we read each for what it proved. "One test run twice" stays in the notes. PDF re-exported.
+
+- 7:35 PM: slide 10 last line final: "Did not help: special-case answers presented as general ones. We read closely to see what actually held." Notes add the "for all" versus "for some cases" framing (Ben). PDF re-exported.

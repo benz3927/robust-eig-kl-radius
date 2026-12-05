@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "9485d0e332178427c9f0ebae8d9f4b0a7d1a62d76cebb2fadaa2cdd45ca490d4",
+  "template_sha256": "daf8b24f33baa67520223f222fb74ebaa1c2a621693c23b8dac94cf532b1e1f3",
   "texts": [
     {
       "slide": 1,
@@ -228,8 +228,8 @@
     {
       "slide": 10,
       "name": "Content Placeholder 3",
-      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: answers that sounded general but held only in some cases. We checked what each result actually proved.",
-      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: answers that sounded general but held only in some cases. We checked what each result actually proved."
+      "source_text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: special-case answers presented as general ones. We read closely to see what actually held.",
+      "text": "Tools: Claude and Codex wrote the code, proof drafts and text. We chose the questions and the checks.\nHelped: fast code, new directions, and one AI reviewing the other.\nCorrected: a bias formula missed a term. An exact calculation showed the error.\nCorrected: a predicted gain did not appear in simulation. We narrowed the claim.\nCorrected: a proof step was not valid in all cases. The second AI found it.\nDid not help: special-case answers presented as general ones. We read closely to see what actually held."
     },
     {
       "slide": 10,
