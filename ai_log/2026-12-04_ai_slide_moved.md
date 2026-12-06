@@ -45,3 +45,9 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 4:40 PM: slide 5 chart simplified per Ben: grids removed, title "8 experiments, all truly equal. Which one has the top estimated score?", y axis "% of runs it is picked", ends labeled steady "1-4 or 5-8?" and noisy "is it 1?", gray-to-red bars. Garvey notes rewritten to match.
 
 - 4:45 PM: slide 5 chart labels made plain (steady score: splits the states in half; noisy score: singles out one state), values inside bars, more space.
+
+## 2026-12-06 5:20 PM: slides 1-7 notes tightened; slide 2 gets a real drug-model figure
+- Ben asked for clearer, more concise slides and notes for Ben (1-4) and Garvey (5-7), with a visual of the experiment.
+- New presentation/figure_pk_example.py -> figures/f_pk_example.png: top, 40 patients drawn from the Go-Isaac prior (drug level over 24 h); bottom, reference13 EIG of the 12 blood-draw times from results/22_pharmacokinetic_transfer/summary.json. Best time is 16 h (1.198 nats). Numerical reference, no rigorous error bound.
+- Slide 2 bullets shortened (21 pt), "Our goal" bullet dropped (slide 4 states the goals). Notes for slides 1-7 rewritten shorter with the same facts; slides 1-4 notes got Target and Sources lines back. Spoken words: Ben about 460, Garvey about 435.
+- Not done: build.mjs does not place f_pk_example.png on slide 2.

@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "fe362c7dfa33939baad09de2d354cbbba0305d8c5f7a1f5ea436c094032fbf50",
+  "template_sha256": "f851e662bf7db3bc8b34f2cef2866d93657fc9081dc48ddaa5be89140e7387cc",
   "texts": [
     {
       "slide": 1,
@@ -36,8 +36,8 @@
     {
       "slide": 2,
       "name": "Content Placeholder 3",
-      "source_text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nWhy it matters: each experiment costs time and money, and a wrong prior can lead us to a poor choice.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open.",
-      "text": "Known: Go & Isaac (2022) proposed a cautious score for choosing experiments.\nIt also considers other prior beliefs, and ε controls how different they may be.\nWhy it matters: each experiment costs time and money, and a wrong prior can lead us to a poor choice.\nOur question: how should we choose ε from simulated data?\nOur goal: approach the best choice as samples grow, and help at smaller budgets.\nOur result: a small average benefit on one family of problems. Choosing ε for new problems is still open."
+      "source_text": "Known: Go & Isaac (2022) made a cautious score for choosing experiments.\nIt checks nearby priors, and ε sets how far they may be.\nWhy it matters: experiments cost money, and a wrong prior can mislead us.\nOur question: how should we choose ε from simulations?\nOur result: a small average benefit on one family. Choosing ε in general is still open.",
+      "text": "Known: Go & Isaac (2022) made a cautious score for choosing experiments.\nIt checks nearby priors, and ε sets how far they may be.\nWhy it matters: experiments cost money, and a wrong prior can mislead us.\nOur question: how should we choose ε from simulations?\nOur result: a small average benefit on one family. Choosing ε in general is still open."
     },
     {
       "slide": 2,
