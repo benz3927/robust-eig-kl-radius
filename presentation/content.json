@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "dec2f074a6d9828a65803e98a0d99697ded64c68b3d25936155d280e30585431",
+  "template_sha256": "fa4d14567341c1040c63377e31014d91d21d62953c584cd4673d41f5ce43288d",
   "texts": [
     {
       "slide": 1,
@@ -36,8 +36,8 @@
     {
       "slide": 2,
       "name": "Content Placeholder 3",
-      "source_text": "Known: Go & Isaac (2022) made a cautious score for choosing experiments.\nIt checks nearby priors, and ε sets how far they may be.\nWhy it matters: experiments cost money, and a wrong prior can mislead us.\nOur question: how should we choose ε from simulations?\nOur result: a small average benefit on one family. Choosing ε in general is still open.",
-      "text": "Known: Go & Isaac (2022) made a cautious score for choosing experiments.\nIt checks nearby priors, and ε sets how far they may be.\nWhy it matters: experiments cost money, and a wrong prior can mislead us.\nOur question: how should we choose ε from simulations?\nOur result: a small average benefit on one family. Choosing ε in general is still open."
+      "source_text": "Known: Go & Isaac (2022) made a cautious version of EIG, called robust EIG.\nIt checks nearby priors, and ε sets how far they may be.\nWhy it matters: experiments cost money, and a wrong prior can mislead us.\nOur question: how should we choose ε from simulations?\nOur result: a small average benefit on one family. Choosing ε in general is still open.",
+      "text": "Known: Go & Isaac (2022) made a cautious version of EIG, called robust EIG.\nIt checks nearby priors, and ε sets how far they may be.\nWhy it matters: experiments cost money, and a wrong prior can mislead us.\nOur question: how should we choose ε from simulations?\nOur result: a small average benefit on one family. Choosing ε in general is still open."
     },
     {
       "slide": 2,
@@ -48,8 +48,8 @@
     {
       "slide": 3,
       "name": "Title 1",
-      "source_text": "EIG and the robust score",
-      "text": "EIG and the robust score"
+      "source_text": "EIG and robust EIG",
+      "text": "EIG and robust EIG"
     },
     {
       "slide": 3,
@@ -60,8 +60,8 @@
     {
       "slide": 3,
       "name": "Content Placeholder 3",
-      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch.",
-      "text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest approximate information score among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch."
+      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch.",
+      "text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch."
     },
     {
       "slide": 3,
@@ -84,8 +84,8 @@
     {
       "slide": 4,
       "name": "Content Placeholder 3",
-      "source_text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work.",
-      "text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated scores are noisy.\nHard: a penalty can lower a lucky score or penalize a genuinely better experiment.\nGap: the paper leaves the choice of ε as future work."
+      "source_text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated EIG estimates are noisy.\nHard: a penalty can lower a lucky estimate or penalize a truly better experiment.\nGap: the paper leaves the choice of ε as future work.",
+      "text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated EIG estimates are noisy.\nHard: a penalty can lower a lucky estimate or penalize a truly better experiment.\nGap: the paper leaves the choice of ε as future work."
     },
     {
       "slide": 4,

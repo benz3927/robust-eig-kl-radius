@@ -55,3 +55,4 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 5:30 PM: slide 5 sketch replaced by real data: figures/f_lucky_spread.png, histograms of the estimated EIG over the same 20,000 runs for the steadiest and the noisiest experiment (true EIG 0.12 for both; sd 0.0092 vs 0.0184; share of runs above 0.14: 1.4% vs 13.7%). Both slide 5 charts now come from the simulation. Charts enlarged. Garvey notes updated.
 - 5:35 PM: slide 5 wording: "score (estimated EIG)" in the first bullet and the bar chart title.
 - 5:40 PM: distributions stated on the figures. Slide 2: prior p log(ka,ke,V) ~ N(mu, 0.05 I), ka>ke; y ~ N(c(t), 0.01c^2+0.1). Slide 5: p is Uniform{1..8}. More space between the slide 5 charts. Slide 2 sources explain mu.
+- 5:45 PM: Ben found "score" vague. Slides 1-4 text and notes now say EIG, robust EIG, or EIG estimate instead of "score" (slide 3 title: "EIG and robust EIG"; slide 1 notes: "pick the experiment that maximizes EIG").
