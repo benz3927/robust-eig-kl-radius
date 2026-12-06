@@ -1,13 +1,13 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "189471dc394d2f59c96d879601913bd59a5d7707e09b73f20dc8d21c96be182c",
+  "template_sha256": "e1c1016c70b90f8841a8d20ef4ef82b726725e94800073398e42070b65812d89",
   "texts": [
     {
       "slide": 1,
       "name": "Title 1",
-      "source_text": "Calibrating the KL radius",
-      "text": "Calibrating the KL radius"
+      "source_text": "Choosing the KL radius",
+      "text": "Choosing the KL radius"
     },
     {
       "slide": 1,
@@ -180,8 +180,8 @@
     {
       "slide": 8,
       "name": "Content Placeholder 3",
-      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice.",
-      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled scores.\nB is worse, with constant sampled scores.\nHere a radius can never help the choice."
+      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled values.\nB is worse, with constant sampled values.\nHere a radius can never help the choice.",
+      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled values.\nB is worse, with constant sampled values.\nHere a radius can never help the choice."
     },
     {
       "slide": 8,
