@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "3ba2e6e0bae8a4ba924d1eeac0a749f902c4aff7ef62cd628d6acdc5f80fde6e",
+  "template_sha256": "9430819453b9551f2b05ab2f7aea4f0955aeb8347677bb7e582780433f272a7f",
   "texts": [
     {
       "slide": 1,
@@ -156,8 +156,8 @@
     {
       "slide": 7,
       "name": "Content Placeholder 3",
-      "source_text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0.",
-      "text": "72,000 simulated problems with known answers.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0."
+      "source_text": "72,000 problems like slide 5, but with true gaps drawn from a normal curve.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0.",
+      "text": "72,000 problems like slide 5, but with true gaps drawn from a normal curve.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0."
     },
     {
       "slide": 7,

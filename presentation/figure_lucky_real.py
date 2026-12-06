@@ -21,12 +21,12 @@ def make(out):
     plt.rcParams.update({'font.size':15,'font.family':'DejaVu Sans'})
     w=run();o=np.argsort(L.SIG);sd=L.SIG[o];pct=100*w[o]
     cols=[RED if s>.25 else (GREY if s<.17 else LG) for s in sd]
-    f,a=plt.subplots(figsize=(6.2,4.1));b=a.bar(range(8),pct,color=cols)
-    a.axhline(12.5,color='k',ls=':',lw=1.5);a.text(-.45,13.2,'fair share: 12.5% each',ha='left',fontsize=12)
-    for r,v in zip(b,pct):a.text(r.get_x()+r.get_width()/2,v+.5,f'{v:.0f}',ha='center',fontsize=12.5)
-    a.set_xticks([0,7]);a.set_xticklabels(['steadiest\nscore','noisiest\nscore'],fontsize=13)
-    a.set_ylabel('% of runs with the\nhighest estimated score',fontsize=13);a.set_ylim(0,25)
-    a.set_title('Simulated: 8 equally good experiments, N = 240, 20,000 runs',fontsize=10.5,color=GREY)
+    f,a=plt.subplots(figsize=(4.8,3.5));b=a.bar(range(8),pct,color=cols)
+    a.axhline(12.5,color='k',ls=':',lw=1.5);a.text(-.45,13.3,'fair share 12.5%',ha='left',fontsize=13)
+    for r,v in zip(b,pct):a.text(r.get_x()+r.get_width()/2,v+.5,f'{v:.0f}',ha='center',fontsize=13)
+    a.set_xticks([0,7]);a.set_xticklabels(['"1-4 or 5-8?"\nsteadiest','"is it 1?"\nnoisiest'],fontsize=13)
+    a.set_ylabel('% of runs it wins',fontsize=14);a.set_ylim(0,25);a.set_xlabel('experiment',fontsize=13)
+    a.set_title('Simulated: 8 equally good ways\nto bin $\\theta$ (uniform on 8 states)',fontsize=12,color=GREY)
     [a.spines[s].set_visible(False) for s in ('top','right')]
     f.savefig(os.path.join(out,'f_lucky.png'),dpi=200,bbox_inches='tight');plt.close();print('lucky winners %:',pct.round(1))
 if __name__=='__main__':
