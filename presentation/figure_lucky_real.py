@@ -35,11 +35,11 @@ def make_hist(out):
     """Real spread of the estimated score for the steadiest and the noisiest experiment (same runs as make)."""
     plt.rcParams.update({'font.size':14,'font.family':'DejaVu Sans'})
     _,e=run(keep=True);k0=int(np.argmin(L.SIG));k1=int(np.argmax(L.SIG))
-    f,a=plt.subplots(figsize=(5.6,3.4));bins=np.linspace(.06,.18,61)
-    a.hist(e[:,k0],bins=bins,color='#8C969E',alpha=.75,label='steady: "1-4 or 5-8?"')
-    a.hist(e[:,k1],bins=bins,color=RED,alpha=.55,label='noisy: "is it 1?"')
-    a.axvline(L.MU0,color='k',ls=':',lw=1.5);a.text(L.MU0-.003,a.get_ylim()[1]*.97,'true EIG,\nsame\nfor both',fontsize=11.5,va='top',ha='right')
-    a.set_xlabel('estimated EIG in one run (nats)');a.set_yticks([]);a.legend(frameon=False,fontsize=11.5,loc='upper right',bbox_to_anchor=(1.04,1.02))
+    f,a=plt.subplots(figsize=(5.8,3.6));bins=np.linspace(.06,.18,61)
+    a.hist(e[:,k0],bins=bins,color='#8C969E',alpha=.75,label='steady:\n"1-4 or 5-8?"')
+    a.hist(e[:,k1],bins=bins,color=RED,alpha=.55,label='noisy:\n"is it 1?"');a.set_ylim(0,a.get_ylim()[1]*1.12)
+    a.axvline(L.MU0,color='k',ls=':',lw=1.5);a.text(L.MU0+.003,a.get_ylim()[1]*.97,'true EIG\n(same for both)',fontsize=11.5,va='top',ha='left')
+    a.set_xlabel('estimated EIG in one run (nats)');a.set_yticks([]);a.legend(frameon=False,fontsize=11.5,loc='upper left',bbox_to_anchor=(-.03,1.02))
     a.set_title('Simulated: 20,000 runs, N = 240',fontsize=12,color=GREY)
     [a.spines[k].set_visible(False) for k in ('top','right','left')]
     f.savefig(os.path.join(out,'f_lucky_spread.png'),dpi=200,bbox_inches='tight');plt.close()
