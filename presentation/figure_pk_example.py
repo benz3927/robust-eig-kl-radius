@@ -18,7 +18,7 @@ def make(out,summary):
     f,(a,b)=plt.subplots(2,1,figsize=(5.6,5.6),gridspec_kw=dict(height_ratios=[1.2,1],hspace=.6))
     t=np.linspace(0,24,400);th=prior(np.random.default_rng(20261206),40)
     for c in level(th,t):a.plot(t,c,color=GREY,lw=1,alpha=.45)
-    a.set_ylabel('drug level');a.set_xlabel('hours after the dose',fontsize=12.5);a.set_xticks([0,4,8,12,16,20,24]);a.set_title('Prior $p$: $\\log(k_a,k_e,V)\\sim\\mathcal{N}(\\mu,\\,0.05I)$, $k_a>k_e$\nMeasured level $y\\sim\\mathcal{N}(c(t),\\,0.01c^2+0.1)$.  40 patients drawn from $p$:',fontsize=12)
+    a.set_ylabel('drug level');a.set_xlabel('hours after the dose',fontsize=12.5);a.set_xticks([0,4,8,12,16,20,24]);a.set_title('Prior $p$: $k_a$, $k_e$, $V$ each log-normal, independent, $k_a>k_e$\nMeasured level $y\\sim\\mathcal{N}(c(t),\\,0.01c^2+0.1)$.  40 patients drawn from $p$:',fontsize=12)
     for x in T:a.axvline(x,color=LG,lw=.8,zorder=0)
     [a.spines[k].set_visible(False) for k in ('top','right')]
     best=int(np.argmax(E));cols=[RED if i==best else LG for i in range(len(T))]
