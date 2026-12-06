@@ -28,7 +28,7 @@ def make(out):
     a.set_ylabel('% of runs it is picked',fontsize=14);a.set_ylim(0,24.5);a.set_yticks([0,5,10,15,20])
     a.set_xticks([0,7]);a.set_xticklabels(['steady score\n(splits the states\nin half)','noisy score\n(singles out\none state)'],fontsize=12);a.tick_params(axis='x',length=0)
     a.annotate('',xy=(5.7,-.07),xytext=(1.3,-.07),xycoords=('data','axes fraction'),arrowprops=dict(arrowstyle='->',color=GREY,lw=1.5))
-    a.set_title('8 experiments, all truly equal.\nWhich one has the top estimated score?',fontsize=13.5)
+    a.set_title('Prior $p$: $\\theta\\sim$ Uniform$\\{1,\\ldots,8\\}$. 8 experiments, all truly equal.\nWhich one has the top score (estimated EIG)?',fontsize=12.5)
     [a.spines[s].set_visible(False) for s in ('top','right')]
     f.savefig(os.path.join(out,'f_lucky.png'),dpi=200,bbox_inches='tight');plt.close();print('lucky winners %:',pct.round(1))
 def make_hist(out):

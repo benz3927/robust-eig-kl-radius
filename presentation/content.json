@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "227d3e9bcfc92a105d14c86e27707943da1fc3ccb2f77bd4d20f203c80d62286",
+  "template_sha256": "dec2f074a6d9828a65803e98a0d99697ded64c68b3d25936155d280e30585431",
   "texts": [
     {
       "slide": 1,
@@ -108,8 +108,8 @@
     {
       "slide": 5,
       "name": "Content Placeholder 3",
-      "source_text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as N grows: more samples mean less noise.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N).",
-      "text": "The highest estimated score may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as N grows: more samples mean less noise.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N)."
+      "source_text": "The highest score (estimated EIG) may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as N grows: more samples mean less noise.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N).",
+      "text": "The highest score (estimated EIG) may be a lucky overestimate.\nA small radius lowers variable scores and can help us choose better.\nUse a smaller radius as N grows: more samples mean less noise.\nλ̂ comes from the samples and lies between 0 and 1, so ε is at most 1/(2N)."
     },
     {
       "slide": 5,
