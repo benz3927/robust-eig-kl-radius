@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "fa4d14567341c1040c63377e31014d91d21d62953c584cd4673d41f5ce43288d",
+  "template_sha256": "5a03b6ba96659600ce0cf917912579b5814c2b794929f104c0bb33105db4832f",
   "texts": [
     {
       "slide": 1,
@@ -60,8 +60,8 @@
     {
       "slide": 3,
       "name": "Content Placeholder 3",
-      "source_text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch.",
-      "text": "EIG: expected learning about the unknown parameter θ.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p, measured by KL. The circle is a sketch."
+      "source_text": "EIG: the average of d(θ, ξ), what experiment ξ teaches us if θ is true.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p (KL). The circle is a sketch.",
+      "text": "EIG: the average of d(θ, ξ), what experiment ξ teaches us if θ is true.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p (KL). The circle is a sketch."
     },
     {
       "slide": 3,
@@ -132,8 +132,8 @@
     {
       "slide": 6,
       "name": "Content Placeholder 3",
-      "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nScores must be correct on average, and numerical error must go to zero.\nR is the score range, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero.",
-      "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded scores.\nScores must be correct on average, and numerical error must go to zero.\nR is the score range, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero."
+      "source_text": "Assume K fixed choices, exact outcome probabilities, and independent bounded per-sample values d.\nThese values must be correct on average, and numerical error (solver and rounding) must go to zero.\nR is the range of d, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero.",
+      "text": "Assume K fixed choices, exact outcome probabilities, and independent bounded per-sample values d.\nThese values must be correct on average, and numerical error (solver and rounding) must go to zero.\nR is the range of d, and δ is the chance that the bound fails.\nWith ε ≤ 1/(2N), regret (the information lost by our choice) tends to zero."
     },
     {
       "slide": 6,
@@ -156,8 +156,8 @@
     {
       "slide": 7,
       "name": "Content Placeholder 3",
-      "source_text": "72,000 problems like slide 5, but with true gaps drawn from a normal curve.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0.",
-      "text": "72,000 problems like slide 5, but with true gaps drawn from a normal curve.\nEvery rule used the same samples and reference likelihood budget.\n2.5% less information lost than ε = 0."
+      "source_text": "72,000 problems like slide 5, but with true gaps drawn from a normal curve.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost than ε = 0.",
+      "text": "72,000 problems like slide 5, but with true gaps drawn from a normal curve.\nEvery rule used the same samples and the same simulation budget.\n2.5% less information lost than ε = 0."
     },
     {
       "slide": 7,
@@ -204,8 +204,8 @@
     {
       "slide": 9,
       "name": "Content Placeholder 3",
-      "source_text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
-      "text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle score errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
+      "source_text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle estimate errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius",
+      "text": "Status: a partial answer, with proofs under stated assumptions and a small gain on one family. Not yet reviewed by an expert.\nStill open: a rule for new problems. On a simulated drug model, fixed radii beat our rule.\nNext: handle estimate errors that do not average out, and test on more application models.\nBlog: benz3927.github.io/robust-eig-kl-radius        Code: github.com/benz3927/robust-eig-kl-radius"
     },
     {
       "slide": 9,
