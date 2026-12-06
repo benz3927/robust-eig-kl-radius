@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "0a9e5e1a75ebef0398f6a4bf26ab3085d62101a70ae309c69c719a66e1167a55",
+  "template_sha256": "372b3e821edcb9e6af648ee934d637671cf60abd882d03193e0fcb66379deed3",
   "texts": [
     {
       "slide": 1,
@@ -60,8 +60,8 @@
     {
       "slide": 3,
       "name": "Content Placeholder 3",
-      "source_text": "EIG: the average of d(θ, ξ), what experiment ξ teaches us if θ is true.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p (KL). The circle is a sketch.",
-      "text": "EIG: the average of d(θ, ξ), what experiment ξ teaches us if θ is true.\np is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p (KL). The circle is a sketch."
+      "source_text": "p is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p (KL). The circle is a sketch.",
+      "text": "p is our prior over θ; q is another possible prior.\nRobust EIG: the lowest (approximate) EIG among priors near p.\nε limits how far q may be from p (KL). The circle is a sketch."
     },
     {
       "slide": 3,
@@ -84,8 +84,8 @@
     {
       "slide": 4,
       "name": "Content Placeholder 3",
-      "source_text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated EIG estimates are noisy.\nHard: a penalty can lower a lucky estimate or penalize a truly better experiment.\nGap: the paper leaves the choice of ε as future work.",
-      "text": "Goal: choose ε from simulations so that both lines hold. ξ̂ is the experiment we pick, and I(p, ξ) is its true information gain.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated EIG estimates are noisy.\nHard: a penalty can lower a lucky estimate or penalize a truly better experiment.\nGap: the paper leaves the choice of ε as future work."
+      "source_text": "Goal: choose ε from simulations so that both lines hold, using the true I(p, ξ) only to grade.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated EIG estimates are noisy.\nHard: a penalty can lower a lucky estimate or penalize a truly better experiment.\nGap: the paper leaves the choice of ε as future work.",
+      "text": "Goal: choose ε from simulations so that both lines hold, using the true I(p, ξ) only to grade.\nHard: ε is a tuning parameter, like the ridge penalty, but simulated EIG estimates are noisy.\nHard: a penalty can lower a lucky estimate or penalize a truly better experiment.\nGap: the paper leaves the choice of ε as future work."
     },
     {
       "slide": 4,
