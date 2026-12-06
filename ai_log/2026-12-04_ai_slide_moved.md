@@ -29,3 +29,11 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - build.mjs: Exp 20 table now fills slide 7 (was slide 8).
 - build.py capture: notes are now read through each slide's own relationship, not by notesSlide file number. This was why speaker_notes.json kept the old order.
 - speaker_notes.json recaptured in final order (10 = AI). Full rebuild not run (needs Codex runtime).
+
+## 2026-12-06 4:30 PM: slide 5 picture is now a real simulation
+- Ben asked for a real (simulated) picture instead of a sketch, so the audience can see why a lucky score matters.
+- presentation/figure_lucky_real.py: 8 equally good experiments from the Exp 20 class (experiments/local_class_18.py), N = 240, 20,000 runs, seed 20261206. Share of runs with the top estimated score: 6.9, 8.7, 8.7, 11.1, 11.0, 14.3, 19.8, 19.5 percent (fair share 12.5). Script reproduces the saved png exactly.
+- Garvey's slide 5 notes rewritten to describe this chart. figures.py now calls the script. New exploratory simulation, not part of the pre-specified Exp 20. Slides 3 and 8 pictures are still labelled illustrations.
+- pptx and pdf re-exported (LibreOffice render checked, not native PowerPoint).
+
+- 4:20 PM: per Ben, the sketch is kept below the simulated chart on slide 5 (chart on top). Notes point to both. Simulated score estimates are close to normal (skew at most 0.2, excess kurtosis under 0.1), but not exactly normal.

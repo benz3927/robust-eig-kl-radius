@@ -1,7 +1,7 @@
 """Generate the current Rutgers deck illustrations, formulas and result charts.
 Run: python presentation/figures.py
 Output: presentation/figures/. Exp20 and Exp23 charts read saved result JSON.
-Schematics are illustrations, not sampled experiment data.
+Slide 5 (f_lucky) is simulated (figure_lucky_real.py). Other schematics are illustrations, not sampled experiment data.
 """
 import os,json
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"figures");os.makedirs(OUT,exist_ok=True)
@@ -19,16 +19,8 @@ a.text(.09,.1,'our prior $p$',color=RED,fontsize=17);a.text(pts[0,0]+.08,pts[0,1
 a.annotate('',xy=(0.707,-0.707),xytext=(0,0),arrowprops=dict(arrowstyle='<->',color='k',lw=1.6));a.text(.2,-.5,r'radius $\varepsilon$',fontsize=17,ha='right')
 a.text(0,1.13,r'all priors with $\mathrm{KL}(q\,\|\,p)\leq\varepsilon$',ha='center',fontsize=15)
 a.set_xlim(-1.25,1.25);a.set_ylim(-1.15,1.3);f.savefig(os.path.join(OUT,'f_ball.png'),dpi=200,bbox_inches='tight');plt.close()
-# 2 lucky overestimate
-x=np.linspace(-1.2,3.2,600);g=lambda m,s:np.exp(-.5*((x-m)/s)**2)/(s*np.sqrt(2*np.pi))
-f,a=plt.subplots(figsize=(6.2,4.1))
-a.plot(x,g(1.0,.22),color=GREY,lw=2.5);a.fill_between(x,g(1.0,.22),color=LG,alpha=.6)
-a.plot(x,g(.8,.75),color=RED,lw=2.5);a.fill_between(x,g(.8,.75),where=x>1.35,color=RED,alpha=.3)
-a.axvline(1.0,color=GREY,ls=':',lw=1.5);a.axvline(.8,color=RED,ls=':',lw=1.5)
-a.text(1.3,1.72,'steady experiment\n(truly better)',color=GREY,fontsize=13,va='top');a.text(-1.15,.62,'noisy experiment\n(truly worse)',color=RED,fontsize=13)
-a.annotate('lucky high scores:\nthe noisy one wins',xy=(1.75,.2),xytext=(1.75,.95),color=RED,fontsize=12.5,ha='left',arrowprops=dict(arrowstyle='->',color=RED))
-a.set_title('Illustration, not experiment data',fontsize=11,color=GREY);a.set_xlabel('estimated score of an experiment');a.set_yticks([]);[a.spines[s].set_visible(False) for s in ('top','right','left')]
-f.savefig(os.path.join(OUT,'f_lucky.png'),dpi=200,bbox_inches='tight');plt.close()
+# 2 lucky winners: real simulation (Exp 20 class), see figure_lucky_real.py
+import figure_lucky_real;figure_lucky_real.make(OUT)
 # 3 A vs B
 f,a=plt.subplots(figsize=(5.6,4.2));rng=np.random.default_rng(5)
 ya=1.07+rng.normal(0,.28,14);a.scatter(np.full(14,0)+rng.uniform(-.12,.12,14),ya,c=RED,s=45,alpha=.75)
