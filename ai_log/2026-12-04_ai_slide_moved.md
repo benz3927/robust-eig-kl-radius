@@ -60,3 +60,4 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 6:00 PM: slide 5 bottom chart uncrowded (legend left, true-EIG label right of the line), gap above footer.
 - 6:15 PM: formulas made explicit. Slide 3 adds d(theta,xi) = KL(p(y|theta,xi) || p(y|xi)) = integral of p(y|theta,xi) log ratio dy (figures/m_d.png). Slide 4 adds "In practice: I-hat_N = mean of d-hat over N draws theta_i ~ p; xi-hat_N = argmax of I-hat_{N,eps}" (figures/m_est.png), so it is clear why estimates are noisy and where eps enters. Notes updated for both. Formula pngs made with matplotlib mathtext, not in build.mjs.
 - 6:20 PM: slide 1 notes open with a general idea of choosing an experiment; slide 2 notes explain the drug example in more depth (three numbers, prior typical values, 12 sampling times, bars = EIG per time, best 16 h, 2-4 h near the peak lowest per reference13).
+- 6:25 PM: slide 1 notes shortened to about 35 seconds (80 words).
