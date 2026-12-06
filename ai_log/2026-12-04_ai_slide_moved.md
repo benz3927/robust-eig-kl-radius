@@ -51,3 +51,5 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - New presentation/figure_pk_example.py -> figures/f_pk_example.png: top, 40 patients drawn from the Go-Isaac prior (drug level over 24 h); bottom, reference13 EIG of the 12 blood-draw times from results/22_pharmacokinetic_transfer/summary.json. Best time is 16 h (1.198 nats). Numerical reference, no rigorous error bound.
 - Slide 2 bullets shortened (21 pt), "Our goal" bullet dropped (slide 4 states the goals). Notes for slides 1-7 rewritten shorter with the same facts; slides 1-4 notes got Target and Sources lines back. Spoken words: Ben about 460, Garvey about 435.
 - Not done: build.mjs does not place f_pk_example.png on slide 2.
+
+- 5:30 PM: slide 5 sketch replaced by real data: figures/f_lucky_spread.png, histograms of the estimated EIG over the same 20,000 runs for the steadiest and the noisiest experiment (true EIG 0.12 for both; sd 0.0092 vs 0.0184; share of runs above 0.14: 1.4% vs 13.7%). Both slide 5 charts now come from the simulation. Charts enlarged. Garvey notes updated.
