@@ -18,27 +18,18 @@ def run(N=240,reps=20000,seed=20261206,chunk=2000):
         np.add.at(wins,s.argmax(1),1)
     return wins/reps
 def make(out):
-    from matplotlib.patches import Rectangle
-    plt.rcParams.update({'font.size':15,'font.family':'DejaVu Sans','hatch.color':'#888888'})
-    w=run();o=np.argsort(L.SIG,kind='stable');sd=L.SIG[o];pct=100*w[o]
-    cols=[RED if s>.25 else (GREY if s<.17 else LG) for s in sd]
-    f,(a,g)=plt.subplots(2,1,figsize=(5.2,4.3),gridspec_kw=dict(height_ratios=[3,.62],hspace=.08),sharex=True)
-    b=a.bar(range(8),pct,color=cols,width=.82)
-    a.axhline(12.5,color='k',ls=':',lw=1.5);a.text(-.45,13.3,'fair share 12.5%',ha='left',fontsize=13)
-    for r,v in zip(b,pct):a.text(r.get_x()+r.get_width()/2,v+.5,f'{v:.0f}',ha='center',fontsize=13)
-    a.set_ylabel('% of runs it wins',fontsize=14);a.set_ylim(0,25)
-    a.set_title('Simulated: 8 equally good ways to bin $\\theta$\n($\\theta$ uniform on 8 states, N = 240)',fontsize=12,color=GREY)
-    [a.spines[s].set_visible(False) for s in ('top','right')];a.tick_params(axis='x',length=0)
-    BIN=['#1f4e79','#e8a33d','#5aa469','#8e5ea2']
-    for i,k in enumerate(o):
-        for st in range(L.T):
-            row=L.P[k,st];c,r=st%4,st//4
-            x0=i-.4+c*.2;y0=1-(r+1)*.5
-            if row.max()==1:g.add_patch(Rectangle((x0,y0),.2,.5,fc=BIN[int(row.argmax())],ec='white',lw=1))
-            else:g.add_patch(Rectangle((x0,y0),.2,.5,fc='white',ec='#888888',lw=.6,hatch='////'))
-    g.set_xlim(-.6,7.6);g.set_ylim(0,1);g.set_yticks([]);[g.spines[s].set_visible(False) for s in ('top','right','left','bottom')]
-    g.set_xticks([0,7]);g.set_xticklabels(['steadiest','noisiest'],fontsize=13);g.tick_params(axis='x',length=0)
-    g.set_xlabel('8 states of $\\theta$ per experiment: same color = same answer, striped = random',fontsize=10.5,color=GREY)
+    plt.rcParams.update({'font.size':15,'font.family':'DejaVu Sans'})
+    w=run();o=np.argsort(L.SIG,kind='stable');pct=100*w[o]
+    from matplotlib.colors import LinearSegmentedColormap
+    cm=LinearSegmentedColormap.from_list('gr',['#8C969E',RED]);cols=[cm(i/7) for i in range(8)]
+    f,a=plt.subplots(figsize=(5.2,3.9));b=a.bar(range(8),pct,color=cols,width=.8)
+    a.axhline(12.5,color='k',ls=':',lw=1.5);a.text(-.45,13.4,'if picks were fair: 12.5%',ha='left',fontsize=13)
+    for r,v in zip(b,pct):a.text(r.get_x()+r.get_width()/2,v+.5,f'{v:.0f}%',ha='center',fontsize=12.5)
+    a.set_ylabel('% of runs it is picked',fontsize=14);a.set_ylim(0,24.5);a.set_yticks([0,5,10,15,20])
+    a.set_xticks([0,7]);a.set_xticklabels(['steady\n"1-4 or 5-8?"','noisy\n"is it 1?"'],fontsize=13);a.tick_params(axis='x',length=0)
+    a.annotate('',xy=(5.6,-.075),xytext=(1.4,-.075),xycoords=('data','axes fraction'),arrowprops=dict(arrowstyle='->',color=GREY,lw=1.5))
+    a.set_title('8 experiments, all truly equal.\nWhich one has the top estimated score?',fontsize=13.5)
+    [a.spines[s].set_visible(False) for s in ('top','right')]
     f.savefig(os.path.join(out,'f_lucky.png'),dpi=200,bbox_inches='tight');plt.close();print('lucky winners %:',pct.round(1))
 if __name__=='__main__':
     out=os.path.join(HERE,'figures');os.makedirs(out,exist_ok=True);make(out)
