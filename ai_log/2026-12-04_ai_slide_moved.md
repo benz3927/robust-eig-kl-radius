@@ -43,3 +43,5 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 4:35 PM: slide 5 chart now shows a small grid under each bar with how that experiment bins the 8 states (same color = same answer, striped = random answer). Garvey notes say the noise was added so all eight are equally good.
 
 - 4:40 PM: slide 5 chart simplified per Ben: grids removed, title "8 experiments, all truly equal. Which one has the top estimated score?", y axis "% of runs it is picked", ends labeled steady "1-4 or 5-8?" and noisy "is it 1?", gray-to-red bars. Garvey notes rewritten to match.
+
+- 4:45 PM: slide 5 chart labels made plain (steady score: splits the states in half; noisy score: singles out one state), values inside bars, more space.

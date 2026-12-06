@@ -22,12 +22,12 @@ def make(out):
     w=run();o=np.argsort(L.SIG,kind='stable');pct=100*w[o]
     from matplotlib.colors import LinearSegmentedColormap
     cm=LinearSegmentedColormap.from_list('gr',['#8C969E',RED]);cols=[cm(i/7) for i in range(8)]
-    f,a=plt.subplots(figsize=(5.2,3.9));b=a.bar(range(8),pct,color=cols,width=.8)
-    a.axhline(12.5,color='k',ls=':',lw=1.5);a.text(-.45,13.4,'if picks were fair: 12.5%',ha='left',fontsize=13)
-    for r,v in zip(b,pct):a.text(r.get_x()+r.get_width()/2,v+.5,f'{v:.0f}%',ha='center',fontsize=12.5)
+    f,a=plt.subplots(figsize=(5.8,4.0));b=a.bar(range(8),pct,color=cols,width=.8,zorder=2)
+    a.axhline(12.5,color='k',ls=':',lw=1.5,zorder=0);a.text(-.45,13.3,'fair share: 12.5%',ha='left',fontsize=13)
+    for r,v in zip(b,pct):a.text(r.get_x()+r.get_width()/2,v-.6,f'{v:.0f}',ha='center',va='top',fontsize=13,color='white',fontweight='bold',zorder=3)
     a.set_ylabel('% of runs it is picked',fontsize=14);a.set_ylim(0,24.5);a.set_yticks([0,5,10,15,20])
-    a.set_xticks([0,7]);a.set_xticklabels(['steady\n"1-4 or 5-8?"','noisy\n"is it 1?"'],fontsize=13);a.tick_params(axis='x',length=0)
-    a.annotate('',xy=(5.6,-.075),xytext=(1.4,-.075),xycoords=('data','axes fraction'),arrowprops=dict(arrowstyle='->',color=GREY,lw=1.5))
+    a.set_xticks([0,7]);a.set_xticklabels(['steady score\n(splits the states\nin half)','noisy score\n(singles out\none state)'],fontsize=12);a.tick_params(axis='x',length=0)
+    a.annotate('',xy=(5.7,-.07),xytext=(1.3,-.07),xycoords=('data','axes fraction'),arrowprops=dict(arrowstyle='->',color=GREY,lw=1.5))
     a.set_title('8 experiments, all truly equal.\nWhich one has the top estimated score?',fontsize=13.5)
     [a.spines[s].set_visible(False) for s in ('top','right')]
     f.savefig(os.path.join(out,'f_lucky.png'),dpi=200,bbox_inches='tight');plt.close();print('lucky winners %:',pct.round(1))
