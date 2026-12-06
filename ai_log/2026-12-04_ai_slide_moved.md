@@ -39,3 +39,5 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 4:20 PM: per Ben, the sketch is kept below the simulated chart on slide 5 (chart on top). Notes point to both. Simulated score estimates are close to normal (skew at most 0.2, excess kurtosis under 0.1), but not exactly normal.
 
 - 4:30 PM: slide 5 charts made larger and clearer (bigger fonts, x labels name the questions "1-4 or 5-8?" and "is it 1?", title states theta uniform on 8 states). Sketch redrawn larger as figures/f_lucky_sketch.png. Slide 7 bullet now says the 72,000 problems are like slide 5 but with true gaps drawn from a normal curve. Note for Codex: build.mjs does not yet place f_lucky_sketch.png on slide 5, so a full rebuild would drop it.
+
+- 4:35 PM: slide 5 chart now shows a small grid under each bar with how that experiment bins the 8 states (same color = same answer, striped = random answer). Garvey notes say the noise was added so all eight are equally good.
