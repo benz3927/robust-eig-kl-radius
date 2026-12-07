@@ -27,8 +27,8 @@ ya=1.07+rng.normal(0,.28,14);a.scatter(np.full(14,0)+rng.uniform(-.12,.12,14),ya
 a.hlines(ya.mean(),-.3,.3,color=RED,lw=3);a.hlines(ya.mean()-.3,-.3,.3,color=RED,lw=3,ls='--')
 a.annotate('',xy=(.42,ya.mean()-.3),xytext=(.42,ya.mean()),arrowprops=dict(arrowstyle='->',color=RED,lw=2));a.text(.47,ya.mean()-.2,'radius\npenalty',color=RED,fontsize=12.5)
 a.scatter(np.full(14,1.6)+rng.uniform(-.12,.12,14),np.full(14,.69),c=GREY,s=45,alpha=.75);a.hlines(.69,1.3,1.9,color=GREY,lw=3)
-a.text(1.6,.5,'no penalty:\nscore unchanged',color=GREY,fontsize=12.5,ha='center',va='top')
-a.set_title('Illustration, not experiment data',fontsize=11,color=GREY);a.set_xticks([0,1.6]);a.set_xticklabels(['Experiment A\nbetter on average,\nnoisy scores','Experiment B\nworse on average,\nsteady scores']);a.set_ylabel('information score');a.set_xlim(-.6,2.4);a.set_ylim(.2,1.75)
+a.text(1.6,.5,'no penalty:\nestimate unchanged',color=GREY,fontsize=12.5,ha='center',va='top')
+a.set_title('Illustration, not experiment data',fontsize=11,color=GREY);a.set_xticks([0,1.6]);a.set_xticklabels(['Experiment A\nbetter on average,\nvariable values','Experiment B\nworse on average,\nconstant values']);a.set_ylabel('sampled value $d$');a.set_xlim(-.6,2.4);a.set_ylim(.2,1.75)
 [a.spines[s].set_visible(False) for s in ('top','right')];f.savefig(os.path.join(OUT,'f_ab.png'),dpi=200,bbox_inches='tight');plt.close()
 # 4 Exp 20 regret relative to zero radius
 RESULT_PATH=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"results","20_fixed_class","confirmation.json")
@@ -50,7 +50,7 @@ formula(r'$\mathrm{Consistency:}\quad I(p,\hat\xi_N)\ \longrightarrow\ \max_{\xi
 formula(r'$\mathbb{E}I(p,\hat\xi_{\rm rule})>\mathbb{E}I(p,\hat\xi_c),\quad c\in\{0,.01,.05,.2\}$','m_ben.png',fs=24)
 formula(r'$\mathrm{EIG:}\quad I(p,\xi)=\mathbb{E}_{\theta\sim p}\,[\,d(\theta,\xi)\,]$','m_eig.png')
 formula(r'$\mathrm{Robust\ EIG:}\quad I_\varepsilon(p,\xi)=\min_{\mathrm{KL}(q\|p)\,\leq\,\varepsilon}\ \mathbb{E}_{\theta\sim q}\,[\,d(\theta,\xi)\,]$','m_reig.png')
-formula(r'$\mathrm{score}_A(\varepsilon)\ \leq\ \bar d_A\qquad\quad \mathrm{score}_B(\varepsilon)\ =\ \bar d_B$','m_ab.png')
+formula(r'$\hat I_\varepsilon(A)\ \leq\ \bar d_A\qquad\quad \hat I_\varepsilon(B)\ =\ \bar d_B$','m_ab.png')
 formula(r'$\varepsilon_N=\widehat\lambda^2/(2N),\quad0\leq\widehat\lambda\leq1$','m_rule.png')
 formula(r'$\mathrm{regret}\ \leq\ 2R\sqrt{\dfrac{\log(2K/\delta)}{2N}}\ +\ R\sqrt{\dfrac{\varepsilon_N}{2}}\ +\ \mathrm{numerical\ error}$','m_bound.png')
 
