@@ -1,7 +1,7 @@
 {
   "slides": 10,
   "template": "assets/layout.pptx",
-  "template_sha256": "b636b19bff3d66f6430c8c7333522eb354771f2c87e61bfec281c5e25e8a00b2",
+  "template_sha256": "232f6e7f7b6bf096521adec9d0b5092d0fe30ae8480df9695170f82cb08d8ec9",
   "texts": [
     {
       "slide": 1,
@@ -180,8 +180,8 @@
     {
       "slide": 8,
       "name": "Content Placeholder 3",
-      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled values.\nB is worse, with constant sampled values.\nHere a radius can never help the choice.",
-      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: an example with two experiments.\nA is better, with variable sampled values.\nB is worse, with constant sampled values.\nHere a radius can never help the choice."
+      "source_text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: two questions about θ in 1 to 8.\nA: “6, 7, 8, or 1–5?” Better, but varies.\nB: “1–4, or 5–8?” Worse, but constant.\nHere a radius can never help the choice.",
+      "text": "Obstacle 1: our first rule, based on the paper’s suggestion, failed our planned test (z = 0.91, needed 1.645).\nObstacle 2: two questions about θ in 1 to 8.\nA: “6, 7, 8, or 1–5?” Better, but varies.\nB: “1–4, or 5–8?” Worse, but constant.\nHere a radius can never help the choice."
     },
     {
       "slide": 8,

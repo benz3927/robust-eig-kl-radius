@@ -18,7 +18,7 @@ a.scatter(pts[:,0],pts[:,1],s=45,c=GREY,zorder=3);a.scatter([0],[0],s=170,c=RED,
 a.text(.09,.1,'our prior $p$',color=RED,fontsize=17);a.text(pts[0,0]+.08,pts[0,1]-.03,'another prior $q$',color=GREY,fontsize=13)
 a.annotate('',xy=(0.707,-0.707),xytext=(0,0),arrowprops=dict(arrowstyle='<->',color='k',lw=1.6));a.text(.2,-.5,r'radius $\varepsilon$',fontsize=17,ha='right')
 a.text(0,1.13,r'all priors with $\mathrm{KL}(q\,\|\,p)\leq\varepsilon$',ha='center',fontsize=15)
-a.set_xlim(-1.25,1.25);a.set_ylim(-1.15,1.3);f.savefig(os.path.join(OUT,'f_ball.png'),dpi=200,bbox_inches='tight');plt.close()
+a.set_xlim(-1.25,1.25);a.set_ylim(-1.15,1.3);f.savefig(os.path.join(OUT,'f_ball.png'),dpi=400,bbox_inches='tight');plt.close()
 # 2 lucky winners: real simulation (Exp 20 class), see figure_lucky_real.py
 import figure_lucky_real;figure_lucky_real.make(OUT)
 # 3 A vs B
@@ -45,9 +45,9 @@ a.set_ylabel('selection regret\n(zero radius = 100)');a.set_ylim(0,245);[a.spine
 a.set_title('Lower is better',fontsize=13,color=GREY);f.savefig(os.path.join(OUT,'f_exp20.png'),dpi=200,bbox_inches='tight');plt.close();print([round(v,1) for v in vals])
 # formulas
 def formula(tex,name,fs=26,w=9):
-    f=plt.figure(figsize=(w,.9));f.text(.02,.5,tex,ha='left',va='center',fontsize=fs);f.savefig(os.path.join(OUT,name),dpi=200,bbox_inches='tight',pad_inches=.06);plt.close()
+    f=plt.figure(figsize=(w,.9));f.text(.02,.5,tex,ha='left',va='center',fontsize=fs);f.savefig(os.path.join(OUT,name),dpi=500,bbox_inches='tight',pad_inches=.06);plt.close()
 formula(r'$\mathrm{Consistency:}\quad I(p,\hat\xi_N)\ \longrightarrow\ \max_{\xi}\,I(p,\xi)$','m_cons.png')
-formula(r'$\mathbb{E}I(p,\hat\xi_{\rm rule})>\mathbb{E}I(p,\hat\xi_c),\quad c\in\{0,.01,.05,.2\}$','m_ben.png',fs=24)
+formula(r'$\mathbb{E}\,[I(p,\hat\xi_{\rm rule})]>\mathbb{E}\,[I(p,\hat\xi_c)],\quad c\in\{0,\ 0.01,\ 0.05,\ 0.2\}$','m_ben.png',fs=24)
 formula(r'$\mathrm{EIG:}\quad I(p,\xi)=\mathbb{E}_{\theta\sim p}\,[\,d(\theta,\xi)\,]$','m_eig.png')
 formula(r'$\mathrm{Robust\ EIG:}\quad I_\varepsilon(p,\xi)=\min_{\mathrm{KL}(q\|p)\,\leq\,\varepsilon}\ \mathbb{E}_{\theta\sim q}\,[\,d(\theta,\xi)\,]$','m_reig.png')
 formula(r'$\hat I_\varepsilon(A)\ \leq\ \bar d_A\qquad\quad \hat I_\varepsilon(B)\ =\ \bar d_B$','m_ab.png')

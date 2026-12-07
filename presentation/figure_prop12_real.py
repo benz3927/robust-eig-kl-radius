@@ -20,6 +20,6 @@ def make(out,N=10):
     a.set_xticks(range(4));a.set_xticklabels(labs);a.set_xlabel(r'radius $\varepsilon$');a.set_ylabel('% of runs that pick A');a.set_ylim(0,100)
     a.set_title('Prior $p$: $\\theta\\sim$ Uniform$\\{1,\\ldots,8\\}$. Two experiments, exact outcome probabilities.\nA is truly better (EIG 1.07 vs 0.69). How often do we pick A?\nSimulated: N = %d samples, 20,000 runs'%N,fontsize=11.5)
     [a.spines[k].set_visible(False) for k in ('top','right')]
-    f.savefig(os.path.join(out,'f_ab_real.png'),dpi=200,bbox_inches='tight');plt.close();print({k:round(100*x,1) for k,x in r.items()})
+    f.savefig(os.path.join(out,'f_ab_real.png'),dpi=400,bbox_inches='tight');plt.close();print({k:round(100*x,1) for k,x in r.items()})
 if __name__=='__main__':
     out=os.path.join(HERE,'figures');os.makedirs(out,exist_ok=True);make(out)

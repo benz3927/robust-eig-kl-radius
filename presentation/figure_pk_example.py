@@ -27,7 +27,7 @@ def make(out,summary):
     b.set_xlabel('when we take the blood sample (hours)',fontsize=12.5);b.set_xticks(X);b.set_xticklabels([f'{x:g}' for x in T],fontsize=11)
     b.set_title('True EIG of each sampling time (average over all possible patients)',fontsize=12,color='k')
     [b.spines[k].set_visible(False) for k in ('top','right')]
-    f.savefig(os.path.join(out,'f_pk_example.png'),dpi=200,bbox_inches='tight');plt.close()
+    f.savefig(os.path.join(out,'f_pk_example.png'),dpi=400,bbox_inches='tight');plt.close()
     print('best time',T[best],'EIG',E.round(3))
 if __name__=='__main__':
     out=os.path.join(HERE,'figures');os.makedirs(out,exist_ok=True)

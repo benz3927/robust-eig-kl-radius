@@ -30,7 +30,7 @@ def make(out):
     a.annotate('',xy=(5.7,-.07),xytext=(1.3,-.07),xycoords=('data','axes fraction'),arrowprops=dict(arrowstyle='->',color=GREY,lw=1.5))
     a.set_title('Prior $p$: $\\theta\\sim$ Uniform$\\{1,\\ldots,8\\}$. 8 experiments, all truly equal.\nWhich one has the top score (estimated EIG)?',fontsize=12.5)
     [a.spines[s].set_visible(False) for s in ('top','right')]
-    f.savefig(os.path.join(out,'f_lucky.png'),dpi=200,bbox_inches='tight');plt.close();print('lucky winners %:',pct.round(1))
+    f.savefig(os.path.join(out,'f_lucky.png'),dpi=400,bbox_inches='tight');plt.close();print('lucky winners %:',pct.round(1))
 def make_hist(out):
     """Real spread of the estimated score for the steadiest and the noisiest experiment (same runs as make)."""
     plt.rcParams.update({'font.size':14,'font.family':'DejaVu Sans'})
@@ -42,7 +42,7 @@ def make_hist(out):
     a.set_xlabel('estimated EIG in one run (nats)');a.set_yticks([]);a.legend(frameon=False,fontsize=11.5,loc='upper left',bbox_to_anchor=(-.03,1.02))
     a.set_title('Simulated: 20,000 runs, N = 240',fontsize=12,color=GREY)
     [a.spines[k].set_visible(False) for k in ('top','right','left')]
-    f.savefig(os.path.join(out,'f_lucky_spread.png'),dpi=200,bbox_inches='tight');plt.close()
+    f.savefig(os.path.join(out,'f_lucky_spread.png'),dpi=400,bbox_inches='tight');plt.close()
     print('sd steady %.4f noisy %.4f; share above 0.14: steady %.3f noisy %.3f'%(e[:,k0].std(),e[:,k1].std(),(e[:,k0]>.14).mean(),(e[:,k1]>.14).mean()))
 if __name__=='__main__':
     out=os.path.join(HERE,'figures');os.makedirs(out,exist_ok=True);make(out);make_hist(out)
