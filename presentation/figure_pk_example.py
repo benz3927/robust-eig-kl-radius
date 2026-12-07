@@ -25,7 +25,7 @@ def make(out,summary):
     X=np.arange(len(T));b.bar(X,E,width=.75,color=cols);b.set_ylim(0,1.4);b.set_ylabel('EIG (nats)')
     b.text(X[best],E[best]+.03,f'best: {T[best]:g} h',ha='center',va='bottom',color=RED,fontsize=13)
     b.set_xlabel('when we take the blood sample (hours)',fontsize=12.5);b.set_xticks(X);b.set_xticklabels([f'{x:g}' for x in T],fontsize=11)
-    b.set_title('How much each sampling time teaches us (numerical reference)',fontsize=12.5,color=GREY)
+    b.set_title('True EIG of each sampling time (average over all possible patients)',fontsize=12,color='k')
     [b.spines[k].set_visible(False) for k in ('top','right')]
     f.savefig(os.path.join(out,'f_pk_example.png'),dpi=200,bbox_inches='tight');plt.close()
     print('best time',T[best],'EIG',E.round(3))
