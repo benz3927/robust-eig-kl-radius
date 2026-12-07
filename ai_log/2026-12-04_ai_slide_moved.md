@@ -66,3 +66,5 @@ Ben and his dad (Max) wanted AI last, so it reads as a clear account of how we w
 - 6:45 PM: blog title now matches the talk: "Choosing the KL Radius" / "Robust expected information gain: when does the radius help?" (index.html and full.html).
 - 6:55 PM: slide 2 and blog figure title now say "k_a, k_e, V each log-normal, independent, k_a > k_e" instead of the vector form.
 - 7:00 PM: full check with Fable. Numbers on slides 2, 5, 7, 8, 9 re-verified against saved results. Fixed: slide 5 notes described lambda-hat wrongly (it grows with estimate noise relative to the real gaps; zero when all equally noisy); slide 8 picture and formula no longer say "score" (I-hat_eps(A) <= d-bar_A); slide 5 bullet wording; slide 2 notes peak time and reference13 explained.
+- 7:10 PM: slide 2 and blog figure now name the variables: k_a = absorption rate, k_e = elimination rate, V = volume.
+- 7:15 PM: per Ben, slide 2 and blog figure title simplified: "Each line is one patient drawn from our prior p (40 shown). Measured level: y ~ N(c(t), 0.01c(t)^2+0.1), with c(t) the patient curve". k_a, k_e, V stay in the notes and blog caption only.
