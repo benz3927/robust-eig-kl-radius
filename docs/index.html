@@ -115,7 +115,7 @@ from Nov 29 onward have been read through by our team, but no expert has reviewe
 $\varepsilon$ controls how much those beliefs may differ. Choosing that radius is the open question.</p>
 <p>We studied a rule that chooses $\varepsilon$ from simulations and makes it shrink as the sample count grows.
 Under stated assumptions, we prove that the information lost by its choice tends to zero. In a planned test on one
-constructed family of problems (a parameter with 8 equally likely values, and 8 candidate experiments with 4 possible outcomes each, whose true EIGs are nearly tied), it reduced average information loss by about 2.5% compared with zero radius and
+constructed family of problems (a parameter with 8 equally likely values, and 8 candidate experiments with 4 possible outcomes each, whose true EIGs are nearly tied), it reduced the average information lost by its choice (the selection regret, not the total EIG) by about 2.5% compared with zero radius and
 also beat three fixed radii. Results on new models were mixed: in a simulated drug model the rule helped more,
 but fixed radii did better. This is a restricted solution candidate. We have not established a reliable way to
 choose the radius on a new problem, and expert review of the proofs is still pending.</p>
@@ -129,7 +129,7 @@ expect to learn about the drug. We estimate those scores by simulation. The high
 A small radius lowers some variable scores and can improve the choice. It can also penalize a genuinely better
 choice. Our project asks when this adjustment helps, and how to choose its size.</p>
 <figure><img src="figures/pres_pk_example.png" style="max-width:560px;margin:0 auto 10px" alt="Top: drug level over 24 hours for 40 patients drawn from the prior. Bottom: EIG of each of 12 blood-sampling times; 16 hours is best."><figcaption>The drug model from Go and Isaac [1, Appendix A.4]. Top: 40 patients drawn from the prior $p$, with $\log(k_a,k_e,V)\sim\mathcal N(\mu,0.05I)$ and $k_a&gt;k_e$; the measured level is $y\sim\mathcal N(c(t),0.01c^2+0.1)$. Bottom: EIG of each sampling time from the numerical reference of Exp 22 (no rigorous error bound). The best time is 16 hours.</figcaption></figure>
-<p>For a quick read, follow Sections 1, 3.1, 4.1 and 4.5, then the conclusion. Section 2 and the proof give the technical details.</p>
+<p>For a quick read, follow Sections 1 and 3.1, the experiment table at the start of Section 4, Sections 4.1 and 4.5, and then the conclusion. Section 2 and the proof give the technical details.</p>
 </div>
 <div class="finding" id="assigned-target"><span class="label">Short answer to Q01</span>
 <div class="table-scroll"><table><thead><tr><th>Q01 asks for</th><th>What we have</th><th>Main limit</th></tr></thead><tbody>
@@ -137,6 +137,7 @@ choice. Our project asks when this adjustment helps, and how to choose its size.
 <tr><td>(ii) Benefit over zero and fixed radii at equal cost, on some class and budget range</td><td>Exp 20: a small average gain over zero radius and over fixed radii 0.01, 0.05, 0.2, on one constructed family at two budgets: 8 equally likely parameter values, 8 nearly tied experiments with 4 outcomes each (Section 4.5)</td><td>About 2.5% less information lost than zero radius on average. Small toy class. Cost uses a stated likelihood-evaluation protocol, with stored tables in the actual code. Individual settings can lose</td></tr>
 <tr><td>Can a rule give a strict gain on every class?</td><td>No. Proposition 12 gives a class where every radius rule is at most as good as zero radius</td><td>A benefit result must name its class</td></tr>
 <tr><td>Does it carry over to other models?</td><td>Mixed. On a published pharmacokinetic model the rule cuts regret by about 25&ndash;27% against zero radius (Exp 22), but fixed radii do better. On random model families it often loses</td><td>Exploratory runs only</td></tr>
+<tr><td>Is this a general method?</td><td>No. It is a restricted result on one stated family, with mixed results on new models</td><td>See Sections 4.6 and 5</td></tr>
 </tbody></table></div>
 <p>We present this as a <strong>restricted solution candidate</strong> for Q01, not as a general method for choosing the
 radius.</p></div>
@@ -219,9 +220,9 @@ convex set can have many local minima. Go and Isaac <a class="cite" href="#ref-g
 
 $$ d(\theta) \;=\; \mathrm{KL}\big(p(y\mid\theta,\xi)\,\big\|\,p(y\mid\xi)\big) \;\ge 0 , $$
 
-<p>A standard optimization result, convex duality <a class="cite" href="#ref-shapiro2017">[4]</a>, reduces the calculation to a search over one number, $\lambda$ (their eq. 18). This $\lambda$ is an optimization variable, distinct from the tuning factor used in our later radius rule:</p>
+<p>A standard optimization result, convex duality <a class="cite" href="#ref-shapiro2017">[4]</a>, reduces the calculation to a search over one number, $\beta$ (their eq. 18, where it is written $\lambda$). We rename it because we use $\lambda$ for the tuning factor in our radius rule (Section 4.4):</p>
 
-$$ I_\varepsilon(p,\xi) \;=\; -\inf_{\lambda\ge 0}\Big\{\lambda\varepsilon + \lambda\log \mathbb{E}_{p(\theta)}\big[e^{-d(\theta)/\lambda}\big]\Big\}. $$
+$$ I_\varepsilon(p,\xi) \;=\; -\inf_{\beta\ge 0}\Big\{\beta\varepsilon + \beta\log \mathbb{E}_{p(\theta)}\big[e^{-d(\theta)/\beta}\big]\Big\}. $$
 
 <p>Three facts matter for us:</p>
 <ul>
@@ -241,9 +242,9 @@ $$ I_\varepsilon(p,\xi) \;=\; -\inf_{\lambda\ge 0}\Big\{\lambda\varepsilon + \la
   <li><strong>Models with a reference answer.</strong> We started with three small models where EIG is exact: a linear-Gaussian model ($\theta\sim N(0,1)$, $y\mid\theta\sim N(x\theta,1)$), the paper's two-test example with a binary $\theta$, and a pair of sensors, one sharp and one broad. For the design-selection tests we used families of discrete channels: first with two candidate experiments, then the 8-experiment family of Section 4.5. Last, we used the paper's drug model, where a numerical reference replaces the exact answer.</li>
   <li><strong>Estimators.</strong> Nested Monte Carlo (NMC) <a class="cite" href="#ref-ryan2003">[5]</a> estimates each outcome probability with $M$ inner samples and is too high on average. The contrastive estimator (as in ACE and PCE <a class="cite" href="#ref-foster2020">[3]</a>) is too low on average. In the main test the outcome probabilities are computed exactly (&ldquo;exact evidence&rdquo;), so the only error comes from the $N$ outer samples. REIG is always computed from the same samples with Algorithm 1 of the paper <a class="cite" href="#ref-go2022">[1]</a>.</li>
   <li><strong>Radius rules compared.</strong> Zero radius, which is plain EIG. Fixed radii 0.01, 0.05 and 0.2, set in advance. The discrepancy rule from the paper's suggestion, which sets the radius from the gap between the two estimators (Section 4.1). Our shrinking radius $\varepsilon_N=\hat\lambda^2/(2N)$ (Section 4.4).</li>
-  <li><strong>How we judge a rule.</strong> Every rule gets the same simulated samples and the same budget of likelihood evaluations. Each rule chooses an experiment without seeing any exact EIG. Afterwards we grade the choice by its true EIG under the prior $p$; the loss against the best experiment is the selection regret. For the tests we call confirmatory, we wrote the claim, seeds, comparators and pass criterion before the run. In Exp 15 and Exp 20 the criterion was a positive mean gain against every comparator, each with one-sided $z&gt;1.645$.</li>
+  <li><strong>How we judge a rule.</strong> Every rule gets the same simulated samples and the same budget of likelihood evaluations. Each rule chooses an experiment without seeing any exact EIG. Afterwards we grade the choice by its true EIG under the prior $p$; the loss against the best experiment is the selection regret. For the tests we call confirmatory, we wrote the claim, seeds, comparators and pass criterion before the run. In Exp 15 and Exp 20 the criterion was a positive mean gain against every comparator, each with one-sided $z&gt;1.645$. All uncertainty intervals in this article are sampling intervals. They do not include the error of a numerical reference, which we state where it is known.</li>
 </ul>
-<p>The two things Q01 asks for come from different tools. Consistency comes from a proof (Proposition 13, built on Hoeffding's and Pinsker's inequalities). Benefit comes from replicated simulation (Exp 20). AI was part of every step, and the next subsection describes how we used it and how we checked it. Details of the early models and estimators are in the <a href="#a3">appendix (A3)</a>.</p>
+<p>The two things Q01 asks for come from different tools. Consistency comes from a proof (Proposition 13, built on Hoeffding's inequality, a union bound and Pinsker's inequality). Benefit comes from replicated simulation (Exp 20). AI was part of every step, and the next subsection describes how we used it and how we checked it. Details of the early models and estimators are in the <a href="#a3">appendix (A3)</a>.</p>
 <h3 id="ai-process"><span class="num">3.2</span>AI-assisted research process</h3>
 
 <p>We used AI throughout, and we treated every AI output as a claim to check, not a result. Our loop was:</p>
@@ -312,24 +313,24 @@ made that possible. A person still has to review the new proofs.</p>
 
 <h2 id="s5"><span class="num">4</span>Results</h2>
 <p>The results follow the order in which we found them. A first rule failed its test (4.1). We then showed that no rule can help on every problem (4.2), and worked out why a small radius can still help on some (4.3). That led to the rule we tested (4.4), its main test (4.5), and a check on new models (4.6). The table below lists every experiment, its setting and its outcome.</p>
-<p id="all-experiments"><strong>All experiments at a glance.</strong> Numbers 0 to 23 follow the order of the work. Exp 14, 15, 18, 19 and 20 had a plan and a pass criterion written before the run; the others were checks or exploration.</p>
-<div class="table-scroll"><table><tr><th>Exp</th><th>Question</th><th>Setting</th><th>Outcome</th></tr>
-<tr><td>0&ndash;2</td><td>Check our code</td><td>Linear-Gaussian model with a closed-form answer</td><td>Passed. Sampled REIG matches the exact formula. Estimate noise and $\varepsilon$ interact</td></tr>
-<tr><td>3</td><td>Does REIG see every risk?</td><td>Two medical tests, $\theta$ with two values</td><td>Finding: REIG can miss sensitivity that the true worst case shows</td></tr>
-<tr><td>4, 6</td><td>First data-based radius (from the paper's suggestion)</td><td>Linear-Gaussian model and a two-sensor model, small inner budgets</td><td>Better EIG estimates (error 0.061 against 0.246 nats for NMC). Design choice not reliably better</td></tr>
-<tr><td>5</td><td>Does the radius change the choice?</td><td>Sharp sensor against broad sensor</td><td>Finding: REIG switches sensor between $\varepsilon=0.15$ and $0.2$, checked by bracketing the true worst case</td></tr>
-<tr><td>7&ndash;11</td><td>Supporting theory checks</td><td>Linear-Gaussian model; Gaussian prior fitted from 5 to 100 real observations</td><td>Coverage near the 95% target (94.0&ndash;96.7%). Side results, not the Q01 answer</td></tr>
-<tr><td>12</td><td>First equal-cost test of the first rule</td><td>2 experiments, 3 neighbouring models, $(N,M)=(60,5)$, 20,000 runs</td><td>Tie. No gain over zero radius shown</td></tr>
-<tr><td>13</td><td>Why did it tie?</td><td>5 neighbouring models, 20,000 runs each</td><td>Our prediction failed. Lesson: the spread of the noisy scores is what matters</td></tr>
-<tr><td>14</td><td>Planned test over budgets</td><td>2 experiments, 3 models, 3 budgets</td><td>Partial. Beat zero, 0.05 and 0.2, but not fixed 0.01</td></tr>
-<tr><td>15</td><td>Planned test, plan pushed before the run</td><td>Same setup as Exp 14, new seeds</td><td><strong>Not confirmed</strong> ($z=0.91$ against fixed 0.01; needed 1.645)</td></tr>
-<tr><td>16&ndash;17</td><td>When can a radius help?</td><td>Gaussian model of the scores, 2, 3 and 10 experiments, exact numerical integration</td><td>Supports Propositions 9 and 10: no gain with 2 experiments, a small gain with 3 or more. Exploratory</td></tr>
-<tr><td>18</td><td>Planned test of a shrinking radius</td><td>8 nearly tied experiments, $N=240$ and $480$, constant tuned by pilots</td><td>Passed. The family changed with the budget</td></tr>
-<tr><td>19</td><td>Planned test of the plug-in rule</td><td>Same kind of family, four cells</td><td>Passed (gain over zero $+0.000139$ nats, $z=5.5$). The family changed with the budget</td></tr>
-<tr><td>20</td><td><strong>Main test</strong></td><td>One fixed family (Section 4.5), $N=240$ and $480$, 72,000 problems</td><td><strong>Passed</strong> against zero and three fixed radii ($z=6.5$ to $128.7$). About 2.5% less information lost than zero radius</td></tr>
-<tr><td>21</td><td>New models</td><td>Random categorical and periodic models, $N=120$ and $480$</td><td>Often lost to zero radius. Exploratory</td></tr>
-<tr><td>22</td><td>Drug model</td><td>12 sampling times, $(N,M)=(80,32)$ and $(160,128)$, 300 runs each</td><td>Beat zero radius (regret down 26.9% and 25.1%), but fixed 0.05 did better. Exploratory</td></tr>
-<tr><td>23</td><td>First rule on the drug model</td><td>Same model, new seeds</td><td>Lost to the shrinking radius and to all three fixed radii. Exploratory</td></tr>
+<p id="all-experiments"><strong>All experiments at a glance.</strong> Numbers 0 to 23 follow the order of the work. Exp 14, 15, 18, 19 and 20 had a plan and a pass criterion written before the run; the others were checks or exploration. &ldquo;Passed&rdquo;, &ldquo;Partial&rdquo; and &ldquo;Not confirmed&rdquo; refer to those planned criteria.</p>
+<div class="table-scroll"><table><tr><th>Exp</th><th>Status</th><th>Question</th><th>Setting</th><th>Outcome</th></tr>
+<tr><td>0&ndash;2</td><td>Check passed</td><td>Check our code</td><td>Linear-Gaussian model with a closed-form answer</td><td>Passed. Sampled REIG matches the exact formula. Estimate noise and $\varepsilon$ interact</td></tr>
+<tr><td>3</td><td>Finding</td><td>Does REIG see every risk?</td><td>Two medical tests, $\theta$ with two values</td><td>Finding: REIG can miss sensitivity that the true worst case shows</td></tr>
+<tr><td>4, 6</td><td>Exploratory</td><td>First data-based radius (from the paper's suggestion)</td><td>Linear-Gaussian model and a two-sensor model, small inner budgets</td><td>Better EIG estimates (error 0.061 against 0.246 nats for NMC). Design choice not reliably better</td></tr>
+<tr><td>5</td><td>Finding</td><td>Does the radius change the choice?</td><td>Sharp sensor against broad sensor</td><td>Finding: REIG switches sensor between $\varepsilon=0.15$ and $0.2$, checked by bracketing the true worst case</td></tr>
+<tr><td>7&ndash;11</td><td>Side result</td><td>Supporting theory checks</td><td>Linear-Gaussian model; Gaussian prior fitted from 5 to 100 real observations</td><td>Coverage near the 95% target (94.0&ndash;96.7%). Side results, not the Q01 answer</td></tr>
+<tr><td>12</td><td>Tie</td><td>First equal-cost test of the first rule</td><td>2 experiments, 3 neighbouring models, $(N,M)=(60,5)$, 20,000 runs</td><td>Tie. No gain over zero radius shown</td></tr>
+<tr><td>13</td><td>Exploratory</td><td>Why did it tie?</td><td>5 neighbouring models, 20,000 runs each</td><td>Our prediction failed. Lesson: the spread of the noisy scores is what matters</td></tr>
+<tr><td>14</td><td>Partial</td><td>Planned test over budgets</td><td>2 experiments, 3 models, 3 budgets</td><td>Partial. Beat zero, 0.05 and 0.2, but not fixed 0.01</td></tr>
+<tr><td>15</td><td><strong>Not confirmed</strong></td><td>Planned test, plan pushed before the run</td><td>Same setup as Exp 14, new seeds</td><td><strong>Not confirmed</strong> ($z=0.91$ against fixed 0.01; needed 1.645)</td></tr>
+<tr><td>16&ndash;17</td><td>Exploratory</td><td>When can a radius help?</td><td>Gaussian model of the scores, 2, 3 and 10 experiments, exact numerical integration</td><td>Supports Propositions 9 and 10: no gain with 2 experiments, a small gain with 3 or more. Exploratory</td></tr>
+<tr><td>18</td><td>Passed</td><td>Planned test of a shrinking radius</td><td>8 nearly tied experiments, $N=240$ and $480$, constant tuned by pilots</td><td>Passed. The family changed with the budget</td></tr>
+<tr><td>19</td><td>Passed</td><td>Planned test of the plug-in rule</td><td>Same kind of family, four cells</td><td>Passed (gain over zero $+0.000139$ nats, $z=5.5$). The family changed with the budget</td></tr>
+<tr><td>20</td><td><strong>Passed</strong></td><td><strong>Main test</strong></td><td>One fixed family (Section 4.5), $N=240$ and $480$, 72,000 problems</td><td><strong>Passed</strong> against zero and three fixed radii ($z=6.5$ to $128.7$). About 2.5% less information lost than zero radius</td></tr>
+<tr><td>21</td><td>Exploratory</td><td>New models</td><td>Random categorical and periodic models, $N=120$ and $480$</td><td>Often lost to zero radius. Exploratory</td></tr>
+<tr><td>22</td><td>Exploratory</td><td>Drug model</td><td>12 sampling times, $(N,M)=(80,32)$ and $(160,128)$, 300 runs each</td><td>Beat zero radius (regret down 26.9% and 25.1%), but fixed 0.05 did better. Exploratory</td></tr>
+<tr><td>23</td><td>Exploratory</td><td>First rule on the drug model</td><td>Same model, new seeds</td><td>Lost to the shrinking radius and to all three fixed radii. Exploratory</td></tr>
 </table></div>
 <p>The sections below explain the rows that matter most: Exp 15 (4.1), Exp 20 (4.5) and Exp 21 to 23 (4.6).</p>
 
@@ -377,7 +378,7 @@ This selection effect is called the <em>optimizer’s curse</em> (Smith and Wink
 which can help if the apparent winner is lucky. It can hurt if the genuinely better experiment has the more variable scores.</p>
 <figure><img src="figures/pres_lucky_picks.png" style="max-width:560px;margin:0 auto 10px" alt="Eight equally good experiments; the noisiest are picked about 20 percent of the time, the steadiest 7 percent, against a fair share of 12.5 percent."><img src="figures/pres_lucky_spread.png" style="max-width:560px;margin:0 auto 10px" alt="Estimated EIG over 20,000 runs for the steadiest and noisiest experiment; same true EIG, but the noisy one spreads about twice as wide."><figcaption>The optimizer's curse in our own simulation (exploratory, made for the talk). Eight experiments from the Exp 20 class, all with the same true EIG, $\theta$ uniform on 8 states, $N=240$, 20,000 runs, seed 20261206. Top: how often each is picked by the largest estimate; noisy experiments win far more than their fair 12.5%. Bottom: the estimates of the noisiest experiment spread about twice as wide (sd 0.0184 vs 0.0092). Script: <code>presentation/figure_lucky_real.py</code>.</figcaption></figure>
 <p>To study this mechanism, Proposition 9 uses a simplified model: true design qualities are independent draws from the same
-Gaussian distribution, independent of the designs’ fixed, unequal score variability. In that model:</p>
+Gaussian distribution, independent of the designs’ fixed, unequal score variability. This idealization separates the effect of selection noise from real differences in quality. In that model:</p>
 <ul>
 <li>With two designs the leading-order change in average performance is zero. Sections A5.7 to A5.9 of the <a href="#a-s5-7">appendix</a> used two designs.</li>
 <li>With three or more designs, some positive radius is strictly better than zero radius (Proposition 9 in the note).</li>
@@ -395,7 +396,7 @@ an advantage over that schedule in these tests. A fixed radius does not shrink, 
 <p><strong>The plug-in formula.</strong> Let $\hat I_k$ be the mean and $s_k$ the sample standard deviation of the $N$ score terms of experiment $k$. Then
 $$\hat\lambda=\min\Big\{1,\; c_K\,\frac{\hat r}{\sqrt{\hat\tau^2 N}}\Big\},\qquad \hat r=\frac{\sum_{k&lt;l}(s_k-s_l)^2\,(s_k+s_l)}{\sum_{k&lt;l}(s_k-s_l)^2},\qquad \hat\tau^2=\max\Big\{\mathrm{Var}_k\big(\hat I_k\big)-\frac{\overline{s^2}}{N},\;10^{-12}\Big\}.$$
 Here $\hat\tau^2$ estimates how much the true EIGs differ between experiments, $\hat r$ measures how unequal their noise levels are, and $c_K$ is a constant that depends only on the number of experiments $K$ (it is computed from the standard normal distribution). If all $s_k$ are equal, we set $\hat r=0$, so the radius is zero. In words: the radius is larger when the noise is large compared with the real gaps between experiments, and it is zero when all experiments are equally noisy. If the gaps stay fixed while $N$ grows, $\hat\lambda$ shrinks like $1/\sqrt N$ and the radius like $1/N^2$, the same order as the best radius in Section 4.3.</p>
-<p><strong>What consistency means here.</strong> As we draw more samples, the chosen experiment’s true EIG approaches the best available EIG under $p$. This does not guarantee a useful gain at today’s budget. The proof assumes a fixed finite number of choices and independent scores that stay within known limits and are correct on average. “Exact evidence” means we compute the model’s marginal outcome probabilities exactly instead of estimating them with inner samples.</p>
+<p><strong>What consistency means here.</strong> As we draw more samples, the chosen experiment’s true EIG approaches the best available EIG under $p$. This does not guarantee a useful gain at today’s budget. The result holds for any rule whose radius is at most $1/(2N)$, however the radius is chosen from the data; it is not specific to our plug-in formula. The proof assumes a fixed finite number of choices and independent scores that stay within known limits and are correct on average. “Exact evidence” means we compute the model’s marginal outcome probabilities exactly instead of estimating them with inner samples.</p>
 <details><summary>Technical statement, proof and score assumptions (Proposition 13)</summary>
 <div class="thm"><span class="label">Proposition 13 &mdash; Consistency for the tested exact-evidence estimator</span>
 <p>Fix an instance with $K&lt;\infty$ designs. For each design let its $N$ outer terms be independent,
@@ -459,7 +460,7 @@ The primary claim averages the four difficulty levels equally and the two budget
 <tr><td>fixed 0.05</td><td>+0.0027952</td><td>80.37</td><td>[+0.0027270, +0.0028634]</td></tr>
 <tr><td>fixed 0.2</td><td>+0.0057090</td><td>128.66</td><td>[+0.0056220, +0.0057959]</td></tr>
 </table></div>
-<p>Before running, we required positive average gains against all four comparators, each with one-sided $z&gt;1.645$. All four passed. The largest one-sided p-value is 3.36e-11.
+<p>A positive number in the table means that our rule chose experiments with higher true EIG than the comparator. Before running, we required positive average gains against all four comparators, each with one-sided $z&gt;1.645$. All four passed. The largest one-sided p-value is 3.36e-11.
 This joint procedure is called an <em>intersection-union test</em>: the overall claim passes only when every comparison passes.
 Each displayed 95% interval describes one gain separately. They do not provide 95% coverage of all gains together.
 The calculations assume approximately normal sampling errors. We retained every planned comparator and setting.</p>
@@ -510,7 +511,7 @@ counts: 126,720 or 990,720 per replicate. The two budgets raise both sample coun
 <div class="table-scroll"><table><tr><th>N, M</th><th>Plug-in gain over zero (nats)</th><th>Reduction in selection regret</th><th>Fixed .05 gain over zero</th></tr><tr><td>80, 32</td><td>+0.022440</td><td>26.9%</td><td>+0.040840</td></tr>
 <tr><td>160, 128</td><td>+0.007342</td><td>25.1%</td><td>+0.010801</td></tr></table></div>
 <p>The gains over zero have marginal 95% sampling intervals [0.014517,0.030363] and [0.004133,0.010550].
-They are larger than on the constructed toy family, but fixed radius .05 has larger observed gains.
+In absolute terms, the plug-in rule lowers the regret from 0.084 to 0.061 nats at the first budget and from 0.029 to 0.022 nats at the second, on experiments whose EIG is about 0.9 to 1.2 nats. Fixed radius 0.05 reaches 0.043 and 0.019 nats. So the gains are larger than on the constructed family, but a fixed radius of 0.05 does better.
 The plug-in and simple schedule selected identically on all 600 replicates.</p>
 <p><strong>Revisiting the first calibration idea (Exp 23).</strong> After seeing Exp 22, we tested the pre-existing capped
 upper/lower discrepancy rule unchanged with fresh seeds, clearly as exploration. The lower and upper estimators reuse the same likelihood calculations. Its gains over zero were +0.019775 [0.013050,0.026500] and +0.002152
@@ -552,7 +553,8 @@ requirements, not work already completed. The restricted Exp 20 result remains i
 <li>The consistency proof needs bounded, unbiased scores and exact outcome probabilities. The drug-model NMC scores do not satisfy these assumptions. Its experiments use simulated observations, one prior and 12 candidate times.</li>
 <li>The drug-model reference calculation agrees closely at two integration resolutions, but has no rigorous error bound. The uncertainty intervals exclude this reference error.</li>
 <li>The appendix contains additional asymptotic results, a Gaussian-prior finite-sample theorem and a corrected limit-theorem sketch. Their assumptions and review status differ. They do not replace the two requirements of Q01.</li>
-<li>The proofs have no expert or formal verification, and novelty remains unchecked.</li>
+<li>The safe fallback of Proposition 14 never certified a switch in Exp 21. It is safe, but it had no power at these budgets, so it is not evidence of benefit.</li>
+<li>The proofs have no expert or formal verification, and novelty remains unchecked. An expert check should cover Propositions 12 to 14, and in particular the Hoeffding, union-bound and Pinsker steps of Proposition 13.</li>
 </ul>
 <p>Most useful next steps:</p>
 <ol>
@@ -563,7 +565,7 @@ requirements, not work already completed. The restricted Exp 20 result remains i
 <p>Further questions about skewed scores, subjective priors and regret-based objectives are documented in the <a href="#a-s6">extended discussion (A7)</a>.</p>
 
 <h2 id="appendix"><span class="num">A</span>Appendix: full research record</h2>
-<p>The article above is complete on its own. This appendix keeps the whole record: every experiment, every failed attempt and every side result, as written while the work was done. Click a heading to open it. Section numbers in the appendix start with A. They follow the order of the original record, so they run A3, A5, A6, A7.</p>
+<p>The article above is complete on its own. This appendix keeps the whole record: every experiment, every failed attempt and every side result, as written while the work was done. Click a heading to open it. Section numbers in the appendix start with A. They follow the numbering of the original record. Its Sections 1, 2 and 4 became Sections 1 to 3 of the article, so there is no A1, A2 or A4.</p>
 <p>It keeps everything that the article leaves out:</p>
 <ul>
 <li>the early exploration: implementation checks, the two-test example, the sensor model, the first data-driven radius;</li>
