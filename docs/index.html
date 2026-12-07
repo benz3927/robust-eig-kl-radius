@@ -151,6 +151,7 @@ radius.</p></div>
 <li><a href="#ai-process">3.2 AI-assisted research process</a></li></ol></li>
 <li><a href="#s5">4 Results</a>
 <ol>
+<li><a href="#all-experiments">All experiments at a glance</a></li>
 <li><a href="#first-attempts">4.1 First attempts, and a test that failed</a></li>
 <li><a href="#s5-10">4.2 A radius cannot improve every problem</a></li>
 <li><a href="#why-helps">4.3 Why a small radius can help</a></li>
@@ -159,7 +160,6 @@ radius.</p></div>
 <li><a href="#s5-12">4.6 Does it work on new models?</a></li>
 </ol></li>
 <li><a href="#s6">5 Discussion and conclusions</a></li>
-<li><a href="#full-record">6 All experiments at a glance</a></li>
 <li><a href="#appendix">Appendix: full research record</a></li>
 <li><a href="#references">References</a></li>
 </ol></nav>
@@ -311,7 +311,27 @@ made that possible. A person still has to review the new proofs.</p>
 
 
 <h2 id="s5"><span class="num">4</span>Results</h2>
-<p>The results follow the order in which we found them. A first rule failed its test (4.1). We then showed that no rule can help on every problem (4.2), and worked out why a small radius can still help on some (4.3). That led to the rule we tested (4.4), its main test (4.5), and a check on new models (4.6). A <a href="#all-experiments">table of all experiments</a> is in Section 6.</p>
+<p>The results follow the order in which we found them. A first rule failed its test (4.1). We then showed that no rule can help on every problem (4.2), and worked out why a small radius can still help on some (4.3). That led to the rule we tested (4.4), its main test (4.5), and a check on new models (4.6). The table below lists every experiment, its setting and its outcome.</p>
+<p id="all-experiments"><strong>All experiments at a glance.</strong> Numbers 0 to 23 follow the order of the work. Exp 14, 15, 18, 19 and 20 had a plan and a pass criterion written before the run; the others were checks or exploration.</p>
+<div class="table-scroll"><table><tr><th>Exp</th><th>Question</th><th>Setting</th><th>Outcome</th></tr>
+<tr><td>0&ndash;2</td><td>Check our code</td><td>Linear-Gaussian model with a closed-form answer</td><td>Passed. Sampled REIG matches the exact formula. Estimate noise and $\varepsilon$ interact</td></tr>
+<tr><td>3</td><td>Does REIG see every risk?</td><td>Two medical tests, $\theta$ with two values</td><td>Finding: REIG can miss sensitivity that the true worst case shows</td></tr>
+<tr><td>4, 6</td><td>First data-based radius (from the paper's suggestion)</td><td>Linear-Gaussian model and a two-sensor model, small inner budgets</td><td>Better EIG estimates (error 0.061 against 0.246 nats for NMC). Design choice not reliably better</td></tr>
+<tr><td>5</td><td>Does the radius change the choice?</td><td>Sharp sensor against broad sensor</td><td>Finding: REIG switches sensor between $\varepsilon=0.15$ and $0.2$, checked by bracketing the true worst case</td></tr>
+<tr><td>7&ndash;11</td><td>Supporting theory checks</td><td>Linear-Gaussian model; Gaussian prior fitted from 5 to 100 real observations</td><td>Coverage near the 95% target (94.0&ndash;96.7%). Side results, not the Q01 answer</td></tr>
+<tr><td>12</td><td>First equal-cost test of the first rule</td><td>2 experiments, 3 neighbouring models, $(N,M)=(60,5)$, 20,000 runs</td><td>Tie. No gain over zero radius shown</td></tr>
+<tr><td>13</td><td>Why did it tie?</td><td>5 neighbouring models, 20,000 runs each</td><td>Our prediction failed. Lesson: the spread of the noisy scores is what matters</td></tr>
+<tr><td>14</td><td>Planned test over budgets</td><td>2 experiments, 3 models, 3 budgets</td><td>Partial. Beat zero, 0.05 and 0.2, but not fixed 0.01</td></tr>
+<tr><td>15</td><td>Planned test, plan pushed before the run</td><td>Same setup as Exp 14, new seeds</td><td><strong>Not confirmed</strong> ($z=0.91$ against fixed 0.01; needed 1.645)</td></tr>
+<tr><td>16&ndash;17</td><td>When can a radius help?</td><td>Gaussian model of the scores, 2, 3 and 10 experiments, exact numerical integration</td><td>Supports Propositions 9 and 10: no gain with 2 experiments, a small gain with 3 or more. Exploratory</td></tr>
+<tr><td>18</td><td>Planned test of a shrinking radius</td><td>8 nearly tied experiments, $N=240$ and $480$, constant tuned by pilots</td><td>Passed. The family changed with the budget</td></tr>
+<tr><td>19</td><td>Planned test of the plug-in rule</td><td>Same kind of family, four cells</td><td>Passed (gain over zero $+0.000139$ nats, $z=5.5$). The family changed with the budget</td></tr>
+<tr><td>20</td><td><strong>Main test</strong></td><td>One fixed family (Section 4.5), $N=240$ and $480$, 72,000 problems</td><td><strong>Passed</strong> against zero and three fixed radii ($z=6.5$ to $128.7$). About 2.5% less information lost than zero radius</td></tr>
+<tr><td>21</td><td>New models</td><td>Random categorical and periodic models, $N=120$ and $480$</td><td>Often lost to zero radius. Exploratory</td></tr>
+<tr><td>22</td><td>Drug model</td><td>12 sampling times, $(N,M)=(80,32)$ and $(160,128)$, 300 runs each</td><td>Beat zero radius (regret down 26.9% and 25.1%), but fixed 0.05 did better. Exploratory</td></tr>
+<tr><td>23</td><td>First rule on the drug model</td><td>Same model, new seeds</td><td>Lost to the shrinking radius and to all three fixed radii. Exploratory</td></tr>
+</table></div>
+<p>The sections below explain the rows that matter most: Exp 15 (4.1), Exp 20 (4.5) and Exp 21 to 23 (4.6).</p>
 
 <h3 id="first-attempts"><span class="num">4.1</span>First attempts, and a test that failed</h3>
 <p class="note"><strong>In short:</strong> our first rule, taken from the paper's suggestion, gave better estimates but failed its planned test. Asking why it failed shaped the rest of the project.</p>
@@ -542,27 +562,9 @@ requirements, not work already completed. The restricted Exp 20 result remains i
 </ol>
 <p>Further questions about skewed scores, subjective priors and regret-based objectives are documented in the <a href="#a-s6">extended discussion (A7)</a>.</p>
 
-<h2 id="full-record"><span class="num">6</span>All experiments at a glance</h2>
-<p id="all-experiments"><strong>All experiments at a glance.</strong> Numbers 0 to 23 follow the order of the work. Exp 14, 15, 18, 19 and 20 had a plan and a pass criterion written before the run; the others were checks or exploration.</p>
-<div class="table-scroll"><table><tr><th>Exp</th><th>Question</th><th>Setting</th><th>Outcome</th></tr>
-<tr><td>0&ndash;2</td><td>Check our code</td><td>Linear-Gaussian model with a closed-form answer</td><td>Passed. Sampled REIG matches the exact formula. Estimate noise and $\varepsilon$ interact</td></tr>
-<tr><td>3</td><td>Does REIG see every risk?</td><td>Two medical tests, $\theta$ with two values</td><td>Finding: REIG can miss sensitivity that the true worst case shows</td></tr>
-<tr><td>4, 6</td><td>First data-based radius (from the paper's suggestion)</td><td>Linear-Gaussian model and a two-sensor model, small inner budgets</td><td>Better EIG estimates (error 0.061 against 0.246 nats for NMC). Design choice not reliably better</td></tr>
-<tr><td>5</td><td>Does the radius change the choice?</td><td>Sharp sensor against broad sensor</td><td>Finding: REIG switches sensor between $\varepsilon=0.15$ and $0.2$, checked by bracketing the true worst case</td></tr>
-<tr><td>7&ndash;11</td><td>Supporting theory checks</td><td>Linear-Gaussian model; Gaussian prior fitted from 5 to 100 real observations</td><td>Coverage near the 95% target (94.0&ndash;96.7%). Side results, not the Q01 answer</td></tr>
-<tr><td>12</td><td>First equal-cost test of the first rule</td><td>2 experiments, 3 neighbouring models, $(N,M)=(60,5)$, 20,000 runs</td><td>Tie. No gain over zero radius shown</td></tr>
-<tr><td>13</td><td>Why did it tie?</td><td>5 neighbouring models, 20,000 runs each</td><td>Our prediction failed. Lesson: the spread of the noisy scores is what matters</td></tr>
-<tr><td>14</td><td>Planned test over budgets</td><td>2 experiments, 3 models, 3 budgets</td><td>Partial. Beat zero, 0.05 and 0.2, but not fixed 0.01</td></tr>
-<tr><td>15</td><td>Planned test, plan pushed before the run</td><td>Same setup as Exp 14, new seeds</td><td><strong>Not confirmed</strong> ($z=0.91$ against fixed 0.01; needed 1.645)</td></tr>
-<tr><td>16&ndash;17</td><td>When can a radius help?</td><td>Gaussian model of the scores, 2, 3 and 10 experiments, exact numerical integration</td><td>Supports Propositions 9 and 10: no gain with 2 experiments, a small gain with 3 or more. Exploratory</td></tr>
-<tr><td>18</td><td>Planned test of a shrinking radius</td><td>8 nearly tied experiments, $N=240$ and $480$, constant tuned by pilots</td><td>Passed. The family changed with the budget</td></tr>
-<tr><td>19</td><td>Planned test of the plug-in rule</td><td>Same kind of family, four cells</td><td>Passed (gain over zero $+0.000139$ nats, $z=5.5$). The family changed with the budget</td></tr>
-<tr><td>20</td><td><strong>Main test</strong></td><td>One fixed family (Section 4.5), $N=240$ and $480$, 72,000 problems</td><td><strong>Passed</strong> against zero and three fixed radii ($z=6.5$ to $128.7$). About 2.5% less information lost than zero radius</td></tr>
-<tr><td>21</td><td>New models</td><td>Random categorical and periodic models, $N=120$ and $480$</td><td>Often lost to zero radius. Exploratory</td></tr>
-<tr><td>22</td><td>Drug model</td><td>12 sampling times, $(N,M)=(80,32)$ and $(160,128)$, 300 runs each</td><td>Beat zero radius (regret down 26.9% and 25.1%), but fixed 0.05 did better. Exploratory</td></tr>
-<tr><td>23</td><td>First rule on the drug model</td><td>Same model, new seeds</td><td>Lost to the shrinking radius and to all three fixed radii. Exploratory</td></tr>
-</table></div>
-<p>The <a href="#appendix">appendix</a> below keeps everything that the article leaves out:</p>
+<h2 id="appendix"><span class="num">A</span>Appendix: full research record</h2>
+<p>The article above is complete on its own. This appendix keeps the whole record: every experiment, every failed attempt and every side result, as written while the work was done. Click a heading to open it. Section numbers in the appendix start with A. They follow the order of the original record, so they run A3, A5, A6, A7.</p>
+<p>It keeps everything that the article leaves out:</p>
 <ul>
 <li>the early exploration: implementation checks, the two-test example, the sensor model, the first data-driven radius;</li>
 <li>the calibrated radius for sampling noise and the other supporting theorems (Theorems 1&ndash;4, Propositions 5&ndash;8);</li>
@@ -571,10 +573,6 @@ requirements, not work already completed. The restricted Exp 20 result remains i
 <li>the proof audit for Proposition 13 and the cost accounting.</li>
 </ul>
 <p>The AI session logs are in <code>ai_log/</code> in the <a href="https://github.com/benz3927/robust-eig-kl-radius">repository</a>.</p>
-
-
-<h2 id="appendix"><span class="num">A</span>Appendix: full research record</h2>
-<p>The article above is complete on its own. This appendix keeps the whole record: every experiment, every failed attempt and every side result, as written while the work was done. Click a heading to open it. Section numbers in the appendix start with A. They follow the order of the original record, so they run A3, A5, A6, A7.</p>
 <details class="appendix" id="a3"><summary>A3 &middot; Methods in detail: models, estimators and the first rule</summary>
 <h3 class="app-h" id="a-s3"><span class="num">A3</span>Methodology</h3>
 
