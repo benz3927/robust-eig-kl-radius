@@ -270,6 +270,18 @@ $$ I_\varepsilon(p,\xi) \;=\; -\inf_{\beta\ge 0}\Big\{\beta\varepsilon + \beta\l
 
 <div class="callout">
 <p><strong>What the checks caught</strong></p>
+<div class="table-scroll"><table><tr><th>What went wrong</th><th>How it was caught</th></tr>
+<tr><td>The first REIG code put the KL ball on $(\theta,y)$ jointly, not on the prior</td><td>It gave a negative information gain, which is impossible. We reread the paper (their eq. 20)</td></tr>
+<tr><td>The README blurred REIG with the true worst case, and one explanation had no support</td><td>Review by the second AI</td></tr>
+<tr><td>A sign error at $\varepsilon=0$ after a code refactor</td><td>A baseline error jumped from 0.04 to 1.18 between runs</td></tr>
+<tr><td>Four claims were wider than the evidence</td><td>A second review. All four were fixed</td></tr>
+<tr><td>A plot title said the opposite of the numbers</td><td>Checking the title against the numbers</td></tr>
+<tr><td>Exp 15 did not confirm its claim</td><td>The plan was written and pushed before the run, and the result was kept</td></tr>
+<tr><td>Two AI predictions of a gain</td><td>Both runs showed a loss. The claimed budget range moved to $N\ge 240$</td></tr>
+<tr><td>A sign prediction used the wrong spread; a score range was not a true bound; a limit theorem missed an assumption</td><td>The second AI checking the first</td></tr>
+<tr><td>Two assistants ran Exp 15 at the same time; Exp 20 ran before its plan was pushed</td><td>Found on review, and stated where the results appear</td></tr>
+</table></div>
+<details><summary>Each case in more detail</summary>
 <ul>
   <li><strong>A wrong definition.</strong> The first REIG implementation put the KL ball on the joint distribution of
       $(\theta,y)$ instead of on the prior. It ran fine but gave <em>negative</em> information gain. Reading the paper
@@ -295,6 +307,7 @@ $$ I_\varepsilon(p,\xi) \;=\; -\inf_{\beta\ge 0}\Big\{\beta\varepsilon + \beta\l
       overwrote the other's files. Exp 20 was run before its plan was pushed, so it has only local file hashes as a
       record. Both are stated where the results appear.</li>
 </ul>
+</details>
 </div>
 
 <p><strong>What we changed after the first failed test.</strong> From Exp 15 on, each test that we describe as confirmatory
@@ -493,7 +506,7 @@ Rule minus the simple schedule has aggregate $z=-1.34$;
 this is a secondary comparison, not evidence that adapting per instance improves on the schedule.</p>
 </details>
 <p><strong>Scope.</strong> This removes the budget-dependent-class objection for the tested mixture and two budgets.
-It does not establish improvement on every problem, every difficulty, all budgets, or over every fixed radius.</p>
+It does not establish improvement on every problem, every difficulty, all budgets, or over every fixed radius. The cost comparison uses a stated counting protocol, not measured calls.</p>
 <details><summary>Cost protocol and implementation notes (technical details)</summary>
 <p>The equal-work interpretation remains the explicit likelihood-evaluation protocol described above;
 <a href="https://github.com/benz3927/robust-eig-kl-radius/blob/main/research/verify_reference_cost.py"><code>research/verify_reference_cost.py</code></a> checks its algebraic equivalence to the cached scores.
