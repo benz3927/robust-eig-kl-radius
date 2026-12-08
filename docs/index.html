@@ -111,7 +111,7 @@
   </div>
 </header>
 <main>
-<p class="draft"><strong>Final project report.</strong> Updated Dec 7, 2026. The article tells the main story. Every
+<p class="draft"><strong>Final project report.</strong> Updated Dec 8, 2026. The article tells the main story. Every
 experiment, failed attempt and side result is kept in the <a href="#appendix">appendix</a> at the end of this page, in click-to-open sections. The results
 from Nov 29 onward have been read through by our team, but no expert has reviewed the results or the proofs.</p>
 <div class="article">
@@ -420,6 +420,7 @@ an advantage over that schedule in these tests. A fixed radius does not shrink, 
 $$\hat\lambda=\min\Big\{1,\; c_K\,\frac{\hat r}{\sqrt{\hat\tau^2 N}}\Big\},\qquad \hat r=\frac{\sum_{k&lt;l}(s_k-s_l)^2\,(s_k+s_l)}{\sum_{k&lt;l}(s_k-s_l)^2},\qquad \hat\tau^2=\max\Big\{\mathrm{Var}_k\big(\hat I_k\big)-\frac{\overline{s^2}}{N},\;10^{-12}\Big\}.$$
 Here $\hat\tau^2$ estimates how much the true EIGs differ between experiments, $\hat r$ measures how unequal their noise levels are, and $c_K$ is a constant that depends only on the number of experiments $K$ (it is computed from the standard normal distribution). If all $s_k$ are equal, we set $\hat r=0$, so the radius is zero. In words: the radius is larger when the noise is large compared with the real gaps between experiments, and it is zero when all experiments are equally noisy. If the gaps stay fixed while $N$ grows, $\hat\lambda$ shrinks like $1/\sqrt N$ and the radius like $1/N^2$, the same order as the best radius in Section 4.3.</p>
 <p><strong>What consistency means here.</strong> As we draw more samples, the chosen experiment’s true EIG approaches the best available EIG under $p$. This does not guarantee a useful gain at today’s budget. The result holds for any rule whose radius is at most $1/(2N)$, however the radius is chosen from the data; it is not specific to our plug-in formula. The proof assumes a fixed finite number of choices and independent scores that stay within known limits and are correct on average. “Exact evidence” means we compute the model’s marginal outcome probabilities exactly instead of estimating them with inner samples.</p>
+<p><strong>Why $1/N$ and not $1/\sqrt{N}$.</strong> The radius enters the regret bound as $R\sqrt{\varepsilon/2}$. With $\varepsilon\le 1/(2N)$ this term is at most $R/(2\sqrt{N})$, so it shrinks at the same $1/\sqrt{N}$ rate as the sampling-error term. A larger radius of order $1/\sqrt{N}$ would make this term shrink only like $N^{-1/4}$, which weakens the guarantee. This is a statement about the bound. It does not show that a larger radius performs worse on every problem: in the drug model (<a href="#s5-12">Section 4.6</a>) a fixed radius did better at the budgets we tried. This question was raised at our talk on Dec 7.</p>
 <details><summary>Technical statement, proof and score assumptions (Proposition 13)</summary>
 <div class="thm"><span class="label">Proposition 13 &mdash; Consistency for the tested exact-evidence estimator</span>
 <p>Fix an instance with $K&lt;\infty$ designs. For each design let its $N$ outer terms be independent,
